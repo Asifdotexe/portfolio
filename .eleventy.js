@@ -203,6 +203,33 @@ module.exports = function(eleventyConfig) {
     return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
   });
 
+  // Deterministic unique pastel color style per distinct tag
+  const TAG_PALETTE = {
+    "seo": "background-color:#cfe0ff;color:#1e3a8a;",
+    "data-science": "background-color:#dcfce7;color:#14532d;",
+    "learning": "background-color:#f3e8ff;color:#581c87;",
+    "ideation": "background-color:#fef3c7;color:#78350f;",
+    "project": "background-color:#ffe4e6;color:#881337;",
+    "help": "background-color:#cffafe;color:#164e63;",
+    "productivity": "background-color:#ecfccb;color:#365314;",
+    "reproduce-papers": "background-color:#e0e7ff;color:#312e81;",
+    "theseus": "background-color:#ffedd5;color:#7c2d12;",
+    "tech": "background-color:#e2e8f0;color:#1e293b;",
+    "workflow": "background-color:#ccfbf1;color:#134e4a;",
+    "webdev": "background-color:#fce7f3;color:#831843;",
+    "statistics": "background-color:#fef9c3;color:#713f12;"
+  };
+
+  eleventyConfig.addFilter("tagStyle", function(tag) {
+    const key = String(tag || "").trim().toLowerCase();
+    if (TAG_PALETTE[key]) return TAG_PALETTE[key];
+    let hash = 0;
+    for (let i = 0; i < key.length; i++) {
+      hash = (hash * 31 + key.charCodeAt(i)) % 360;
+    }
+    return `background-color:hsl(${hash}, 75%, 92%);color:hsl(${hash}, 55%, 24%);`;
+  });
+
   return {
     dir: {
       input: ".",

@@ -6,7 +6,8 @@
 
         {% set pageTitle = title ~ " | " ~ site.name if (title and title != "Home") else site.title %}
         {% set pageDescription = description or subtitle or site.description %}
-        {% set pageImage = image or (page.url | ogImage(title, pageDescription, tags, layout)) %}
+        {% set ogSubtitle = description or subtitle or "" %}
+        {% set pageImage = image or (page.url | ogImage(title, ogSubtitle, tags, layout)) %}
         {% if pageImage and not (pageImage.startsWith('http://') or pageImage.startsWith('https://')) %}
             {% set pageImageUrl = site.url ~ pageImage %}
         {% else %}
