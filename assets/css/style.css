@@ -502,6 +502,44 @@ ul, ol {
   color: var(--gray-600);
 }
 
+.bm-exp-roles {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-left: 1.15rem;
+}
+
+.bm-exp-roles::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  width: 1px;
+  background-color: var(--gray-200);
+}
+
+.bm-exp-row--step {
+  position: relative;
+}
+
+.bm-step-node {
+  position: absolute;
+  left: -1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--gray-400);
+  box-shadow: 0 0 0 3px var(--bg-white);
+}
+
+.bm-step-node.is-current {
+  background-color: var(--blue-500);
+}
+
 .bm-exp-row {
   display: flex;
   flex-direction: row;

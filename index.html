@@ -40,23 +40,36 @@ permalink: /
             <h2 class="bm-label">Experience</h2>
         </div>
         <div class="bm-col-body">
+            {% set prevCompany = "" %}
             {% for item in experience %}
-            <div class="bm-exp-item">
-                <p class="bm-exp-company">{{ item.company }}</p>
-                <div class="bm-exp-row">
-                    <p class="bm-exp-role">{{ item.role }}</p>
-                    <div class="bm-hairline"></div>
-                    {% if 'Present' in item.date %}
-                    <div class="bm-today">
-                        <span class="bm-dot"></span>
-                        <span>Today</span>
+                {% if item.company != prevCompany %}
+                    {% if prevCompany != "" %}
+                        </div>
                     </div>
-                    {% else %}
-                    <div class="bm-date-pill">{{ item.date }}</div>
                     {% endif %}
-                </div>
-            </div>
+                    {% set prevCompany = item.company %}
+                    <div class="bm-exp-item">
+                        <p class="bm-exp-company">{{ item.company }}</p>
+                        <div class="bm-exp-roles">
+                {% endif %}
+                            <div class="bm-exp-row bm-exp-row--step">
+                                <span class="bm-step-node {% if 'Present' in item.date %}is-current{% endif %}" aria-hidden="true"></span>
+                                <p class="bm-exp-role">{{ item.role }}</p>
+                                <div class="bm-hairline"></div>
+                                {% if 'Present' in item.date %}
+                                <div class="bm-today">
+                                    <span class="bm-dot"></span>
+                                    <span>Today</span>
+                                </div>
+                                {% else %}
+                                <div class="bm-date-pill">{{ item.date }}</div>
+                                {% endif %}
+                            </div>
             {% endfor %}
+            {% if prevCompany != "" %}
+                        </div>
+                    </div>
+            {% endif %}
 
             {% for edu in education %}
             <div class="bm-exp-item">
@@ -174,15 +187,15 @@ permalink: /
     </div>
 </section>
 
-<!-- BOOKSHELF (Horizontal stacked book bars) -->
+<!-- BOOKSHELF (Top 3 stacked book bars + View bookshelf link) -->
 <section class="bm-section" id="bookshelf">
     <div class="bm-section-head">
         <h2 class="bm-label">Bookshelf</h2>
-        <a href="/bookshelf/" class="bm-more-link">Full shelf &rarr;</a>
     </div>
     <div class="bm-shelf-stack">
         {% for book in bookshelf %}
-        <a href="/bookshelf/" class="bm-book-bar" style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; width: {{ 385 + (loop.index0 % 4) * 14 }}px;">
+        {% if loop.index0 < 3 %}
+        <a href="/bookshelf/" class="bm-book-bar" style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; width: {{ 400 + loop.index0 * 16 }}px;">
             <div class="bm-book-labels">
                 <span class="bm-book-title">{{ book.title }}</span>
                 <span class="bm-book-author">{{ book.author }}</span>
@@ -191,7 +204,11 @@ permalink: /
             <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover" loading="lazy" />
             {% endif %}
         </a>
+        {% endif %}
         {% endfor %}
+    </div>
+    <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+        <a href="/bookshelf/" class="bm-more-link">View bookshelf &rarr;</a>
     </div>
 </section>
 
