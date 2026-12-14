@@ -75,7 +75,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Interactive Bookshelf bars
+  // Interactive Bookshelf (Shelf / Stack toggle + spine/bar selector)
+  const shelfBtns = document.querySelectorAll('[data-shelf-view]');
+  const shelfView = document.getElementById('bm-view-shelf');
+  const stackView = document.getElementById('bm-view-stack');
+  if (shelfBtns.length && shelfView && stackView) {
+    shelfBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.shelfView;
+        shelfBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        shelfView.classList.toggle('ed-hidden', mode !== 'shelf');
+        stackView.classList.toggle('ed-hidden', mode !== 'stack');
+      });
+    });
+  }
+
   const bookBars = document.querySelectorAll('[data-book-spine]');
   const detailTitle = document.getElementById('book-detail-title');
   const detailMeta = document.getElementById('book-detail-meta');
