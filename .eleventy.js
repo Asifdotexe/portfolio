@@ -4,6 +4,7 @@ const texmath = require("markdown-it-texmath");
 const katex = require("katex");
 const fs = require("fs");
 const path = require("path");
+const { generateOgImage, clearCache } = require("./scripts/generate_og");
 
 module.exports = function(eleventyConfig) {
   // Pass through files and folders
@@ -117,6 +118,11 @@ module.exports = function(eleventyConfig) {
   const pageSidenotes = new Map();
   eleventyConfig.on("eleventy.before", () => {
     pageSidenotes.clear();
+    clearCache();
+  });
+
+  eleventyConfig.addFilter("ogImage", function(pageUrl, title, description, tags, layout) {
+    return generateOgImage({ pageUrl, title, description, tags, layout });
   });
 
   eleventyConfig.addPairedShortcode("sidenote", function(content, id) {
