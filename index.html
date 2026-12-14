@@ -3,359 +3,237 @@ layout: base.njk
 title: Home
 permalink: /
 ---
-<!-- ABOUT -->
-                <article class="about active" data-page="about">
-                    <header>
-                        <h2 class="h2 article-title">About me</h2>
-                    </header>
 
-                    <section class="about-text">
-                        <p>
-                            <b
-                                >Asif Sayyed is a Data Science Specialist at
-                                <a
-                                    href="https://marsh.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style="
-                                        color: inherit;
-                                        text-decoration: underline;
-                                        display: inline;
-                                    "
-                                    >Marsh</a
-                                >'s Cyber Risk Intelligence Center in Mumbai</b
-                            >, where he specializes in turning complex data into
-                            clear, actionable solutions for the insurance
-                            industry.
-                        </p>
-                        <p>
-                            With a comprehensive background in Data Science and
-                            Business Analytics, Asif leverages tools like
-                            Python, SQL, and Databricks to model cyber risks and
-                            build robust, data-driven applications.
-                        </p>
-                        <p>
-                            He draws inspiration from the strategist Sun Tzu,
-                            who wrote,
-                            <i
-                                >"In the midst of chaos, there is also
-                                opportunity."</i
-                            >
-                            Approaching raw data as that chaos, Asif's work
-                            focuses on uncovering the opportunities hidden
-                            within it.
-                        </p>
-                        <p>
-                            Moving beyond standard analysis, he actively builds
-                            scalable solutions that translate complex numbers
-                            into practical tools. If you are a developer,
-                            recruiter, or simply curious about data science,
-                            feel free to browse his portfolio and explore his
-                            open-source projects.
-                        </p>
-                    </section>
+<!-- ABOUT / HERO -->
+<section class="bm-hero" id="about">
+    <h1 class="bm-hero-h1">
+        <span class="bm-line bm-enter">
+            <span class="bm-serif-i bm-blue bm-squiggle-wrap">Data scientist<span class="bm-squiggle-clip" aria-hidden="true"><svg class="bm-squiggle-svg" viewBox="0 0 360 12" preserveAspectRatio="none"><path class="bm-squiggle-path" d="M0,6 Q15,1 30,6 T60,6 T90,6 T120,6 T150,6 T180,6 T210,6 T240,6 T270,6 T300,6 T330,6 T360,6" /></svg></span></span> turned <span class="bm-serif-i">builder</span>.
+        </span>
+        <span class="bm-line bm-enter bm-delay-1">
+            I turn <span class="bm-serif-i">raw chaos</span> into <span class="bm-serif-i bm-blue">systems</span>.
+        </span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p class="bm-enter bm-delay-2">
+            I'm Asif Sayyed. I've spent half a decade in data science, starting at SDBI, Mumbai University, and now at
+            <a href="https://marsh.com/" target="_blank" rel="noopener noreferrer">Marsh</a>'s
+            Cyber Risk Intelligence Center, where I work with sharp folks to build models that quantify cyber risk.
+        </p>
+        <p class="bm-enter bm-delay-3">
+            Outside of work, I like exploring ideas and turning them into real
+            <a href="#selected">open-source projects</a>. I also
+            <a href="#teaching">teach</a> students breaking into the field and
+            <a href="#posts">write</a> essays and journals so I don't forget what I figured out.
+        </p>
+        <p class="bm-enter bm-delay-4">
+            When I'm away from the terminal, I'm usually
+            <a href="#bookshelf">reading</a> philosophy, picking up new mental models, or watching the UFC.
+        </p>
+    </div>
+</section>
 
-                    <!--
-          - service
-        -->
-
-                    <section class="service">
-                        <h3 class="h3 service-title">
-                            What I'm currently doing?
-                        </h3>
-
-                        <ul class="service-list">
-                            <li class="service-item">
-                                <div class="service-icon-box">
-                                    <img
-                                        src="./assets/images/icons/icon-job.svg"
-                                        alt="Corporate role icon"
-                                        loading="lazy"
-                                        width="40"
-                                        height="40"
-                                    />
-                                </div>
-                                <div class="service-content-box">
-                                    <h4 class="h4 service-item-title">
-                                        Corporate Overview
-                                    </h4>
-                                    <p class="service-item-text">
-                                        Specialist - Data Science @ Marsh at the
-                                        Cyber Risk and Intelligence Center
-                                        (CRIC).
-                                    </p>
-                                </div>
-                            </li>
-
-                            <li
-                                class="service-item"
-                                style="cursor: pointer"
-                                onclick="
-                                    window.open(
-                                        'https://github.com/Asifdotexe/yoink',
-                                        '_blank',
-                                    )
-                                "
-                            >
-                                <div class="service-icon-box">
-                                    <ion-icon
-                                        aria-hidden="true"
-                                        name="code-slash-outline"
-                                        style="
-                                            font-size: 40px;
-                                            color: var(--vibrant-green);
-                                            margin: auto;
-                                            display: block;
-                                        "
-                                    ></ion-icon>
-                                </div>
-                                <div class="service-content-box">
-                                    <h4 class="h4 service-item-title">
-                                        Open Source
-                                    </h4>
-                                    <p class="service-item-text">
-                                        Building Yoink, an open-source project.
-                                        Try it out, review the code, or
-                                        contribute.
-                                    </p>
-                                </div>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!--
-<!~~
-          - testimonials
-        ~~>
-
-                    <section class="testimonials">
-                        <div class="testimonials-header">
-                            <h3 class="h3 testimonials-title">Testimonials</h3>
-                            <a
-                                id="recommendMeButton"
-                                href="https://www.linkedin.com/in/sayyedasif/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="form-btn"
-                            >
-                                <ion-icon aria-hidden="true" name="ribbon"></ion-icon>
-                                Recommend Me on LinkedIn
-                            </a>
+<!-- EXPERIENCE & EDUCATION (12-col grid + connecting hairlines) -->
+<section class="bm-section bm-enter bm-delay-5" id="experience">
+    <div class="bm-grid-12">
+        <div class="bm-col-label">
+            <h2 class="bm-label">Experience</h2>
+        </div>
+        <div class="bm-col-body">
+            {% set prevCompany = "" %}
+            {% for item in experience %}
+                {% if item.company != prevCompany %}
+                    {% if prevCompany != "" %}
                         </div>
-
-                        <script>
-                            // Your LinkedIn Profile URL
-                            const linkedInProfileURL =
-                                "https://www.linkedin.com/in/sayyedasif/";
-
-                            // Adding Dynamic Redirection to Recommendations Section
-                            document.getElementById("recommendMeButton").href =
-                                linkedInProfileURL +
-                                "edit/forms/recommendation/write";
-                        </script>
-
-                        <ul class="testimonials-list has-scrollbar">
-                            <li class="testimonials-item">
-                                <div
-                                    class="content-card"
-                                    data-testimonials-item
-                                >
-                                    <figure class="testimonials-avatar-box">
-                                        <img
-                                            src="./assets/images/icons/icon-linkedin.svg"
-                                            alt="Prof. Awesh Bhornya"
-                                            loading="lazy"
-                                            width="60"
-                                            data-testimonials-avatar
-                                        />
-                                    </figure>
-
-                                    <h4
-                                        class="h4 testimonials-item-title"
-                                        data-testimonials-title
-                                    >
-                                        Prof. Awesh Bhornya @SDBI
-                                    </h4>
-
-                                    <div
-                                        class="testimonials-text"
-                                        data-testimonials-text
-                                    >
-                                        <p>
-                                            I highly recommend Asif Sayyed as an
-                                            exceptionally talented student. I
-                                            had the pleasure of teaching him
-                                            Excel, Excel VBA, and Power BI
-                                            during the B. Sc in Data Science
-                                            program. Asif's aptitude for these
-                                            subjects is truly impressive, and
-                                            his dedication to mastering them
-                                            sets him apart. He approaches
-                                            challenges with enthusiasm and
-                                            consistently produces high-quality
-                                            work. Asif's passion for data
-                                            science is evident, and I have no
-                                            doubt that he will excel in any
-                                            future endeavors in this field.
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-
-                    </ul>
-                    </section>
-
-                    <!~~
-          - testimonials modal
-        ~~>
-
-                    <div class="modal-container" data-modal-container>
-                        <div class="overlay" data-overlay></div>
-
-                        <section class="testimonials-modal">
-                            <button
-                                class="modal-close-btn"
-                                data-modal-close-btn
-                            >
-                                <ion-icon aria-hidden="true" name="close-outline"></ion-icon>
-                            </button>
-
-                            <div class="modal-img-wrapper">
-                                <figure class="modal-avatar-box">
-                                    <img
-                                        src="./assets/images/my-memoji.webp"
-                                        alt="Asif Sayyed"
-                                        loading="lazy"
-                                        width="80"
-                                        data-modal-img
-                                    />
-                                </figure>
-
-                                <img
-                                    src="./assets/images/icons/icon-quote.svg"
-                                    alt="quote icon"
-                                    loading="lazy"
-                                />
-                            </div>
-
-                            <div class="modal-content">
-                                <h4 class="h3 modal-title" data-modal-title>
-                                    Daniel lewis
-                                </h4>
-
-                                <!~~ <time datetime="2021-06-14">14 June, 2021</time> ~~>
-
-                                <div data-modal-text>
-                                    <p>
-                                        Richard was hired to create a corporate
-                                        identity. We were very pleased with the
-                                        work done. She has a lot of experience
-                                        and is very concerned about the needs of
-                                        client. Lorem ipsum dolor sit amet,
-                                        ullamcous cididt consectetur adipiscing
-                                        elit, seds do et eiusmod tempor
-                                        incididunt ut laborels dolore magnarels
-                                        alia.
-                                    </p>
-                                </div>
-                            </div>
-                        </section>
                     </div>
--->
-
-                    <section class="timeline">
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-github"
-                                ></ion-icon>
-                            </div>
-                            <h3 class="h3">GitHub Contributions</h3>
-                        </div>
-                        <div class="contribution-chart">
-                            <img
-                                src="https://ghchart.rshah.org/Asifdotexe"
-                                alt="Asifdotexe's Github chart"
-                                loading="lazy"
-                            />
-                        </div>
-                    </section>
-                    <section
-                        class="cwo-section timeline"
-                        style="margin-top: 30px"
-                    >
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="git-branch-outline"
-                                ></ion-icon>
-                            </div>
-                            <h3 class="h3">Latest Activity</h3>
-                        </div>
-                        <div id="cwo-content">
-                            {% if github_activity and github_activity.repo_name %}
-                            <div style="background: var(--eerie-black-2); border: 1px solid var(--jet); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-2); transition: var(--transition-1);">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-                                    <h4 class="h4" style="margin: 0;">
-                                        <a href="{{ github_activity.repo_url }}" target="_blank" rel="noopener noreferrer" style="color: var(--white-2); text-decoration: none; transition: var(--transition-1);">{{ github_activity.repo_name }}</a>
-                                    </h4>
-                                    <time style="color: var(--light-gray-70); font-size: var(--fs-6); display: flex; align-items: center; gap: 5px;">
-                                        <ion-icon name="time-outline"></ion-icon>{{ github_activity.commit_date }}
-                                    </time>
+                    {% endif %}
+                    {% set prevCompany = item.company %}
+                    <div class="bm-exp-item">
+                        <p class="bm-exp-company">{{ item.company }}</p>
+                        <div class="bm-exp-roles">
+                {% endif %}
+                            <div class="bm-exp-row bm-exp-row--step">
+                                <span class="bm-step-node {% if 'Present' in item.date %}is-current{% endif %}" aria-hidden="true"></span>
+                                <p class="bm-exp-role">{{ item.role }}</p>
+                                <div class="bm-hairline"></div>
+                                {% if 'Present' in item.date %}
+                                <div class="bm-today">
+                                    <span class="bm-dot"></span>
+                                    <span>Today</span>
                                 </div>
-                                <p class="timeline-text" style="margin: 0; padding: 0;">
-                                    <a href="{{ github_activity.commit_url }}" target="_blank" rel="noopener noreferrer" style="color: var(--light-gray); text-decoration: none; display: flex; align-items: flex-start; gap: 8px;">
-                                        <ion-icon name="git-commit-outline" style="margin-top: 3px; color: var(--vibrant-green); flex-shrink: 0;"></ion-icon>
-                                        <span style="transition: var(--transition-1);">{{ github_activity.commit_message }}</span>
-                                    </a>
-                                </p>
+                                {% else %}
+                                <div class="bm-date-pill">{{ item.date }}</div>
+                                {% endif %}
                             </div>
-                            {% endif %}
+            {% endfor %}
+            {% if prevCompany != "" %}
                         </div>
-                    </section>
+                    </div>
+            {% endif %}
 
-                    <section class="timeline">
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="bar-chart"
-                                ></ion-icon>
+            {% for edu in education %}
+            <div class="bm-exp-item">
+                <p class="bm-exp-company">{{ edu.institution }}</p>
+                <div class="bm-exp-row">
+                    <p class="bm-exp-role">B.Sc. Data Science &amp; Business Analytics</p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-date-pill">{{ edu.duration }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- GitHub Activity Calendar -->
+    <div class="bm-gh-wrap">
+        <div class="bm-gh-scroll" id="bm-gh-calendar"></div>
+        <script id="bm-gh-seed" type="application/json">{{ github_contributions | dump | safe }}</script>
+        <div class="bm-gh-meta">
+            <span>
+                Latest commit:
+                <a href="{{ github_activity.commit_url }}" target="_blank" rel="noopener noreferrer">{{ github_activity.repo_name }}</a>
+                &mdash; {{ github_activity.commit_message }}
+            </span>
+            <span>{{ github_activity.commit_date }}</span>
+        </div>
+    </div>
+</section>
+
+<!-- SELECTED WORK (BUILD / MAKE) -->
+<section class="bm-section" id="selected">
+    <div class="bm-grid-12">
+        <div class="bm-col-label">
+            <h2 class="bm-label">Selected</h2>
+        </div>
+        <div class="bm-col-body bm-work-list">
+            {% set shown = 0 %}
+            {% for projectItem in collections.projects | reverse %}
+            {% set p = projectItem.data %}
+            {% if shown < 5 %}
+            {% set shown = shown + 1 %}
+            <div class="bm-work-item">
+                <div class="bm-exp-row">
+                    <p class="bm-exp-company">
+                        {% if p.deployment_url %}
+                        <a href="{{ p.deployment_url }}" target="_blank" rel="noopener noreferrer">{{ p.title }}</a>
+                        {% elif p.github and not p.is_private %}
+                        <a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener noreferrer">{{ p.title }}</a>
+                        {% else %}
+                        {{ p.title }}
+                        {% endif %}
+                    </p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-work-links">
+                        {% if p.deployment_url %}
+                        <a href="{{ p.deployment_url }}" target="_blank" rel="noopener noreferrer">Live</a>
+                        {% endif %}
+                        {% if p.github and not p.is_private %}
+                        <a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener noreferrer">Code</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% if p.description %}
+                <p class="bm-work-desc">{{ p.description }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+            {% endfor %}
+            <div>
+                <a href="/projects/" class="bm-more-link">View all {{ collections.projects.length }} projects &rarr;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WRITINGS (Unified Essays + Journals, exact balajmarius.com style) -->
+<section class="bm-section" id="posts">
+    <div class="bm-section-head">
+        <h2 class="bm-label">Writings</h2>
+        <a href="/blogs/" class="bm-more-link">All {{ collections.writings.length }} pieces &rarr;</a>
+    </div>
+    <div class="bm-archive">
+        {% set currentYear = "" %}
+        {% for post in collections.writings %}
+            {% if loop.index0 < 10 %}
+            {% set postDate = post.data.date if post.data.date else post.date %}
+            {% set postYear = postDate | yearOf %}
+            {% if postYear != currentYear %}
+                {% if currentYear != "" %}
+                    </div>
+                </div>
+                {% endif %}
+                {% set currentYear = postYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <a href="{{ post.url }}" class="bm-entry-row">
+                            <span class="bm-entry-title">{{ post.data.title }}</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">{{ postDate | shortDate }}</span>
+                                {%- for tag in post.data.tags %}
+                                {%- if tag != "blogs" and tag != "journals" and loop.index0 == 1 %}
+                                <span class="bm-tag-pill {% if '/journals/' in post.url %}bm-tag-pill--purple{% endif %}">{{ tag }}</span>
+                                {%- endif %}
+                                {%- endfor %}
                             </div>
-                            <h3 class="h3">Experience</h3>
-                        </div>
+                        </a>
+            {% endif %}
+        {% endfor %}
+        {% if currentYear != "" %}
+                    </div>
+                </div>
+        {% endif %}
+    </div>
+</section>
 
-                        <ol class="timeline-list" id="experience-list">
-                            {% for item in experience %}
-                            <li class="timeline-item">
-                                <h4 class="h4 timeline-item-title">{{ item.role }} at {{ item.company }}</h4>
-                                <span>{{ item.date }}</span>
-                                <p class="timeline-text">{{ item.description }}</p>
-                            </li>
-                            {% endfor %}
-                        </ol>
-                    </section>
+<!-- BOOKSHELF (Top 3 stacked book bars + View bookshelf link) -->
+<section class="bm-section" id="bookshelf">
+    <div class="bm-section-head">
+        <h2 class="bm-label">Bookshelf</h2>
+    </div>
+    <div class="bm-shelf-stack">
+        {% for book in bookshelf %}
+        {% if loop.index0 < 3 %}
+        <a href="/bookshelf/" class="bm-book-bar" style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; width: {{ 400 + loop.index0 * 16 }}px;">
+            <div class="bm-book-labels">
+                <span class="bm-book-title">{{ book.title }}</span>
+                <span class="bm-book-author">{{ book.author }}</span>
+            </div>
+            {% if book.cover %}
+            <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover" loading="lazy" />
+            {% endif %}
+        </a>
+        {% endif %}
+        {% endfor %}
+    </div>
+    <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+        <a href="/bookshelf/" class="bm-more-link">View bookshelf &rarr;</a>
+    </div>
+</section>
 
-                    <section class="timeline">
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="book"
-                                ></ion-icon>
-                            </div>
-                            <h3 class="h3">Education</h3>
-                        </div>
-                        <ol class="timeline-list" id="education-list">
-                            {% for edu in education %}
-                            <li class="timeline-item">
-                                <h4 class="h4 timeline-item-title">{{ edu.institution }}</h4>
-                                <span>{{ edu.duration }}</span>
-                                <p class="timeline-text">{{ edu.description }}</p>
-                            </li>
-                            {% endfor %}
-                        </ol>
-                    </section>
-                </article>
+<!-- TEACHING & SPEAKING (Signature Ice-Blue Highlight Card) -->
+<section class="bm-section" id="teaching">
+    <div class="bm-blue-card-outer">
+        <div class="bm-blue-card-inner">
+            <div class="bm-section-head" style="margin-bottom: 0;">
+                <h2 class="bm-blue-card-title">Teaching &amp; Speaking</h2>
+                <a href="/events/" class="bm-more-link">All {{ events.length }} events &rarr;</a>
+            </div>
+            <div class="bm-stats-row">
+                <div>
+                    <p class="bm-stat-label">Sessions</p>
+                    <p class="bm-stat-val">{{ events.length }} events</p>
+                </div>
+                <div>
+                    <p class="bm-stat-label">Projects</p>
+                    <p class="bm-stat-val">{{ collections.projects.length }} built</p>
+                </div>
+                <div>
+                    <p class="bm-stat-label">Writing</p>
+                    <p class="bm-stat-val">{{ collections.blogs.length + collections.journals.length }} pieces</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

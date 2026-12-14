@@ -1,0 +1,140 @@
+[
+  {
+    "title": "Sandworm",
+    "author": "Andy Greenberg",
+    "year": "2024",
+    "category": "Cybersecurity",
+    "spineColor": "#0F172A",
+    "textColor": "#F8FAFC",
+    "notes": "Gripping narrative of state-sponsored cyberwarfare and NotPetya—essential context for modeling real-world cyber risk.",
+    "cover": "/assets/images/bookshelf/sandworm.jpg"
+  },
+  {
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "year": "2023",
+    "category": "Finance",
+    "spineColor": "#14532D",
+    "textColor": "#F0FDF4",
+    "notes": "Behavior matters far more than spreadsheets when it comes to compounding, risk, and long-term decisions.",
+    "cover": "/assets/images/bookshelf/the-psychology-of-money.jpg"
+  },
+  {
+    "title": "Same as Ever",
+    "author": "Morgan Housel",
+    "year": "2024",
+    "category": "Thinking",
+    "spineColor": "#1E3A8A",
+    "textColor": "#EFF6FF",
+    "notes": "Instead of predicting what changes next, study what never changes—human incentives, risk appetite, and storytelling.",
+    "cover": "/assets/images/bookshelf/same-as-ever.jpg"
+  },
+  {
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
+    "year": "2022",
+    "category": "Philosophy",
+    "spineColor": "#1C1917",
+    "textColor": "#FAFAF9",
+    "notes": "Private notes on stoic composure, duty, and focusing strictly on what is within your control.",
+    "cover": "/assets/images/bookshelf/meditations.jpg"
+  },
+  {
+    "title": "Hyperfocus",
+    "author": "Chris Bailey",
+    "year": "2023",
+    "category": "Focus",
+    "spineColor": "#7C2D12",
+    "textColor": "#FFF7ED",
+    "notes": "Practical framework for balancing deliberate deep attention with scatterfocus for creative problem solving.",
+    "cover": "/assets/images/bookshelf/hyperfocus.jpg"
+  },
+  {
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "year": "2021",
+    "category": "Communication",
+    "spineColor": "#7F1D1D",
+    "textColor": "#FEF2F2",
+    "notes": "Timeless principles on empathy, listening, and leading people without friction.",
+    "cover": "/assets/images/bookshelf/how-to-win-friends-and-influence-people.jpg"
+  },
+  {
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "author": "Mark Manson",
+    "year": "2022",
+    "category": "Mindset",
+    "spineColor": "#EA580C",
+    "textColor": "#FFF7ED",
+    "notes": "Choosing which struggles actually deserve your finite attention and energy.",
+    "cover": "/assets/images/bookshelf/the-subtle-art-of-not-giving-a-f-ck.jpg"
+  },
+  {
+    "title": "Think Straight",
+    "author": "Darius Foroux",
+    "year": "2022",
+    "category": "Thinking",
+    "spineColor": "#334155",
+    "textColor": "#F8FAFC",
+    "notes": "Cut mental noise by separating useful, actionable thoughts from unproductive overthinking.",
+    "cover": "/assets/images/bookshelf/think-straight.jpg"
+  },
+  {
+    "title": "Surrounded by Idiots",
+    "author": "Thomas Erikson",
+    "year": "2023",
+    "category": "Psychology",
+    "spineColor": "#B91C1C",
+    "textColor": "#FEF2F2",
+    "notes": "A practical lens on the DISC behavioral profiles and adapting how you communicate across teams.",
+    "cover": "/assets/images/bookshelf/surrounded-by-idiots.jpg"
+  },
+  {
+    "title": "Ikigai",
+    "author": "Héctor García & Francesc Miralles",
+    "year": "2022",
+    "category": "Life",
+    "spineColor": "#0369A1",
+    "textColor": "#F0F9FF",
+    "notes": "Finding the overlap between what you love, what you are good at, what the world needs, and what sustains you.",
+    "cover": "/assets/images/bookshelf/ikigai.jpg"
+  },
+  {
+    "title": "The Art of Being Alone",
+    "author": "Renuka Gavrani",
+    "year": "2024",
+    "category": "Reflection",
+    "spineColor": "#4C1D95",
+    "textColor": "#F5F3FF",
+    "notes": "Turning solitude into a deliberate space for clarity, self-reliance, and growth.",
+    "cover": "/assets/images/bookshelf/the-art-of-being-alone.jpg"
+  },
+  {
+    "title": "Harvard Business Review: Management Tips",
+    "author": "Harvard Business Review",
+    "year": "2023",
+    "category": "Management",
+    "spineColor": "#991B1B",
+    "textColor": "#FEF2F2",
+    "notes": "Concise, high-signal practices on delegation, feedback, and running effective teams."
+  },
+  {
+    "title": "Human First, Machine Second",
+    "author": "Vineet Nayar",
+    "year": "2024",
+    "category": "Leadership",
+    "spineColor": "#0F766E",
+    "textColor": "#F0FDFA",
+    "notes": "Putting people and culture at the center of technology-driven organizations."
+  },
+  {
+    "title": "Something Happened on the Way to Heaven",
+    "author": "Sudha Murty",
+    "year": "2023",
+    "category": "Stories",
+    "spineColor": "#B45309",
+    "textColor": "#FFFBEB",
+    "notes": "Heartwarming real-life stories of everyday kindness, humility, and human resilience.",
+    "cover": "/assets/images/bookshelf/something-happened-on-the-way-to-heaven.jpg"
+  }
+]

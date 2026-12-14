@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
         <meta name="description" content="A guide to maintaining site health in Google Search Console, optimizing for AI overviews, and enforcing strict schema formatting." />
         <meta name="keywords" content="Asif Sayyed, Data Scientist, Python Developer, Machine Learning Engineer, AI Portfolio, NLP, Deep Learning, Cyber Risk, Marsh, Mumbai, Data Science Portfolio" />
         <meta name="author" content="Asif Sayyed" />
-        <meta name="theme-color" content="#2b2b2c" />
+        <meta name="theme-color" content="#0e63ff" />
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large"
@@ -32,12 +32,12 @@
             content="mZ4YTDxw_emCHo0t3exypc7baNm8gDdt_ci72uqK1aY"
         />
 
-        <!-- Open Graph (used by LinkedIn, Facebook, Discord, Slack, etc.) -->
+        <!-- Open Graph -->
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://sayyedasif.com/blogs/google-search-console-best-practices/" />
         <meta property="og:title" content="Google Search Console &amp; AI Search Best Practices for Developers | Asif Sayyed" />
         <meta property="og:description" content="A guide to maintaining site health in Google Search Console, optimizing for AI overviews, and enforcing strict schema formatting." />
-        <meta property="og:image" content="https://sayyedasif.com/assets/images/og/portfolio-opengraph-index.webp" />
+        <meta property="og:image" content="https://sayyedasif.com/assets/images/og/generated/blogs-google-search-console-best-practices.png" />
         <meta property="og:site_name" content="Asif Sayyed Portfolio" />
         <meta property="og:locale" content="en_US" />
 
@@ -45,13 +45,14 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Google Search Console &amp; AI Search Best Practices for Developers | Asif Sayyed" />
         <meta name="twitter:description" content="A guide to maintaining site health in Google Search Console, optimizing for AI overviews, and enforcing strict schema formatting." />
-        <meta name="twitter:image" content="https://sayyedasif.com/assets/images/og/portfolio-opengraph-index.webp" />
+        <meta name="twitter:image" content="https://sayyedasif.com/assets/images/og/generated/blogs-google-search-console-best-practices.png" />
 
         <!-- favicon -->
         <link
-            rel="shortcut icon"
-            href="/assets/images/icons/icon-job.svg"
-            type="image/x-icon"
+            rel="icon"
+            href="/assets/images/icons/favicon.svg"
+            type="image/svg+xml"
+            sizes="any"
         />
 
         <!-- RSS Feed -->
@@ -61,41 +62,37 @@
             title="Asif Sayyed Blog Feed"
             href="https://sayyedasif.com/feed.xml"
         />
-        <script
-            type="module"
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-        ></script>
-        <script
-            nomodule
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-        ></script>
 
-        <!-- custom css link -->
-        <link rel="stylesheet" href="/assets/css/style.min.css" />
-
-        <!-- google font link -->
+        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono -->
+        <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+        <link
+            href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=general-sans@400,500,600,700&display=swap"
+            rel="stylesheet"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap"
             rel="stylesheet"
+        />
+
+        <!-- KaTeX & Syntax Highlighting for Journals -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+            crossorigin="anonymous"
         />
         <link
             rel="stylesheet"
-            type="text/css"
-            href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+            href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+            crossorigin="anonymous"
         />
-        <!-- preload LCP image -->
-        <link rel="preload" as="image" href="/assets/images/my-memoji.webp" />
 
-        <!-- preload critical resources -->
-        <link rel="preload" href="/assets/js/script.min.js" as="script" />
-
-
-        <!-- custom js link -->
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="/assets/css/style.min.css" />
         <script src="/assets/js/script.min.js" defer></script>
 
-        <!-- Structured Data (JSON-LD) â€” Person -->
+        <!-- Structured Data (JSON-LD) — Person -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -147,33 +144,9 @@
                     "R Programming",
                     "TensorFlow",
                     "PyTorch",
-                    "Scikit-learn",
-                    "Pandas",
-                    "NumPy",
-                    "Data Visualization",
-                    "Tableau",
-                    "Power BI",
-                    "Streamlit",
-                    "PySpark",
                     "Databricks",
-                    "AWS",
-                    "Cyber Risk Analytics",
-                    "XGBoost",
-                    "Keras",
-                    "MongoDB",
-                    "Web Scraping"
-                ],
-                "hasCredential": [
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "name": "IBM Data Science Professional Certificate",
-                        "credentialCategory": "Professional Certificate",
-                        "recognizedBy": {
-                            "@type": "Organization",
-                            "name": "IBM"
-                        },
-                        "url": "https://coursera.org/verify/professional-cert/MJD36RK7GYSD"
-                    }
+                    "Docker",
+                    "Cyber Risk Analytics"
                 ],
                 "sameAs": [
                     "https://github.com/Asifdotexe",
@@ -185,7 +158,7 @@
             }
         </script>
 
-        <!-- Structured Data (JSON-LD) â€” WebSite -->
+        <!-- Structured Data (JSON-LD) — WebSite -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -193,15 +166,15 @@
                 "@id": "https://sayyedasif.com/#website",
                 "name": "Asif Sayyed Portfolio",
                 "url": "https://sayyedasif.com/",
-                "description": "Portfolio website of Asif Sayyed, Data Scientist at Marsh.",
-                "author": { "@id": "https://sayyedasif.com/#person" },
+                "description": "Personal portfolio of Asif Sayyed — Data Scientist, Python & Machine Learning Engineer, Tech Educator, and Public Speaker.",
+                "publisher": { "@id": "https://sayyedasif.com/#person" },
                 "inLanguage": "en-US"
             }
         </script>
 
         
 
-        <!-- Google Analytics (GA4) â€” https://analytics.google.com -->
+        <!-- Google Analytics (GA4) -->
         <script
             async
             src="https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG"
@@ -218,199 +191,78 @@
     </head>
 
     <body>
-        <!-- MAIN -->
-        <main>
-            <!-- SIDEBAR -->
-            <aside class="sidebar" data-sidebar>
-                <div class="sidebar-info">
-                    <figure class="avatar-box">
-                        <img
-                            src="/assets/images/my-memoji.webp"
-                            alt="Asif Sayyed"
-                            width="80"
-                            loading="eager"
-                            fetchpriority="high"
-                        />
-                    </figure>
-
-                    <div class="info-content">
-                        <h1 class="name" title="Asif Sayyed - Data Scientist">
-                            Asif Sayyed
-                        </h1>
-                        <p class="title">Data Scientist</p>
-                    </div>
-
-                    <div class="sidebar-actions">
-                        <button class="info_more-btn" data-sidebar-btn>
-                            <span>Show Contacts</span>
-                            <ion-icon
-                                aria-hidden="true"
-                                name="chevron-down"
-                            ></ion-icon>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="sidebar-info_more">
-                    <div class="separator"></div>
-
-                    <ul class="contacts-list">
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="mail-outline"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Email</p>
-                                <a
-                                    href="mailto:hello@sayyedasif.com"
-                                    class="contact-link"
-                                    >hello@sayyedasif.com</a
-                                >
-                            </div>
-                        </li>
-
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="location"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Location</p>
-                                <address>Mumbai, Maharashtra, India</address>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <div class="separator"></div>
-
-                    <ul class="social-list">
-                        <li class="social-item">
-                            <a
-                                href="https://github.com/Asifdotexe"
-                                class="social-link"
-                                aria-label="GitHub Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-github"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://www.linkedin.com/in/sayyedasif/"
-                                class="social-link"
-                                aria-label="LinkedIn Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-linkedin"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://medium.com/@asifdotexe"
-                                class="social-link"
-                                aria-label="Medium Blog"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-medium"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://dev.to/asifdotexe"
-                                class="social-link"
-                                aria-label="dev.to Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="code-slash-outline"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://kc7cyber.com/profile/asifdotexe"
-                                class="social-link"
-                                aria-label="KC7 Cyber Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="shield-checkmark"
-                                ></ion-icon>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </aside>
-
-            <!-- #main-content -->
-            <div class="main-content">
-                <!-- #NAVBAR -->
-                <nav
-                    class="navbar"
-                    role="navigation"
-                    aria-label="Main navigation"
+        <!-- Floating Top-Left Pill Header (balajmarius.com) -->
+        <header class="bm-floating-header" data-floating-header>
+            <div class="bm-header-bar">
+                <a href="/" class="bm-monogram" aria-label="Home">A.</a>
+                <button
+                    type="button"
+                    class="bm-menu-btn"
+                    data-menu-toggle
+                    aria-expanded="false"
+                    aria-controls="bm-menu-drawer"
                 >
-                    <ul class="navbar-list">
-                        <li class="navbar-item">
-                            <a href="/" class="navbar-link ">About</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/projects/" class="navbar-link ">Projects</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/certifications/" class="navbar-link ">Certifications</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/events/" class="navbar-link ">Events</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/blogs/" class="navbar-link active">Blogs</a>
-                        </li>
-                    </ul>
-
-
+                    Menu
+                </button>
+            </div>
+            <div class="bm-menu-collapse">
+                <nav class="bm-menu-drawer" id="bm-menu-drawer" role="navigation" aria-label="Main navigation">
+                    <a href="/" style="--i:0" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>About</span>
+                    </a>
+                    <a href="/projects/" style="--i:1" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Projects</span>
+                    </a>
+                    <a href="/blogs/" style="--i:2" class="bm-nav-link active">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>Writings</span>
+                    </a>
+                    <a href="/bookshelf/" style="--i:3" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <span>Bookshelf</span>
+                    </a>
+                    <a href="/bookmarks/" style="--i:4" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Bookmarks</span>
+                    </a>
+                    <a href="/events/" style="--i:5" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <span>Teaching</span>
+                    </a>
+                    <a href="/certifications/" style="--i:6" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        <span>Credentials</span>
+                    </a>
                 </nav>
-                <article class="blogs active" data-page="blog-post">
-    <header>
-        <h2 class="h2 article-title">Blogs</h2>
-    </header>
-    <section class="blog-content-section">
-        <h1 class="blog-post-title">Google Search Console &amp; AI Search Best Practices for Developers</h1>
-        <a href="/blogs/" class="blog-back-btn" style="display: inline-block; margin-bottom: 20px; color: var(--vibrant-green); text-decoration: none;">← Back to Blogs</a>
+            </div>
+        </header>
+
+        <main class="bm-main">
+            <article class="ed-article ed-article--with-sidenotes">
+    <header class="ed-article-header">
+        <a href="/blogs/" class="ed-back-link">&larr; Writings</a>
+        <h1 class="ed-article-title">Google Search Console &amp; AI Search Best Practices for Developers</h1>
         
-        
-        <div style="color: var(--light-gray-70); font-size: 14px; margin-bottom: 20px;">
-            Published: 2026-06-22
+        <div class="ed-article-meta">
+            <time datetime="2026-06-22">2026-06-22</time>
+            
+            <span class="ed-meta-sep">&middot;</span>
+            <span class="ed-inline-tags">
+                <span class="ed-tag">seo</span>
+                <span class="ed-tag">google-search-console</span>
+                <span class="ed-tag">webdev</span>
+                <span class="ed-tag">troubleshooting</span>
+                <span class="ed-tag">ai-search</span>
+            </span>
+            
         </div>
         
-        
-        <div class="blog-post-content">
-            <p>Google Search Console (GSC) shows you how Google sees your site, but ranking is no longer just about traditional search. When I was building my own portfolio, I realized you don't have to be an SEO expert to manage this.</p>
+    </header>
+
+    <div class="ed-prose">
+        <p>Google Search Console (GSC) shows you how Google sees your site, but ranking is no longer just about traditional search. When I was building my own portfolio, I realized you don't have to be an SEO expert to manage this.</p>
 <p>As a developer, you can handle most SEO yourself with a few targeted changes in your code. This is what worked for my portfolio with both traditional crawlers and modern answer engines.</p>
 <hr>
 <h2>1. Regularly Monitor and Debug Indexing Status</h2>
@@ -432,43 +284,38 @@
 <p>A human-readable date like <code>&quot;dateModified&quot;: &quot;2026-05-28&quot;</code> will fail validation in Google's rich result parsers and throw an <code>Invalid datetime value</code> error in GSC.</p>
 <h3>The Fix</h3>
 <p>Append the time and UTC offset. If you updated the page at noon in Indian Standard Time (UTC+5:30), use:</p>
-<pre><code class="language-json">&quot;dateModified&quot;: &quot;2026-05-28T12:00:00+05:30&quot;
-</code></pre>
+<pre class="language-json"><code class="language-json"><span class="token property">"dateModified"</span><span class="token operator">:</span> <span class="token string">"2026-05-28T12:00:00+05:30"</span></code></pre>
 <p>If you do not need exact time, default to midnight UTC:</p>
-<pre><code class="language-json">&quot;dateModified&quot;: &quot;2026-05-28T00:00:00Z&quot;
-</code></pre>
-<p><a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/index.html#L234">The implementation is on <code>/index.html</code> at line 234.</a></p>
+<pre class="language-json"><code class="language-json"><span class="token property">"dateModified"</span><span class="token operator">:</span> <span class="token string">"2026-05-28T00:00:00Z"</span></code></pre>
+<p><a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/index.html#L234" target="_blank" rel="noopener noreferrer">The implementation is on <code>/index.html</code> at line 234.</a></p>
 <hr>
 <h2>4. Optimize for Passage-Level Citability (AEO)</h2>
 <p>AI Search Overviews like Perplexity, ChatGPT, or Google's AI Overviews work better with dense, definition-style blocks than fragmented paragraphs.</p>
 <p>I rewrote my &quot;About&quot; section as a direct third-person statement: <em>&quot;Asif Sayyed is a Data Science Specialist at Marsh McLennan's Cyber Risk Intelligence Center...&quot;</em> I kept it between 130 and 170 words. That range seems to be where AI overviews pick it up and quote it directly.</p>
-<p><a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/index.html#L422-L426">The implementation is on <code>/index.html</code> at line 424.</a></p>
+<p><a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/index.html#L422-L426" target="_blank" rel="noopener noreferrer">The implementation is on <code>/index.html</code> at line 424.</a></p>
 <hr>
 <h2>5. Implement Generative Engine Optimization (GEO) via <code>llms.txt</code></h2>
 <p>LLMs do not parse raw HTML well. A clean markdown file in your root directory gives AI crawlers something they can actually read.</p>
 <p>I placed an <code>llms.txt</code> with a high-level summary of my profile. For project links, I use explicit mapping instead of standard markdown links:</p>
-<pre><code class="language-text">- Project Name -&gt; https://link-to-project.com: Description of the project.
-</code></pre>
-<p>I also added an <code>llms-full.txt</code> with deeper context, architecture details, and dependency lists for RAG pipelines. <a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/llms.txt#L22-L43">The full version is at <code>/llms.txt</code> lines 22 through 43.</a></p>
+<pre class="language-text"><code class="language-text">- Project Name -> https://link-to-project.com: Description of the project.</code></pre>
+<p>I also added an <code>llms-full.txt</code> with deeper context, architecture details, and dependency lists for RAG pipelines. <a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/llms.txt#L22-L43" target="_blank" rel="noopener noreferrer">The full version is at <code>/llms.txt</code> lines 22 through 43.</a></p>
 <hr>
 <h2>6. Curate Your Crawler Traffic (<code>robots.txt</code>)</h2>
 <p>You should control which bots scrape your site. Some AI data scrapers pull content at scale without attribution.</p>
 <p>To block models training on the Common Crawl dataset, add this to your <code>robots.txt</code>:</p>
-<pre><code class="language-text">User-agent: CCBot
-Disallow: /
-</code></pre>
-<p>Append your sitemap URL at the bottom: <code>Sitemap: https://yourdomain.com/sitemap.xml</code>. <a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/robots.txt#L45-L47">You can see mine at <code>/robots.txt</code> line 46.</a></p>
+<pre class="language-text"><code class="language-text">User-agent: CCBot
+Disallow: /</code></pre>
+<p>Append your sitemap URL at the bottom: <code>Sitemap: https://yourdomain.com/sitemap.xml</code>. <a href="https://github.com/Asifdotexe/portfolio/blob/09056967ce623d69fe4d94c9d14a48f024cc1994/robots.txt#L45-L47" target="_blank" rel="noopener noreferrer">You can see mine at <code>/robots.txt</code> line 46.</a></p>
 <hr>
 <h2>Conclusion</h2>
-<p>You do not need an SEO agency to rank well. I treat GSC errors and AI optimization rules the same way I treat compile-time errors. Validate your structured data with the <a href="https://search.google.com/test/rich-results">Rich Results Test</a>. Keep your content machine-readable. Control which crawlers can access your portfolio. If you do those things, you will probably be fine.</p>
+<p>You do not need an SEO agency to rank well. I treat GSC errors and AI optimization rules the same way I treat compile-time errors. Validate your structured data with the <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Rich Results Test</a>. Keep your content machine-readable. Control which crawlers can access your portfolio. If you do those things, you will probably be fine.</p>
 <p><em>(The companion guide on implementing SEO, AEO, and GEO tags from scratch is here: <a href="/blogs/seo-geo-aeo-guide/">Implementing SEO, AEO, and GEO in a Developer Portfolio</a>)</em></p>
 <hr>
 <h3>About the Author</h3>
 <p><strong>Asif Sayyed</strong> is a Data Science Specialist at Marsh McLennan's Cyber Risk Intelligence Center, specializing in Python, Machine Learning, and Cyber Risk Analytics. He actively builds applications and open-source tools.</p>
-<p><strong>Did this guide help you?</strong> Check out my <a href="https://github.com/Asifdotexe">open-source projects on GitHub</a> or connect with me on <a href="https://www.linkedin.com/in/sayyedasif/">LinkedIn</a>.</p>
+<p><strong>Did this guide help you?</strong> Check out my <a href="https://github.com/Asifdotexe" target="_blank" rel="noopener noreferrer">open-source projects on GitHub</a> or connect with me on <a href="https://www.linkedin.com/in/sayyedasif/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
 
-        </div>
-    </section>
+    </div>
 </article>
 
 <script type="application/ld+json">
@@ -496,38 +343,51 @@ Disallow: /
 }
 </script>
 
-
-            </div>
         </main>
 
-        <!-- FOOTER -->
-        <footer
-            class="site-footer"
-            style="
-                text-align: center;
-                padding: 20px 15px;
-                color: var(--light-gray-70);
-                font-size: var(--fs-8);
-            "
-        >
-            <p>
-                &copy; <span id="current-year">2025</span> Asif Sayyed. All
-                rights reserved.
-            </p>
-            <p style="margin-top: 6px">
-                Data Scientist at Marsh &bull; Mumbai, India
-            </p>
-            <p style="margin-top: 6px">
-                <a
-                    href="/llms.txt"
-                    style="
-                        color: var(--light-gray-70);
-                        text-decoration: none;
-                        font-size: 10px;
-                    "
-                    >llms.txt</a
-                >
-            </p>
+        <!-- Signature Cobalt Blue Footer (balajmarius.com) -->
+        <footer id="contact" class="bm-footer">
+            <div class="bm-footer-inner">
+                <div class="bm-grid-12">
+                    <div class="bm-col-label">
+                        <h2 class="bm-label" style="color: inherit;">Contact</h2>
+                    </div>
+                    <div class="bm-col-body bm-footer-rows">
+                        <div class="bm-footer-row">
+                            <span>Email</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="mailto:hello@sayyedasif.com">hello@sayyedasif.com</a>
+                            <button type="button" class="bm-copy-btn" data-copy-email="hello@sayyedasif.com" aria-label="Copy email address">
+                                <span data-copy-label>Copy</span>
+                            </button>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>GitHub</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://github.com/Asifdotexe" target="_blank" rel="noopener noreferrer">@Asifdotexe</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>LinkedIn</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://www.linkedin.com/in/sayyedasif/" target="_blank" rel="noopener noreferrer">in/sayyedasif</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>Medium</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://medium.com/@asifdotexe" target="_blank" rel="noopener noreferrer">@asifdotexe</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bm-footer-colophon">
+                    <span>&copy; <span id="current-year">2026</span> Asif Sayyed &middot; Mumbai, India</span>
+                    <span>
+                        <a href="/feed.xml">RSS</a> &middot;
+                        <a href="/sitemap.xml">Sitemap</a> &middot;
+                        <a href="/llms.txt">llms.txt</a>
+                    </span>
+                </div>
+            </div>
         </footer>
     </body>
 </html>

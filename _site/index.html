@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
         <meta name="description" content="Data Scientist at Marsh specializing in Python, Machine Learning, NLP, and Cyber Risk Analytics. Explore my projects and experience." />
         <meta name="keywords" content="Asif Sayyed, Data Scientist, Python Developer, Machine Learning Engineer, AI Portfolio, NLP, Deep Learning, Cyber Risk, Marsh, Mumbai, Data Science Portfolio" />
         <meta name="author" content="Asif Sayyed" />
-        <meta name="theme-color" content="#2b2b2c" />
+        <meta name="theme-color" content="#0e63ff" />
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large"
@@ -32,12 +32,12 @@
             content="mZ4YTDxw_emCHo0t3exypc7baNm8gDdt_ci72uqK1aY"
         />
 
-        <!-- Open Graph (used by LinkedIn, Facebook, Discord, Slack, etc.) -->
+        <!-- Open Graph -->
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://sayyedasif.com/" />
         <meta property="og:title" content="Asif Sayyed | Data Scientist, Public Speaker &amp; Tech Educator" />
         <meta property="og:description" content="Data Scientist at Marsh specializing in Python, Machine Learning, NLP, and Cyber Risk Analytics. Explore my projects and experience." />
-        <meta property="og:image" content="https://sayyedasif.com/assets/images/og/portfolio-opengraph-index.webp" />
+        <meta property="og:image" content="https://sayyedasif.com/assets/images/og/generated/home.png" />
         <meta property="og:site_name" content="Asif Sayyed Portfolio" />
         <meta property="og:locale" content="en_US" />
 
@@ -45,13 +45,14 @@
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Asif Sayyed | Data Scientist, Public Speaker &amp; Tech Educator" />
         <meta name="twitter:description" content="Data Scientist at Marsh specializing in Python, Machine Learning, NLP, and Cyber Risk Analytics. Explore my projects and experience." />
-        <meta name="twitter:image" content="https://sayyedasif.com/assets/images/og/portfolio-opengraph-index.webp" />
+        <meta name="twitter:image" content="https://sayyedasif.com/assets/images/og/generated/home.png" />
 
         <!-- favicon -->
         <link
-            rel="shortcut icon"
-            href="/assets/images/icons/icon-job.svg"
-            type="image/x-icon"
+            rel="icon"
+            href="/assets/images/icons/favicon.svg"
+            type="image/svg+xml"
+            sizes="any"
         />
 
         <!-- RSS Feed -->
@@ -61,41 +62,37 @@
             title="Asif Sayyed Blog Feed"
             href="https://sayyedasif.com/feed.xml"
         />
-        <script
-            type="module"
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-        ></script>
-        <script
-            nomodule
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-        ></script>
 
-        <!-- custom css link -->
-        <link rel="stylesheet" href="/assets/css/style.min.css" />
-
-        <!-- google font link -->
+        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono -->
+        <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+        <link
+            href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=general-sans@400,500,600,700&display=swap"
+            rel="stylesheet"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap"
             rel="stylesheet"
+        />
+
+        <!-- KaTeX & Syntax Highlighting for Journals -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+            crossorigin="anonymous"
         />
         <link
             rel="stylesheet"
-            type="text/css"
-            href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+            href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+            crossorigin="anonymous"
         />
-        <!-- preload LCP image -->
-        <link rel="preload" as="image" href="/assets/images/my-memoji.webp" />
 
-        <!-- preload critical resources -->
-        <link rel="preload" href="/assets/js/script.min.js" as="script" />
-
-
-        <!-- custom js link -->
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="/assets/css/style.min.css" />
         <script src="/assets/js/script.min.js" defer></script>
 
-        <!-- Structured Data (JSON-LD) â€” Person -->
+        <!-- Structured Data (JSON-LD) — Person -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -147,33 +144,9 @@
                     "R Programming",
                     "TensorFlow",
                     "PyTorch",
-                    "Scikit-learn",
-                    "Pandas",
-                    "NumPy",
-                    "Data Visualization",
-                    "Tableau",
-                    "Power BI",
-                    "Streamlit",
-                    "PySpark",
                     "Databricks",
-                    "AWS",
-                    "Cyber Risk Analytics",
-                    "XGBoost",
-                    "Keras",
-                    "MongoDB",
-                    "Web Scraping"
-                ],
-                "hasCredential": [
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "name": "IBM Data Science Professional Certificate",
-                        "credentialCategory": "Professional Certificate",
-                        "recognizedBy": {
-                            "@type": "Organization",
-                            "name": "IBM"
-                        },
-                        "url": "https://coursera.org/verify/professional-cert/MJD36RK7GYSD"
-                    }
+                    "Docker",
+                    "Cyber Risk Analytics"
                 ],
                 "sameAs": [
                     "https://github.com/Asifdotexe",
@@ -185,7 +158,7 @@
             }
         </script>
 
-        <!-- Structured Data (JSON-LD) â€” WebSite -->
+        <!-- Structured Data (JSON-LD) — WebSite -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -193,8 +166,8 @@
                 "@id": "https://sayyedasif.com/#website",
                 "name": "Asif Sayyed Portfolio",
                 "url": "https://sayyedasif.com/",
-                "description": "Portfolio website of Asif Sayyed, Data Scientist at Marsh.",
-                "author": { "@id": "https://sayyedasif.com/#person" },
+                "description": "Personal portfolio of Asif Sayyed — Data Scientist, Python & Machine Learning Engineer, Tech Educator, and Public Speaker.",
+                "publisher": { "@id": "https://sayyedasif.com/#person" },
                 "inLanguage": "en-US"
             }
         </script>
@@ -211,12 +184,12 @@
                 "isPartOf": { "@id": "https://sayyedasif.com/#website" },
                 "mainEntity": { "@id": "https://sayyedasif.com/#person" },
                 "inLanguage": "en-US",
-                "dateModified": "2026-06-22T12:00:00+05:30"
+                "dateModified": "2026-12-14T10:56:00+05:30"
             }
         </script>
         
 
-        <!-- Google Analytics (GA4) â€” https://analytics.google.com -->
+        <!-- Google Analytics (GA4) -->
         <script
             async
             src="https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG"
@@ -233,576 +206,635 @@
     </head>
 
     <body>
-        <!-- MAIN -->
-        <main>
-            <!-- SIDEBAR -->
-            <aside class="sidebar" data-sidebar>
-                <div class="sidebar-info">
-                    <figure class="avatar-box">
-                        <img
-                            src="/assets/images/my-memoji.webp"
-                            alt="Asif Sayyed"
-                            width="80"
-                            loading="eager"
-                            fetchpriority="high"
-                        />
-                    </figure>
-
-                    <div class="info-content">
-                        <h1 class="name" title="Asif Sayyed - Data Scientist">
-                            Asif Sayyed
-                        </h1>
-                        <p class="title">Data Scientist</p>
-                    </div>
-
-                    <div class="sidebar-actions">
-                        <button class="info_more-btn" data-sidebar-btn>
-                            <span>Show Contacts</span>
-                            <ion-icon
-                                aria-hidden="true"
-                                name="chevron-down"
-                            ></ion-icon>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="sidebar-info_more">
-                    <div class="separator"></div>
-
-                    <ul class="contacts-list">
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="mail-outline"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Email</p>
-                                <a
-                                    href="mailto:hello@sayyedasif.com"
-                                    class="contact-link"
-                                    >hello@sayyedasif.com</a
-                                >
-                            </div>
-                        </li>
-
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="location"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Location</p>
-                                <address>Mumbai, Maharashtra, India</address>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <div class="separator"></div>
-
-                    <ul class="social-list">
-                        <li class="social-item">
-                            <a
-                                href="https://github.com/Asifdotexe"
-                                class="social-link"
-                                aria-label="GitHub Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-github"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://www.linkedin.com/in/sayyedasif/"
-                                class="social-link"
-                                aria-label="LinkedIn Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-linkedin"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://medium.com/@asifdotexe"
-                                class="social-link"
-                                aria-label="Medium Blog"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-medium"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://dev.to/asifdotexe"
-                                class="social-link"
-                                aria-label="dev.to Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="code-slash-outline"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://kc7cyber.com/profile/asifdotexe"
-                                class="social-link"
-                                aria-label="KC7 Cyber Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="shield-checkmark"
-                                ></ion-icon>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </aside>
-
-            <!-- #main-content -->
-            <div class="main-content">
-                <!-- #NAVBAR -->
-                <nav
-                    class="navbar"
-                    role="navigation"
-                    aria-label="Main navigation"
+        <!-- Floating Top-Left Pill Header (balajmarius.com) -->
+        <header class="bm-floating-header" data-floating-header>
+            <div class="bm-header-bar">
+                <a href="/" class="bm-monogram" aria-label="Home">A.</a>
+                <button
+                    type="button"
+                    class="bm-menu-btn"
+                    data-menu-toggle
+                    aria-expanded="false"
+                    aria-controls="bm-menu-drawer"
                 >
-                    <ul class="navbar-list">
-                        <li class="navbar-item">
-                            <a href="/" class="navbar-link active">About</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/projects/" class="navbar-link ">Projects</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/certifications/" class="navbar-link ">Certifications</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/events/" class="navbar-link ">Events</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/blogs/" class="navbar-link ">Blogs</a>
-                        </li>
-                    </ul>
-
-
-                </nav>
-                <!-- ABOUT -->
-                <article class="about active" data-page="about">
-                    <header>
-                        <h2 class="h2 article-title">About me</h2>
-                    </header>
-
-                    <section class="about-text">
-                        <p>
-                            <b
-                                >Asif Sayyed is a Data Science Specialist at
-                                <a
-                                    href="https://marsh.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style="
-                                        color: inherit;
-                                        text-decoration: underline;
-                                        display: inline;
-                                    "
-                                    >Marsh</a
-                                >'s Cyber Risk Intelligence Center in Mumbai</b
-                            >, where he specializes in turning complex data into
-                            clear, actionable solutions for the insurance
-                            industry.
-                        </p>
-                        <p>
-                            With a comprehensive background in Data Science and
-                            Business Analytics, Asif leverages tools like
-                            Python, SQL, and Databricks to model cyber risks and
-                            build robust, data-driven applications.
-                        </p>
-                        <p>
-                            He draws inspiration from the strategist Sun Tzu,
-                            who wrote,
-                            <i
-                                >"In the midst of chaos, there is also
-                                opportunity."</i
-                            >
-                            Approaching raw data as that chaos, Asif's work
-                            focuses on uncovering the opportunities hidden
-                            within it.
-                        </p>
-                        <p>
-                            Moving beyond standard analysis, he actively builds
-                            scalable solutions that translate complex numbers
-                            into practical tools. If you are a developer,
-                            recruiter, or simply curious about data science,
-                            feel free to browse his portfolio and explore his
-                            open-source projects.
-                        </p>
-                    </section>
-
-                    <!--
-          - service
-        -->
-
-                    <section class="service">
-                        <h3 class="h3 service-title">
-                            What I'm currently doing?
-                        </h3>
-
-                        <ul class="service-list">
-                            <li class="service-item">
-                                <div class="service-icon-box">
-                                    <img
-                                        src="./assets/images/icons/icon-job.svg"
-                                        alt="Corporate role icon"
-                                        loading="lazy"
-                                        width="40"
-                                        height="40"
-                                    />
-                                </div>
-                                <div class="service-content-box">
-                                    <h4 class="h4 service-item-title">
-                                        Corporate Overview
-                                    </h4>
-                                    <p class="service-item-text">
-                                        Specialist - Data Science @ Marsh at the
-                                        Cyber Risk and Intelligence Center
-                                        (CRIC).
-                                    </p>
-                                </div>
-                            </li>
-
-                            <li
-                                class="service-item"
-                                style="cursor: pointer"
-                                onclick="
-                                    window.open(
-                                        'https://github.com/Asifdotexe/yoink',
-                                        '_blank',
-                                    )
-                                "
-                            >
-                                <div class="service-icon-box">
-                                    <ion-icon
-                                        aria-hidden="true"
-                                        name="code-slash-outline"
-                                        style="
-                                            font-size: 40px;
-                                            color: var(--vibrant-green);
-                                            margin: auto;
-                                            display: block;
-                                        "
-                                    ></ion-icon>
-                                </div>
-                                <div class="service-content-box">
-                                    <h4 class="h4 service-item-title">
-                                        Open Source
-                                    </h4>
-                                    <p class="service-item-text">
-                                        Building Yoink, an open-source project.
-                                        Try it out, review the code, or
-                                        contribute.
-                                    </p>
-                                </div>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!--
-<!~~
-          - testimonials
-        ~~>
-
-                    <section class="testimonials">
-                        <div class="testimonials-header">
-                            <h3 class="h3 testimonials-title">Testimonials</h3>
-                            <a
-                                id="recommendMeButton"
-                                href="https://www.linkedin.com/in/sayyedasif/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="form-btn"
-                            >
-                                <ion-icon aria-hidden="true" name="ribbon"></ion-icon>
-                                Recommend Me on LinkedIn
-                            </a>
-                        </div>
-
-                        <script>
-                            // Your LinkedIn Profile URL
-                            const linkedInProfileURL =
-                                "https://www.linkedin.com/in/sayyedasif/";
-
-                            // Adding Dynamic Redirection to Recommendations Section
-                            document.getElementById("recommendMeButton").href =
-                                linkedInProfileURL +
-                                "edit/forms/recommendation/write";
-                        </script>
-
-                        <ul class="testimonials-list has-scrollbar">
-                            <li class="testimonials-item">
-                                <div
-                                    class="content-card"
-                                    data-testimonials-item
-                                >
-                                    <figure class="testimonials-avatar-box">
-                                        <img
-                                            src="./assets/images/icons/icon-linkedin.svg"
-                                            alt="Prof. Awesh Bhornya"
-                                            loading="lazy"
-                                            width="60"
-                                            data-testimonials-avatar
-                                        />
-                                    </figure>
-
-                                    <h4
-                                        class="h4 testimonials-item-title"
-                                        data-testimonials-title
-                                    >
-                                        Prof. Awesh Bhornya @SDBI
-                                    </h4>
-
-                                    <div
-                                        class="testimonials-text"
-                                        data-testimonials-text
-                                    >
-                                        <p>
-                                            I highly recommend Asif Sayyed as an
-                                            exceptionally talented student. I
-                                            had the pleasure of teaching him
-                                            Excel, Excel VBA, and Power BI
-                                            during the B. Sc in Data Science
-                                            program. Asif's aptitude for these
-                                            subjects is truly impressive, and
-                                            his dedication to mastering them
-                                            sets him apart. He approaches
-                                            challenges with enthusiasm and
-                                            consistently produces high-quality
-                                            work. Asif's passion for data
-                                            science is evident, and I have no
-                                            doubt that he will excel in any
-                                            future endeavors in this field.
-                                        </p>
-                                    </div>
-                                </div>
-                            </li>
-
-                    </ul>
-                    </section>
-
-                    <!~~
-          - testimonials modal
-        ~~>
-
-                    <div class="modal-container" data-modal-container>
-                        <div class="overlay" data-overlay></div>
-
-                        <section class="testimonials-modal">
-                            <button
-                                class="modal-close-btn"
-                                data-modal-close-btn
-                            >
-                                <ion-icon aria-hidden="true" name="close-outline"></ion-icon>
-                            </button>
-
-                            <div class="modal-img-wrapper">
-                                <figure class="modal-avatar-box">
-                                    <img
-                                        src="./assets/images/my-memoji.webp"
-                                        alt="Asif Sayyed"
-                                        loading="lazy"
-                                        width="80"
-                                        data-modal-img
-                                    />
-                                </figure>
-
-                                <img
-                                    src="./assets/images/icons/icon-quote.svg"
-                                    alt="quote icon"
-                                    loading="lazy"
-                                />
-                            </div>
-
-                            <div class="modal-content">
-                                <h4 class="h3 modal-title" data-modal-title>
-                                    Daniel lewis
-                                </h4>
-
-                                <!~~ <time datetime="2021-06-14">14 June, 2021</time> ~~>
-
-                                <div data-modal-text>
-                                    <p>
-                                        Richard was hired to create a corporate
-                                        identity. We were very pleased with the
-                                        work done. She has a lot of experience
-                                        and is very concerned about the needs of
-                                        client. Lorem ipsum dolor sit amet,
-                                        ullamcous cididt consectetur adipiscing
-                                        elit, seds do et eiusmod tempor
-                                        incididunt ut laborels dolore magnarels
-                                        alia.
-                                    </p>
-                                </div>
-                            </div>
-                        </section>
-                    </div>
--->
-
-                    <section class="timeline">
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-github"
-                                ></ion-icon>
-                            </div>
-                            <h3 class="h3">GitHub Contributions</h3>
-                        </div>
-                        <div class="contribution-chart">
-                            <img
-                                src="https://ghchart.rshah.org/Asifdotexe"
-                                alt="Asifdotexe's Github chart"
-                                loading="lazy"
-                            />
-                        </div>
-                    </section>
-                    <section
-                        class="cwo-section timeline"
-                        style="margin-top: 30px"
-                    >
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="git-branch-outline"
-                                ></ion-icon>
-                            </div>
-                            <h3 class="h3">Latest Activity</h3>
-                        </div>
-                        <div id="cwo-content">
-                            
-                            <div style="background: var(--eerie-black-2); border: 1px solid var(--jet); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-2); transition: var(--transition-1);">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-                                    <h4 class="h4" style="margin: 0;">
-                                        <a href="https://github.com/Asifdotexe/journals" target="_blank" rel="noopener noreferrer" style="color: var(--white-2); text-decoration: none; transition: var(--transition-1);">journals</a>
-                                    </h4>
-                                    <time style="color: var(--light-gray-70); font-size: var(--fs-6); display: flex; align-items: center; gap: 5px;">
-                                        <ion-icon name="time-outline"></ion-icon>Nov 02, 2026
-                                    </time>
-                                </div>
-                                <p class="timeline-text" style="margin: 0; padding: 0;">
-                                    <a href="https://github.com/Asifdotexe/journals/commit/2e2adc5586ab7d2e2dd6eaeec3b2124645fcfb6f" target="_blank" rel="noopener noreferrer" style="color: var(--light-gray); text-decoration: none; display: flex; align-items: flex-start; gap: 8px;">
-                                        <ion-icon name="git-commit-outline" style="margin-top: 3px; color: var(--vibrant-green); flex-shrink: 0;"></ion-icon>
-                                        <span style="transition: var(--transition-1);">#28 introduce theseus tag</span>
-                                    </a>
-                                </p>
-                            </div>
-                            
-                        </div>
-                    </section>
-
-                    <section class="timeline">
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="bar-chart"
-                                ></ion-icon>
-                            </div>
-                            <h3 class="h3">Experience</h3>
-                        </div>
-
-                        <ol class="timeline-list" id="experience-list">
-                            
-                            <li class="timeline-item">
-                                <h4 class="h4 timeline-item-title">Specialist - Data Science at Marsh</h4>
-                                <span>5th May 2025 - Present</span>
-                                <p class="timeline-text">Currently working as a Specialist - Data Science at the Cyber Risk Intelligence Center.</p>
-                            </li>
-                            
-                            <li class="timeline-item">
-                                <h4 class="h4 timeline-item-title">Graduate Trainee - Data Science at Marsh</h4>
-                                <span>28th December 2023 - 27th December 2024</span>
-                                <p class="timeline-text">Worked as a Graduate Trainee Data Scientist at the Cyber Risk Intelligence Center.</p>
-                            </li>
-                            
-                        </ol>
-                    </section>
-
-                    <section class="timeline">
-                        <div class="title-wrapper">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="book"
-                                ></ion-icon>
-                            </div>
-                            <h3 class="h3">Education</h3>
-                        </div>
-                        <ol class="timeline-list" id="education-list">
-                            
-                            <li class="timeline-item">
-                                <h4 class="h4 timeline-item-title">SDBI - School of Data Science and Business Intelligence, Goregaon (West)</h4>
-                                <span>2022 - 2025</span>
-                                <p class="timeline-text">Completed my Bachelor&#39;s in Data Science and Business Analytics from SDBI, Mumbai University.</p>
-                            </li>
-                            
-                        </ol>
-                    </section>
-                </article>
+                    Menu
+                </button>
             </div>
+            <div class="bm-menu-collapse">
+                <nav class="bm-menu-drawer" id="bm-menu-drawer" role="navigation" aria-label="Main navigation">
+                    <a href="/" style="--i:0" class="bm-nav-link active">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>About</span>
+                    </a>
+                    <a href="/projects/" style="--i:1" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Projects</span>
+                    </a>
+                    <a href="/blogs/" style="--i:2" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>Writings</span>
+                    </a>
+                    <a href="/bookshelf/" style="--i:3" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <span>Bookshelf</span>
+                    </a>
+                    <a href="/bookmarks/" style="--i:4" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Bookmarks</span>
+                    </a>
+                    <a href="/events/" style="--i:5" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <span>Teaching</span>
+                    </a>
+                    <a href="/certifications/" style="--i:6" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        <span>Credentials</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="bm-main">
+            
+<!-- ABOUT / HERO -->
+<section class="bm-hero" id="about">
+    <h1 class="bm-hero-h1">
+        <span class="bm-line bm-enter">
+            <span class="bm-serif-i bm-blue bm-squiggle-wrap">Data scientist<span class="bm-squiggle-clip" aria-hidden="true"><svg class="bm-squiggle-svg" viewBox="0 0 360 12" preserveAspectRatio="none"><path class="bm-squiggle-path" d="M0,6 Q15,1 30,6 T60,6 T90,6 T120,6 T150,6 T180,6 T210,6 T240,6 T270,6 T300,6 T330,6 T360,6" /></svg></span></span> turned <span class="bm-serif-i">builder</span>.
+        </span>
+        <span class="bm-line bm-enter bm-delay-1">
+            I turn <span class="bm-serif-i">raw chaos</span> into <span class="bm-serif-i bm-blue">systems</span>.
+        </span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p class="bm-enter bm-delay-2">
+            I'm Asif Sayyed. I've spent half a decade in data science, starting at SDBI, Mumbai University, and now at
+            <a href="https://marsh.com/" target="_blank" rel="noopener noreferrer">Marsh</a>'s
+            Cyber Risk Intelligence Center, where I work with sharp folks to build models that quantify cyber risk.
+        </p>
+        <p class="bm-enter bm-delay-3">
+            Outside of work, I like exploring ideas and turning them into real
+            <a href="#selected">open-source projects</a>. I also
+            <a href="#teaching">teach</a> students breaking into the field and
+            <a href="#posts">write</a> essays and journals so I don't forget what I figured out.
+        </p>
+        <p class="bm-enter bm-delay-4">
+            When I'm away from the terminal, I'm usually
+            <a href="#bookshelf">reading</a> philosophy, picking up new mental models, or watching the UFC.
+        </p>
+    </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION (12-col grid + connecting hairlines) -->
+<section class="bm-section bm-enter bm-delay-5" id="experience">
+    <div class="bm-grid-12">
+        <div class="bm-col-label">
+            <h2 class="bm-label">Experience</h2>
+        </div>
+        <div class="bm-col-body">
+            
+            
+                
+                    
+                    
+                    <div class="bm-exp-item">
+                        <p class="bm-exp-company">Marsh</p>
+                        <div class="bm-exp-roles">
+                
+                            <div class="bm-exp-row bm-exp-row--step">
+                                <span class="bm-step-node is-current" aria-hidden="true"></span>
+                                <p class="bm-exp-role">Senior Specialist - Data Science</p>
+                                <div class="bm-hairline"></div>
+                                
+                                <div class="bm-today">
+                                    <span class="bm-dot"></span>
+                                    <span>Today</span>
+                                </div>
+                                
+                            </div>
+            
+                
+                            <div class="bm-exp-row bm-exp-row--step">
+                                <span class="bm-step-node " aria-hidden="true"></span>
+                                <p class="bm-exp-role">Specialist - Data Science</p>
+                                <div class="bm-hairline"></div>
+                                
+                                <div class="bm-date-pill">May 2025 - Dec 2026</div>
+                                
+                            </div>
+            
+                
+                            <div class="bm-exp-row bm-exp-row--step">
+                                <span class="bm-step-node " aria-hidden="true"></span>
+                                <p class="bm-exp-role">Graduate Trainee - Data Science</p>
+                                <div class="bm-hairline"></div>
+                                
+                                <div class="bm-date-pill">Dec 2023 - Dec 2024</div>
+                                
+                            </div>
+            
+            
+                        </div>
+                    </div>
+            
+
+            
+            <div class="bm-exp-item">
+                <p class="bm-exp-company">SDBI - School of Data Science and Business Intelligence, Goregaon (West)</p>
+                <div class="bm-exp-row">
+                    <p class="bm-exp-role">B.Sc. Data Science &amp; Business Analytics</p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-date-pill">2022 - 2025</div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- GitHub Activity Calendar -->
+    <div class="bm-gh-wrap">
+        <div class="bm-gh-scroll" id="bm-gh-calendar"></div>
+        <script id="bm-gh-seed" type="application/json">{"total":{"lastYear":2553},"contributions":[{"date":"2025-12-14","count":11,"level":2},{"date":"2025-12-15","count":10,"level":1},{"date":"2025-12-16","count":0,"level":0},{"date":"2025-12-17","count":0,"level":0},{"date":"2025-12-18","count":0,"level":0},{"date":"2025-12-19","count":0,"level":0},{"date":"2025-12-20","count":0,"level":0},{"date":"2025-12-21","count":0,"level":0},{"date":"2025-12-22","count":0,"level":0},{"date":"2025-12-23","count":0,"level":0},{"date":"2025-12-24","count":0,"level":0},{"date":"2025-12-25","count":0,"level":0},{"date":"2025-12-26","count":0,"level":0},{"date":"2025-12-27","count":0,"level":0},{"date":"2025-12-28","count":0,"level":0},{"date":"2025-12-29","count":0,"level":0},{"date":"2025-12-30","count":11,"level":2},{"date":"2025-12-31","count":16,"level":2},{"date":"2026-01-01","count":7,"level":1},{"date":"2026-01-02","count":18,"level":2},{"date":"2026-01-03","count":35,"level":4},{"date":"2026-01-04","count":40,"level":4},{"date":"2026-01-05","count":7,"level":1},{"date":"2026-01-06","count":9,"level":1},{"date":"2026-01-07","count":25,"level":3},{"date":"2026-01-08","count":5,"level":1},{"date":"2026-01-09","count":16,"level":2},{"date":"2026-01-10","count":19,"level":2},{"date":"2026-01-11","count":52,"level":4},{"date":"2026-01-12","count":2,"level":1},{"date":"2026-01-13","count":1,"level":1},{"date":"2026-01-14","count":1,"level":1},{"date":"2026-01-15","count":29,"level":3},{"date":"2026-01-16","count":3,"level":1},{"date":"2026-01-17","count":16,"level":2},{"date":"2026-01-18","count":27,"level":3},{"date":"2026-01-19","count":15,"level":2},{"date":"2026-01-20","count":4,"level":1},{"date":"2026-01-21","count":1,"level":1},{"date":"2026-01-22","count":0,"level":0},{"date":"2026-01-23","count":27,"level":3},{"date":"2026-01-24","count":17,"level":2},{"date":"2026-01-25","count":16,"level":2},{"date":"2026-01-26","count":14,"level":2},{"date":"2026-01-27","count":6,"level":1},{"date":"2026-01-28","count":21,"level":3},{"date":"2026-01-29","count":2,"level":1},{"date":"2026-01-30","count":3,"level":1},{"date":"2026-01-31","count":30,"level":3},{"date":"2026-02-01","count":16,"level":2},{"date":"2026-02-02","count":4,"level":1},{"date":"2026-02-03","count":2,"level":1},{"date":"2026-02-04","count":5,"level":1},{"date":"2026-02-05","count":3,"level":1},{"date":"2026-02-06","count":15,"level":2},{"date":"2026-02-07","count":25,"level":3},{"date":"2026-02-08","count":26,"level":3},{"date":"2026-02-09","count":6,"level":1},{"date":"2026-02-10","count":16,"level":2},{"date":"2026-02-11","count":3,"level":1},{"date":"2026-02-12","count":0,"level":0},{"date":"2026-02-13","count":1,"level":1},{"date":"2026-02-14","count":8,"level":1},{"date":"2026-02-15","count":7,"level":1},{"date":"2026-02-16","count":26,"level":3},{"date":"2026-02-17","count":9,"level":1},{"date":"2026-02-18","count":2,"level":1},{"date":"2026-02-19","count":0,"level":0},{"date":"2026-02-20","count":9,"level":1},{"date":"2026-02-21","count":25,"level":3},{"date":"2026-02-22","count":1,"level":1},{"date":"2026-02-23","count":0,"level":0},{"date":"2026-02-24","count":1,"level":1},{"date":"2026-02-25","count":0,"level":0},{"date":"2026-02-26","count":0,"level":0},{"date":"2026-02-27","count":1,"level":1},{"date":"2026-02-28","count":19,"level":2},{"date":"2026-03-01","count":6,"level":1},{"date":"2026-03-02","count":5,"level":1},{"date":"2026-03-03","count":5,"level":1},{"date":"2026-03-04","count":9,"level":1},{"date":"2026-03-05","count":0,"level":0},{"date":"2026-03-06","count":10,"level":1},{"date":"2026-03-07","count":3,"level":1},{"date":"2026-03-08","count":1,"level":1},{"date":"2026-03-09","count":5,"level":1},{"date":"2026-03-10","count":0,"level":0},{"date":"2026-03-11","count":3,"level":1},{"date":"2026-03-12","count":0,"level":0},{"date":"2026-03-13","count":5,"level":1},{"date":"2026-03-14","count":4,"level":1},{"date":"2026-03-15","count":0,"level":0},{"date":"2026-03-16","count":0,"level":0},{"date":"2026-03-17","count":0,"level":0},{"date":"2026-03-18","count":3,"level":1},{"date":"2026-03-19","count":5,"level":1},{"date":"2026-03-20","count":1,"level":1},{"date":"2026-03-21","count":0,"level":0},{"date":"2026-03-22","count":4,"level":1},{"date":"2026-03-23","count":22,"level":3},{"date":"2026-03-24","count":1,"level":1},{"date":"2026-03-25","count":13,"level":2},{"date":"2026-03-26","count":0,"level":0},{"date":"2026-03-27","count":4,"level":1},{"date":"2026-03-28","count":13,"level":2},{"date":"2026-03-29","count":2,"level":1},{"date":"2026-03-30","count":0,"level":0},{"date":"2026-03-31","count":1,"level":1},{"date":"2026-04-01","count":11,"level":2},{"date":"2026-04-02","count":10,"level":1},{"date":"2026-04-03","count":12,"level":2},{"date":"2026-04-04","count":31,"level":4},{"date":"2026-04-05","count":20,"level":2},{"date":"2026-04-06","count":4,"level":1},{"date":"2026-04-07","count":2,"level":1},{"date":"2026-04-08","count":24,"level":3},{"date":"2026-04-09","count":1,"level":1},{"date":"2026-04-10","count":24,"level":3},{"date":"2026-04-11","count":25,"level":3},{"date":"2026-04-12","count":10,"level":1},{"date":"2026-04-13","count":0,"level":0},{"date":"2026-04-14","count":0,"level":0},{"date":"2026-04-15","count":8,"level":1},{"date":"2026-04-16","count":0,"level":0},{"date":"2026-04-17","count":0,"level":0},{"date":"2026-04-18","count":6,"level":1},{"date":"2026-04-19","count":0,"level":0},{"date":"2026-04-20","count":0,"level":0},{"date":"2026-04-21","count":0,"level":0},{"date":"2026-04-22","count":0,"level":0},{"date":"2026-04-23","count":1,"level":1},{"date":"2026-04-24","count":2,"level":1},{"date":"2026-04-25","count":0,"level":0},{"date":"2026-04-26","count":0,"level":0},{"date":"2026-04-27","count":0,"level":0},{"date":"2026-04-28","count":0,"level":0},{"date":"2026-04-29","count":0,"level":0},{"date":"2026-04-30","count":0,"level":0},{"date":"2026-05-01","count":0,"level":0},{"date":"2026-05-02","count":7,"level":1},{"date":"2026-05-03","count":0,"level":0},{"date":"2026-05-04","count":4,"level":1},{"date":"2026-05-05","count":2,"level":1},{"date":"2026-05-06","count":0,"level":0},{"date":"2026-05-07","count":2,"level":1},{"date":"2026-05-08","count":16,"level":2},{"date":"2026-05-09","count":1,"level":1},{"date":"2026-05-10","count":10,"level":1},{"date":"2026-05-11","count":4,"level":1},{"date":"2026-05-12","count":6,"level":1},{"date":"2026-05-13","count":1,"level":1},{"date":"2026-05-14","count":7,"level":1},{"date":"2026-05-15","count":1,"level":1},{"date":"2026-05-16","count":1,"level":1},{"date":"2026-05-17","count":3,"level":1},{"date":"2026-05-18","count":0,"level":0},{"date":"2026-05-19","count":0,"level":0},{"date":"2026-05-20","count":0,"level":0},{"date":"2026-05-21","count":9,"level":1},{"date":"2026-05-22","count":1,"level":1},{"date":"2026-05-23","count":1,"level":1},{"date":"2026-05-24","count":3,"level":1},{"date":"2026-05-25","count":3,"level":1},{"date":"2026-05-26","count":1,"level":1},{"date":"2026-05-27","count":0,"level":0},{"date":"2026-05-28","count":13,"level":2},{"date":"2026-05-29","count":19,"level":2},{"date":"2026-05-30","count":0,"level":0},{"date":"2026-05-31","count":23,"level":3},{"date":"2026-06-01","count":0,"level":0},{"date":"2026-06-02","count":10,"level":1},{"date":"2026-06-03","count":9,"level":1},{"date":"2026-06-04","count":9,"level":1},{"date":"2026-06-05","count":5,"level":1},{"date":"2026-06-06","count":11,"level":2},{"date":"2026-06-07","count":2,"level":1},{"date":"2026-06-08","count":2,"level":1},{"date":"2026-06-09","count":7,"level":1},{"date":"2026-06-10","count":3,"level":1},{"date":"2026-06-11","count":0,"level":0},{"date":"2026-06-12","count":1,"level":1},{"date":"2026-06-13","count":6,"level":1},{"date":"2026-06-14","count":9,"level":1},{"date":"2026-06-15","count":0,"level":0},{"date":"2026-06-16","count":27,"level":3},{"date":"2026-06-17","count":38,"level":4},{"date":"2026-06-18","count":9,"level":1},{"date":"2026-06-19","count":16,"level":2},{"date":"2026-06-20","count":22,"level":3},{"date":"2026-06-21","count":6,"level":1},{"date":"2026-06-22","count":22,"level":3},{"date":"2026-06-23","count":10,"level":1},{"date":"2026-06-24","count":7,"level":1},{"date":"2026-06-25","count":12,"level":2},{"date":"2026-06-26","count":2,"level":1},{"date":"2026-06-27","count":35,"level":4},{"date":"2026-06-28","count":11,"level":2},{"date":"2026-06-29","count":1,"level":1},{"date":"2026-06-30","count":2,"level":1},{"date":"2026-07-01","count":0,"level":0},{"date":"2026-07-02","count":17,"level":2},{"date":"2026-07-03","count":33,"level":4},{"date":"2026-07-04","count":31,"level":4},{"date":"2026-07-05","count":25,"level":3},{"date":"2026-07-06","count":13,"level":2},{"date":"2026-07-07","count":0,"level":0},{"date":"2026-07-08","count":0,"level":0},{"date":"2026-07-09","count":2,"level":1},{"date":"2026-07-10","count":1,"level":1},{"date":"2026-07-11","count":9,"level":1},{"date":"2026-07-12","count":1,"level":1},{"date":"2026-07-13","count":2,"level":1},{"date":"2026-07-14","count":2,"level":1},{"date":"2026-07-15","count":0,"level":0},{"date":"2026-07-16","count":0,"level":0},{"date":"2026-07-17","count":32,"level":4},{"date":"2026-07-18","count":24,"level":3},{"date":"2026-07-19","count":7,"level":1},{"date":"2026-07-20","count":2,"level":1},{"date":"2026-07-21","count":0,"level":0},{"date":"2026-07-22","count":0,"level":0},{"date":"2026-07-23","count":10,"level":1},{"date":"2026-07-24","count":9,"level":1},{"date":"2026-07-25","count":17,"level":2},{"date":"2026-07-26","count":31,"level":4},{"date":"2026-07-27","count":0,"level":0},{"date":"2026-07-28","count":6,"level":1},{"date":"2026-07-29","count":0,"level":0},{"date":"2026-07-30","count":0,"level":0},{"date":"2026-07-31","count":7,"level":1},{"date":"2026-08-01","count":40,"level":4},{"date":"2026-08-02","count":4,"level":1},{"date":"2026-08-03","count":9,"level":1},{"date":"2026-08-04","count":9,"level":1},{"date":"2026-08-05","count":0,"level":0},{"date":"2026-08-06","count":4,"level":1},{"date":"2026-08-07","count":0,"level":0},{"date":"2026-08-08","count":0,"level":0},{"date":"2026-08-09","count":14,"level":2},{"date":"2026-08-10","count":3,"level":1},{"date":"2026-08-11","count":2,"level":1},{"date":"2026-08-12","count":1,"level":1},{"date":"2026-08-13","count":0,"level":0},{"date":"2026-08-14","count":15,"level":2},{"date":"2026-08-15","count":0,"level":0},{"date":"2026-08-16","count":2,"level":1},{"date":"2026-08-17","count":1,"level":1},{"date":"2026-08-18","count":0,"level":0},{"date":"2026-08-19","count":1,"level":1},{"date":"2026-08-20","count":0,"level":0},{"date":"2026-08-21","count":0,"level":0},{"date":"2026-08-22","count":0,"level":0},{"date":"2026-08-23","count":4,"level":1},{"date":"2026-08-24","count":0,"level":0},{"date":"2026-08-25","count":0,"level":0},{"date":"2026-08-26","count":1,"level":1},{"date":"2026-08-27","count":2,"level":1},{"date":"2026-08-28","count":0,"level":0},{"date":"2026-08-29","count":5,"level":1},{"date":"2026-08-30","count":0,"level":0},{"date":"2026-08-31","count":0,"level":0},{"date":"2026-09-01","count":0,"level":0},{"date":"2026-09-02","count":13,"level":2},{"date":"2026-09-03","count":5,"level":1},{"date":"2026-09-04","count":12,"level":2},{"date":"2026-09-05","count":1,"level":1},{"date":"2026-09-06","count":39,"level":4},{"date":"2026-09-07","count":8,"level":1},{"date":"2026-09-08","count":0,"level":0},{"date":"2026-09-09","count":3,"level":1},{"date":"2026-09-10","count":0,"level":0},{"date":"2026-09-11","count":2,"level":1},{"date":"2026-09-12","count":11,"level":2},{"date":"2026-09-13","count":14,"level":2},{"date":"2026-09-14","count":5,"level":1},{"date":"2026-09-15","count":1,"level":1},{"date":"2026-09-16","count":2,"level":1},{"date":"2026-09-17","count":0,"level":0},{"date":"2026-09-18","count":17,"level":2},{"date":"2026-09-19","count":17,"level":2},{"date":"2026-09-20","count":9,"level":1},{"date":"2026-09-21","count":1,"level":1},{"date":"2026-09-22","count":1,"level":1},{"date":"2026-09-23","count":4,"level":1},{"date":"2026-09-24","count":0,"level":0},{"date":"2026-09-25","count":1,"level":1},{"date":"2026-09-26","count":38,"level":4},{"date":"2026-09-27","count":20,"level":2},{"date":"2026-09-28","count":2,"level":1},{"date":"2026-09-29","count":1,"level":1},{"date":"2026-09-30","count":12,"level":2},{"date":"2026-10-01","count":0,"level":0},{"date":"2026-10-02","count":8,"level":1},{"date":"2026-10-03","count":21,"level":3},{"date":"2026-10-04","count":8,"level":1},{"date":"2026-10-05","count":9,"level":1},{"date":"2026-10-06","count":6,"level":1},{"date":"2026-10-07","count":9,"level":1},{"date":"2026-10-08","count":0,"level":0},{"date":"2026-10-09","count":0,"level":0},{"date":"2026-10-10","count":2,"level":1},{"date":"2026-10-11","count":20,"level":2},{"date":"2026-10-12","count":0,"level":0},{"date":"2026-10-13","count":0,"level":0},{"date":"2026-10-14","count":0,"level":0},{"date":"2026-10-15","count":1,"level":1},{"date":"2026-10-16","count":5,"level":1},{"date":"2026-10-17","count":30,"level":3},{"date":"2026-10-18","count":1,"level":1},{"date":"2026-10-19","count":0,"level":0},{"date":"2026-10-20","count":1,"level":1},{"date":"2026-10-21","count":12,"level":2},{"date":"2026-10-22","count":3,"level":1},{"date":"2026-10-23","count":18,"level":2},{"date":"2026-10-24","count":12,"level":2},{"date":"2026-10-25","count":6,"level":1},{"date":"2026-10-26","count":15,"level":2},{"date":"2026-10-27","count":1,"level":1},{"date":"2026-10-28","count":5,"level":1},{"date":"2026-10-29","count":4,"level":1},{"date":"2026-10-30","count":2,"level":1},{"date":"2026-10-31","count":8,"level":1},{"date":"2026-11-01","count":11,"level":2},{"date":"2026-11-02","count":6,"level":1},{"date":"2026-11-03","count":0,"level":0},{"date":"2026-11-04","count":0,"level":0},{"date":"2026-11-05","count":0,"level":0},{"date":"2026-11-06","count":2,"level":1},{"date":"2026-11-07","count":16,"level":2},{"date":"2026-11-08","count":0,"level":0},{"date":"2026-11-09","count":0,"level":0},{"date":"2026-11-10","count":0,"level":0},{"date":"2026-11-11","count":1,"level":1},{"date":"2026-11-12","count":0,"level":0},{"date":"2026-11-13","count":1,"level":1},{"date":"2026-11-14","count":0,"level":0},{"date":"2026-11-15","count":0,"level":0},{"date":"2026-11-16","count":0,"level":0},{"date":"2026-11-17","count":0,"level":0},{"date":"2026-11-18","count":0,"level":0},{"date":"2026-11-19","count":0,"level":0},{"date":"2026-11-20","count":0,"level":0},{"date":"2026-11-21","count":9,"level":1},{"date":"2026-11-22","count":1,"level":1},{"date":"2026-11-23","count":0,"level":0},{"date":"2026-11-24","count":0,"level":0},{"date":"2026-11-25","count":5,"level":1},{"date":"2026-11-26","count":0,"level":0},{"date":"2026-11-27","count":0,"level":0},{"date":"2026-11-28","count":1,"level":1},{"date":"2026-11-29","count":7,"level":1},{"date":"2026-11-30","count":6,"level":1},{"date":"2026-12-01","count":2,"level":1},{"date":"2026-12-02","count":0,"level":0},{"date":"2026-12-03","count":2,"level":1},{"date":"2026-12-04","count":25,"level":3},{"date":"2026-12-05","count":37,"level":4},{"date":"2026-12-06","count":2,"level":1},{"date":"2026-12-07","count":0,"level":0},{"date":"2026-12-08","count":0,"level":0},{"date":"2026-12-09","count":1,"level":1},{"date":"2026-12-10","count":5,"level":1},{"date":"2026-12-11","count":13,"level":2},{"date":"2026-12-12","count":29,"level":3},{"date":"2026-12-13","count":27,"level":3},{"date":"2026-12-14","count":6,"level":1}]}</script>
+        <div class="bm-gh-meta">
+            <span>
+                Latest commit:
+                <a href="https://github.com/Asifdotexe/doh/commit/da9286cd29f06eb12f41a913784566aa08704fb8" target="_blank" rel="noopener noreferrer">doh</a>
+                &mdash; Ingest new questions from issue #44
+            </span>
+            <span>Nov 01, 2026</span>
+        </div>
+    </div>
+</section>
+
+<!-- SELECTED WORK (BUILD / MAKE) -->
+<section class="bm-section" id="selected">
+    <div class="bm-grid-12">
+        <div class="bm-col-label">
+            <h2 class="bm-label">Selected</h2>
+        </div>
+        <div class="bm-col-body bm-work-list">
+            
+            
+            
+            
+            
+            <div class="bm-work-item">
+                <div class="bm-exp-row">
+                    <p class="bm-exp-company">
+                        
+                        <a href="https://asifdotexe.github.io/Elenchus/" target="_blank" rel="noopener noreferrer">Elenchus: Fallacy detection engine</a>
+                        
+                    </p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-work-links">
+                        
+                        <a href="https://asifdotexe.github.io/Elenchus/" target="_blank" rel="noopener noreferrer">Live</a>
+                        
+                        
+                        <a href="https://github.com/Asifdotexe/Elenchus" target="_blank" rel="noopener noreferrer">Code</a>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            
+            
+            
+            
+            <div class="bm-work-item">
+                <div class="bm-exp-row">
+                    <p class="bm-exp-company">
+                        
+                        <a href="https://pypi.org/project/yoinky/" target="_blank" rel="noopener noreferrer">Yoink: LLM Codebase Packer</a>
+                        
+                    </p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-work-links">
+                        
+                        <a href="https://pypi.org/project/yoinky/" target="_blank" rel="noopener noreferrer">Live</a>
+                        
+                        
+                        <a href="https://github.com/Asifdotexe/yoink" target="_blank" rel="noopener noreferrer">Code</a>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            
+            
+            
+            
+            <div class="bm-work-item">
+                <div class="bm-exp-row">
+                    <p class="bm-exp-company">
+                        
+                        <a href="https://asifdotexe.github.io/doh/" target="_blank" rel="noopener noreferrer">Doh: Nerdy conversation starter</a>
+                        
+                    </p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-work-links">
+                        
+                        <a href="https://asifdotexe.github.io/doh/" target="_blank" rel="noopener noreferrer">Live</a>
+                        
+                        
+                        <a href="https://github.com/Asifdotexe/doh" target="_blank" rel="noopener noreferrer">Code</a>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            
+            
+            
+            
+            <div class="bm-work-item">
+                <div class="bm-exp-row">
+                    <p class="bm-exp-company">
+                        
+                        <a href="https://theseus.asifdotexe.workers.dev/" target="_blank" rel="noopener noreferrer">Ship of Theseus: Software Entropy Visualizer</a>
+                        
+                    </p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-work-links">
+                        
+                        <a href="https://theseus.asifdotexe.workers.dev/" target="_blank" rel="noopener noreferrer">Live</a>
+                        
+                        
+                        <a href="https://github.com/Asifdotexe/Theseus" target="_blank" rel="noopener noreferrer">Code</a>
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            
+            
+            
+            
+            <div class="bm-work-item">
+                <div class="bm-exp-row">
+                    <p class="bm-exp-company">
+                        
+                        <a href="https://second-brain.asifdotexe.workers.dev/" target="_blank" rel="noopener noreferrer">Second Brain: Personal Knowledge Base</a>
+                        
+                    </p>
+                    <div class="bm-hairline"></div>
+                    <div class="bm-work-links">
+                        
+                        <a href="https://second-brain.asifdotexe.workers.dev/" target="_blank" rel="noopener noreferrer">Live</a>
+                        
+                        
+                    </div>
+                </div>
+                
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <div>
+                <a href="/projects/" class="bm-more-link">View all 14 projects &rarr;</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WRITINGS (Unified Essays + Journals, exact balajmarius.com style) -->
+<section class="bm-section" id="posts">
+    <div class="bm-section-head">
+        <h2 class="bm-label">Writings</h2>
+        <a href="/blogs/" class="bm-more-link">All 17 pieces &rarr;</a>
+    </div>
+    <div class="bm-archive">
+        
+        
+            
+            
+            
+            
+                
+                
+                <div class="bm-year-block">
+                    <div class="bm-year-col">2026</div>
+                    <div class="bm-entries-col">
+            
+                        <a href="/journals/reproducing-deep-residual-learning-for-image-recognition/" class="bm-entry-row">
+                            <span class="bm-entry-title">Reproducing: Deep Residual Learning for Image Recognition</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">12/12</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">reproduce-papers</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/fixing-ship-of-theseus/" class="bm-entry-row">
+                            <span class="bm-entry-title">Saving the sinking ship: Project Theseus</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">26/10</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">project</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/fallacy-classifier/" class="bm-entry-row">
+                            <span class="bm-entry-title">Elenchus: making of the socratic debate helper</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">17/10</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">project</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/optimizing-laptop-storage-drives/" class="bm-entry-row">
+                            <span class="bm-entry-title">Finally decided to clean the crap on my laptop</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">25/09</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">productivity</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/new-extractor-summariser/" class="bm-entry-row">
+                            <span class="bm-entry-title">Brainstorming: New Extractor and Summariser thingy</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">20/09</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">project</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/ghpm-dashboard/" class="bm-entry-row">
+                            <span class="bm-entry-title">ghpm: GitHub project management</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">07/09</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">project</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/how-to-journal/" class="bm-entry-row">
+                            <span class="bm-entry-title">Guide to journaling</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">02/09</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">help</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/work-routine-framework/" class="bm-entry-row">
+                            <span class="bm-entry-title">Work Routine, Best Practices and Frameworks</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">02/09</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">help</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/vent-reddit-idea-engine/" class="bm-entry-row">
+                            <span class="bm-entry-title">Project Log: Vent</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">04/08</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">project</span>
+                            </div>
+                        </a>
+            
+        
+            
+            
+            
+            
+                        <a href="/journals/dhh-lyrics-analysis/" class="bm-entry-row">
+                            <span class="bm-entry-title">Project Log: DHH Lyrics Analysis</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">02/08</span>
+                                <span class="bm-tag-pill bm-tag-pill--purple">ideation</span>
+                            </div>
+                        </a>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+        
+                    </div>
+                </div>
+        
+    </div>
+</section>
+
+<!-- BOOKSHELF (Top 3 stacked book bars + View bookshelf link) -->
+<section class="bm-section" id="bookshelf">
+    <div class="bm-section-head">
+        <h2 class="bm-label">Bookshelf</h2>
+    </div>
+    <div class="bm-shelf-stack">
+        
+        
+        <a href="/bookshelf/" class="bm-book-bar" style="color: #F8FAFC; background-color: #0F172A; width: 400px;">
+            <div class="bm-book-labels">
+                <span class="bm-book-title">Sandworm</span>
+                <span class="bm-book-author">Andy Greenberg</span>
+            </div>
+            
+            <img src="/assets/images/bookshelf/sandworm.jpg" alt="Sandworm" class="bm-book-cover" loading="lazy" />
+            
+        </a>
+        
+        
+        
+        <a href="/bookshelf/" class="bm-book-bar" style="color: #F0FDF4; background-color: #14532D; width: 416px;">
+            <div class="bm-book-labels">
+                <span class="bm-book-title">The Psychology of Money</span>
+                <span class="bm-book-author">Morgan Housel</span>
+            </div>
+            
+            <img src="/assets/images/bookshelf/the-psychology-of-money.jpg" alt="The Psychology of Money" class="bm-book-cover" loading="lazy" />
+            
+        </a>
+        
+        
+        
+        <a href="/bookshelf/" class="bm-book-bar" style="color: #EFF6FF; background-color: #1E3A8A; width: 432px;">
+            <div class="bm-book-labels">
+                <span class="bm-book-title">Same as Ever</span>
+                <span class="bm-book-author">Morgan Housel</span>
+            </div>
+            
+            <img src="/assets/images/bookshelf/same-as-ever.jpg" alt="Same as Ever" class="bm-book-cover" loading="lazy" />
+            
+        </a>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    </div>
+    <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem;">
+        <a href="/bookshelf/" class="bm-more-link">View bookshelf &rarr;</a>
+    </div>
+</section>
+
+<!-- TEACHING & SPEAKING (Signature Ice-Blue Highlight Card) -->
+<section class="bm-section" id="teaching">
+    <div class="bm-blue-card-outer">
+        <div class="bm-blue-card-inner">
+            <div class="bm-section-head" style="margin-bottom: 0;">
+                <h2 class="bm-blue-card-title">Teaching &amp; Speaking</h2>
+                <a href="/events/" class="bm-more-link">All 7 events &rarr;</a>
+            </div>
+            <div class="bm-stats-row">
+                <div>
+                    <p class="bm-stat-label">Sessions</p>
+                    <p class="bm-stat-val">7 events</p>
+                </div>
+                <div>
+                    <p class="bm-stat-label">Projects</p>
+                    <p class="bm-stat-val">14 built</p>
+                </div>
+                <div>
+                    <p class="bm-stat-label">Writing</p>
+                    <p class="bm-stat-val">17 pieces</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
         </main>
 
-        <!-- FOOTER -->
-        <footer
-            class="site-footer"
-            style="
-                text-align: center;
-                padding: 20px 15px;
-                color: var(--light-gray-70);
-                font-size: var(--fs-8);
-            "
-        >
-            <p>
-                &copy; <span id="current-year">2025</span> Asif Sayyed. All
-                rights reserved.
-            </p>
-            <p style="margin-top: 6px">
-                Data Scientist at Marsh &bull; Mumbai, India
-            </p>
-            <p style="margin-top: 6px">
-                <a
-                    href="/llms.txt"
-                    style="
-                        color: var(--light-gray-70);
-                        text-decoration: none;
-                        font-size: 10px;
-                    "
-                    >llms.txt</a
-                >
-            </p>
+        <!-- Signature Cobalt Blue Footer (balajmarius.com) -->
+        <footer id="contact" class="bm-footer">
+            <div class="bm-footer-inner">
+                <div class="bm-grid-12">
+                    <div class="bm-col-label">
+                        <h2 class="bm-label" style="color: inherit;">Contact</h2>
+                    </div>
+                    <div class="bm-col-body bm-footer-rows">
+                        <div class="bm-footer-row">
+                            <span>Email</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="mailto:hello@sayyedasif.com">hello@sayyedasif.com</a>
+                            <button type="button" class="bm-copy-btn" data-copy-email="hello@sayyedasif.com" aria-label="Copy email address">
+                                <span data-copy-label>Copy</span>
+                            </button>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>GitHub</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://github.com/Asifdotexe" target="_blank" rel="noopener noreferrer">@Asifdotexe</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>LinkedIn</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://www.linkedin.com/in/sayyedasif/" target="_blank" rel="noopener noreferrer">in/sayyedasif</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>Medium</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://medium.com/@asifdotexe" target="_blank" rel="noopener noreferrer">@asifdotexe</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bm-footer-colophon">
+                    <span>&copy; <span id="current-year">2026</span> Asif Sayyed &middot; Mumbai, India</span>
+                    <span>
+                        <a href="/feed.xml">RSS</a> &middot;
+                        <a href="/sitemap.xml">Sitemap</a> &middot;
+                        <a href="/llms.txt">llms.txt</a>
+                    </span>
+                </div>
+            </div>
         </footer>
     </body>
 </html>

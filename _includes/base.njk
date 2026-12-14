@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         {% set pageTitle = title ~ " | " ~ site.name if (title and title != "Home") else site.title %}
         {% set pageDescription = description or subtitle or site.description %}
-        {% set pageImage = image or site.defaultImage %}
+        {% set pageImage = image or (page.url | ogImage(title, pageDescription, tags, layout)) %}
         {% if pageImage and not (pageImage.startsWith('http://') or pageImage.startsWith('https://')) %}
             {% set pageImageUrl = site.url ~ pageImage %}
         {% else %}
@@ -19,7 +19,7 @@
         <meta name="description" content="{{ pageDescription }}" />
         <meta name="keywords" content="{{ site.keywords }}" />
         <meta name="author" content="{{ site.author }}" />
-        <meta name="theme-color" content="#2b2b2c" />
+        <meta name="theme-color" content="#0e63ff" />
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large"
@@ -34,8 +34,8 @@
             content="{{ site.googleVerification }}"
         />
 
-        <!-- Open Graph (used by LinkedIn, Facebook, Discord, Slack, etc.) -->
-        <meta property="og:type" content="{% if layout == 'blog.njk' or (tags and 'blogs' in tags) %}article{% else %}website{% endif %}" />
+        <!-- Open Graph -->
+        <meta property="og:type" content="{% if layout == 'blog.njk' or layout == 'journal.njk' or (tags and ('blogs' in tags or 'journals' in tags)) %}article{% else %}website{% endif %}" />
         <meta property="og:url" content="{{ pageUrl }}" />
         <meta property="og:title" content="{{ pageTitle }}" />
         <meta property="og:description" content="{{ pageDescription }}" />
@@ -51,9 +51,10 @@
 
         <!-- favicon -->
         <link
-            rel="shortcut icon"
-            href="/assets/images/icons/icon-job.svg"
-            type="image/x-icon"
+            rel="icon"
+            href="/assets/images/icons/favicon.svg"
+            type="image/svg+xml"
+            sizes="any"
         />
 
         <!-- RSS Feed -->
@@ -63,41 +64,37 @@
             title="{{ site.name }} Blog Feed"
             href="{{ site.url }}/feed.xml"
         />
-        <script
-            type="module"
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-        ></script>
-        <script
-            nomodule
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-        ></script>
 
-        <!-- custom css link -->
-        <link rel="stylesheet" href="/assets/css/style.min.css" />
-
-        <!-- google font link -->
+        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono -->
+        <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+        <link
+            href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=general-sans@400,500,600,700&display=swap"
+            rel="stylesheet"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap"
             rel="stylesheet"
+        />
+
+        <!-- KaTeX & Syntax Highlighting for Journals -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+            crossorigin="anonymous"
         />
         <link
             rel="stylesheet"
-            type="text/css"
-            href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+            href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+            crossorigin="anonymous"
         />
-        <!-- preload LCP image -->
-        <link rel="preload" as="image" href="/assets/images/my-memoji.webp" />
 
-        <!-- preload critical resources -->
-        <link rel="preload" href="/assets/js/script.min.js" as="script" />
-
-
-        <!-- custom js link -->
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="/assets/css/style.min.css" />
         <script src="/assets/js/script.min.js" defer></script>
 
-        <!-- Structured Data (JSON-LD) â€” Person -->
+        <!-- Structured Data (JSON-LD) — Person -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -149,33 +146,9 @@
                     "R Programming",
                     "TensorFlow",
                     "PyTorch",
-                    "Scikit-learn",
-                    "Pandas",
-                    "NumPy",
-                    "Data Visualization",
-                    "Tableau",
-                    "Power BI",
-                    "Streamlit",
-                    "PySpark",
                     "Databricks",
-                    "AWS",
-                    "Cyber Risk Analytics",
-                    "XGBoost",
-                    "Keras",
-                    "MongoDB",
-                    "Web Scraping"
-                ],
-                "hasCredential": [
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "name": "IBM Data Science Professional Certificate",
-                        "credentialCategory": "Professional Certificate",
-                        "recognizedBy": {
-                            "@type": "Organization",
-                            "name": "IBM"
-                        },
-                        "url": "https://coursera.org/verify/professional-cert/MJD36RK7GYSD"
-                    }
+                    "Docker",
+                    "Cyber Risk Analytics"
                 ],
                 "sameAs": [
                     "https://github.com/Asifdotexe",
@@ -187,7 +160,7 @@
             }
         </script>
 
-        <!-- Structured Data (JSON-LD) â€” WebSite -->
+        <!-- Structured Data (JSON-LD) — WebSite -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -195,8 +168,8 @@
                 "@id": "https://sayyedasif.com/#website",
                 "name": "Asif Sayyed Portfolio",
                 "url": "https://sayyedasif.com/",
-                "description": "Portfolio website of Asif Sayyed, Data Scientist at Marsh.",
-                "author": { "@id": "https://sayyedasif.com/#person" },
+                "description": "Personal portfolio of Asif Sayyed — Data Scientist, Python & Machine Learning Engineer, Tech Educator, and Public Speaker.",
+                "publisher": { "@id": "https://sayyedasif.com/#person" },
                 "inLanguage": "en-US"
             }
         </script>
@@ -213,12 +186,12 @@
                 "isPartOf": { "@id": "https://sayyedasif.com/#website" },
                 "mainEntity": { "@id": "https://sayyedasif.com/#person" },
                 "inLanguage": "en-US",
-                "dateModified": "2026-06-22T12:00:00+05:30"
+                "dateModified": "2026-12-14T10:56:00+05:30"
             }
         </script>
         {% endif %}
 
-        <!-- Google Analytics (GA4) â€” https://analytics.google.com -->
+        <!-- Google Analytics (GA4) -->
         <script
             async
             src="https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG"
@@ -235,215 +208,101 @@
     </head>
 
     <body>
-        <!-- MAIN -->
-        <main>
-            <!-- SIDEBAR -->
-            <aside class="sidebar" data-sidebar>
-                <div class="sidebar-info">
-                    <figure class="avatar-box">
-                        <img
-                            src="/assets/images/my-memoji.webp"
-                            alt="Asif Sayyed"
-                            width="80"
-                            loading="eager"
-                            fetchpriority="high"
-                        />
-                    </figure>
-
-                    <div class="info-content">
-                        <h1 class="name" title="Asif Sayyed - Data Scientist">
-                            Asif Sayyed
-                        </h1>
-                        <p class="title">Data Scientist</p>
-                    </div>
-
-                    <div class="sidebar-actions">
-                        <button class="info_more-btn" data-sidebar-btn>
-                            <span>Show Contacts</span>
-                            <ion-icon
-                                aria-hidden="true"
-                                name="chevron-down"
-                            ></ion-icon>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="sidebar-info_more">
-                    <div class="separator"></div>
-
-                    <ul class="contacts-list">
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="mail-outline"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Email</p>
-                                <a
-                                    href="mailto:hello@sayyedasif.com"
-                                    class="contact-link"
-                                    >hello@sayyedasif.com</a
-                                >
-                            </div>
-                        </li>
-
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="location"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Location</p>
-                                <address>Mumbai, Maharashtra, India</address>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <div class="separator"></div>
-
-                    <ul class="social-list">
-                        <li class="social-item">
-                            <a
-                                href="https://github.com/Asifdotexe"
-                                class="social-link"
-                                aria-label="GitHub Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-github"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://www.linkedin.com/in/sayyedasif/"
-                                class="social-link"
-                                aria-label="LinkedIn Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-linkedin"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://medium.com/@asifdotexe"
-                                class="social-link"
-                                aria-label="Medium Blog"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-medium"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://dev.to/asifdotexe"
-                                class="social-link"
-                                aria-label="dev.to Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="code-slash-outline"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://kc7cyber.com/profile/asifdotexe"
-                                class="social-link"
-                                aria-label="KC7 Cyber Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="shield-checkmark"
-                                ></ion-icon>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </aside>
-
-            <!-- #main-content -->
-            <div class="main-content">
-                <!-- #NAVBAR -->
-                <nav
-                    class="navbar"
-                    role="navigation"
-                    aria-label="Main navigation"
+        <!-- Floating Top-Left Pill Header (balajmarius.com) -->
+        <header class="bm-floating-header" data-floating-header>
+            <div class="bm-header-bar">
+                <a href="/" class="bm-monogram" aria-label="Home">A.</a>
+                <button
+                    type="button"
+                    class="bm-menu-btn"
+                    data-menu-toggle
+                    aria-expanded="false"
+                    aria-controls="bm-menu-drawer"
                 >
-                    <ul class="navbar-list">
-                        <li class="navbar-item">
-                            <a href="/" class="navbar-link {% if page.url == '/' %}active{% endif %}">About</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/projects/" class="navbar-link {% if '/projects/' in page.url %}active{% endif %}">Projects</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/certifications/" class="navbar-link {% if '/certifications/' in page.url %}active{% endif %}">Certifications</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/events/" class="navbar-link {% if '/events/' in page.url %}active{% endif %}">Events</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/blogs/" class="navbar-link {% if '/blogs/' in page.url %}active{% endif %}">Blogs</a>
-                        </li>
-                    </ul>
-
-
-                </nav>
-                {{ content | safe }}
+                    Menu
+                </button>
             </div>
+            <div class="bm-menu-collapse">
+                <nav class="bm-menu-drawer" id="bm-menu-drawer" role="navigation" aria-label="Main navigation">
+                    <a href="/" style="--i:0" class="bm-nav-link {% if page.url == '/' %}active{% endif %}">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span>About</span>
+                    </a>
+                    <a href="/projects/" style="--i:1" class="bm-nav-link {% if '/projects/' in page.url %}active{% endif %}">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Projects</span>
+                    </a>
+                    <a href="/blogs/" style="--i:2" class="bm-nav-link {% if '/blogs/' in page.url or '/journals/' in page.url %}active{% endif %}">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>Writings</span>
+                    </a>
+                    <a href="/bookshelf/" style="--i:3" class="bm-nav-link {% if '/bookshelf/' in page.url %}active{% endif %}">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        <span>Bookshelf</span>
+                    </a>
+                    <a href="/bookmarks/" style="--i:4" class="bm-nav-link {% if '/bookmarks/' in page.url %}active{% endif %}">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Bookmarks</span>
+                    </a>
+                    <a href="/events/" style="--i:5" class="bm-nav-link {% if '/events/' in page.url %}active{% endif %}">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <span>Teaching</span>
+                    </a>
+                    <a href="/certifications/" style="--i:6" class="bm-nav-link {% if '/certifications/' in page.url %}active{% endif %}">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                        <span>Credentials</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="bm-main">
+            {{ content | safe }}
         </main>
 
-        <!-- FOOTER -->
-        <footer
-            class="site-footer"
-            style="
-                text-align: center;
-                padding: 20px 15px;
-                color: var(--light-gray-70);
-                font-size: var(--fs-8);
-            "
-        >
-            <p>
-                &copy; <span id="current-year">2025</span> Asif Sayyed. All
-                rights reserved.
-            </p>
-            <p style="margin-top: 6px">
-                Data Scientist at Marsh &bull; Mumbai, India
-            </p>
-            <p style="margin-top: 6px">
-                <a
-                    href="/llms.txt"
-                    style="
-                        color: var(--light-gray-70);
-                        text-decoration: none;
-                        font-size: 10px;
-                    "
-                    >llms.txt</a
-                >
-            </p>
+        <!-- Signature Cobalt Blue Footer (balajmarius.com) -->
+        <footer id="contact" class="bm-footer">
+            <div class="bm-footer-inner">
+                <div class="bm-grid-12">
+                    <div class="bm-col-label">
+                        <h2 class="bm-label" style="color: inherit;">Contact</h2>
+                    </div>
+                    <div class="bm-col-body bm-footer-rows">
+                        <div class="bm-footer-row">
+                            <span>Email</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="mailto:hello@sayyedasif.com">hello@sayyedasif.com</a>
+                            <button type="button" class="bm-copy-btn" data-copy-email="hello@sayyedasif.com" aria-label="Copy email address">
+                                <span data-copy-label>Copy</span>
+                            </button>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>GitHub</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://github.com/Asifdotexe" target="_blank" rel="noopener noreferrer">@Asifdotexe</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>LinkedIn</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://www.linkedin.com/in/sayyedasif/" target="_blank" rel="noopener noreferrer">in/sayyedasif</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>Medium</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://medium.com/@asifdotexe" target="_blank" rel="noopener noreferrer">@asifdotexe</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bm-footer-colophon">
+                    <span>&copy; <span id="current-year">2026</span> Asif Sayyed &middot; Mumbai, India</span>
+                    <span>
+                        <a href="/feed.xml">RSS</a> &middot;
+                        <a href="/sitemap.xml">Sitemap</a> &middot;
+                        <a href="/llms.txt">llms.txt</a>
+                    </span>
+                </div>
+            </div>
         </footer>
     </body>
 </html>

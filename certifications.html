@@ -1,30 +1,30 @@
 ---
 layout: base.njk
 title: Certifications
+description: Verified certifications and specializations in Data Science, Machine Learning, Cybersecurity, and SQL.
 permalink: /certifications/
 ---
-<!-- ABOUT -->
-                <article
-                    class="certifications active"
-                    data-page="certifications"
-                >
-                    <header>
-                        <h2 class="h2 article-title">Certifications</h2>
-                    </header>
-                    <section class="certifications-grid" id="certifications-grid">
-                        {% for cert in certifications %}
-                        {% if cert.display %}
-                        <div class="certification-item fade-in-up" style="animation-delay: {{ loop.index0 * 0.05 }}s;">
-                            <a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer">
-                                <img src="{{ cert.image }}" alt="{{ cert.title }}" loading="lazy">
-                            </a>
-                            <div class="certification-content">
-                                <h3 class="h4 certification-title">{{ cert.title }}</h3>
-                                <p class="certification-issuer">{{ cert.issuer }}</p>
-                                <time class="certification-date">{{ cert.date }}</time>
-                            </div>
-                        </div>
-                        {% endif %}
-                        {% endfor %}
-                    </section>
-                </article>
+
+<section class="bm-hero">
+    <h1 class="bm-hero-h1">
+        <span class="bm-line"><span class="bm-serif-i bm-blue">Credentials</span></span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>Verified coursework and specializations across data science, machine learning, and security.</p>
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact">
+    <div class="bm-work-list" id="certifications-grid">
+        {% for cert in certifications %}
+        {% if cert.display %}
+        <div class="bm-exp-row">
+            <a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer" class="bm-exp-company">{{ cert.title }}</a>
+            <div class="bm-hairline"></div>
+            <span class="bm-tag-pill bm-tag-pill--gray">{{ cert.issuer }}</span>
+            <span class="bm-entry-date">{{ cert.date }}</span>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</section>

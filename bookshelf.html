@@ -1,0 +1,103 @@
+---
+layout: base.njk
+title: Bookshelf
+description: A curated shelf of books on data science, systems engineering, strategy, and craft.
+permalink: /bookshelf/
+---
+
+<section class="bm-hero">
+    <div style="margin-bottom: 2rem;">
+        <a href="/" class="bm-back-btn">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.8,7.4H4.6L7.9,4c0.2-0.2,0.2-0.5,0-0.7s-0.5-0.2-0.7,0L3,7.5c0,0-0.1,0.1-0.1,0.2 c-0.1,0.1-0.1,0.3,0,0.4C2.9,8.1,3,8.2,3,8.2l4.2,4.2c0.1,0.1,0.2,0.1,0.4,0.1s0.3,0,0.4-0.1c0.2-0.2,0.2-0.5,0-0.7L4.6,8.4h7.3 c0.3,0,0.5-0.2,0.5-0.5S12.1,7.4,11.8,7.4z"/></svg>
+            <span>Home</span>
+        </a>
+    </div>
+    <h1 class="bm-hero-h1">
+        On my <span class="bm-serif-i bm-blue">bookshelf</span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>This is a curated collection of books that shaped how I think about data, systems, strategy, and craft. Click any book to read my notes.</p>
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact" style="padding-bottom: 1.5rem;">
+    <div class="bm-shelf-toolbar">
+        <h2 class="bm-label">{{ bookshelf.length }} books</h2>
+        <div class="bm-view-switch" role="group" aria-label="Bookshelf view mode">
+            <button type="button" class="bm-view-btn active" data-shelf-view="shelf">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M15 12h-1.5V5.5c0-.8-.7-1.5-1.5-1.5-.7 0-1.3.5-1.4 1.1-.2-.1-.4-.1-.6-.1s-.4 0-.6.1C9.3 4.5 8.7 4 8 4c-.2 0-.4 0-.6.1C7.3 3.5 6.7 3 6 3s-1.3.5-1.4 1.1C4.4 4 4.2 4 4 4c-.8 0-1.5.7-1.5 1.5V12H1c-.3 0-.5.2-.5.5s.2.5.5.5h14c.3 0 .5-.2.5-.5s-.2-.5-.5-.5zM3.5 12V5.5c0-.3.2-.5.5-.5s.5.2.5.5V12h-1zm2 0V4.5c0-.3.2-.5.5-.5s.5.2.5.5V12h-1zm2 0V5.5c0-.3.2-.5.5-.5s.5.2.5.5V12h-1zm2 0V6.5c0-.3.2-.5.5-.5s.5.2.5.5V12h-1zm2 0V5.5c0-.3.2-.5.5-.5s.5.2.5.5V12h-1z"/></svg>
+                <span>Shelf</span>
+            </button>
+            <button type="button" class="bm-view-btn" data-shelf-view="stack">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13,9.5c0.3,0,0.5-0.2,0.5-0.5S13.3,8.5,13,8.5h-0.6v-1H13c0.3,0,0.5-0.2,0.5-0.5S13.3,6.5,13,6.5h-2h-0.6v-1 H11c0.3,0,0.5-0.2,0.5-0.5S11.3,4.5,11,4.5h-0.6v-1H11c0.3,0,0.5-0.2,0.5-0.5S11.3,2.5,11,2.5H4C3.2,2.5,2.5,3.2,2.5,4 c0,0.4,0.2,0.7,0.4,1C2.7,5.3,2.5,5.6,2.5,6s0.2,0.7,0.4,1C2.7,7.3,2.5,7.6,2.5,8s0.2,0.7,0.4,1c-0.2,0.3-0.4,0.6-0.4,1 s0.2,0.7,0.4,1c-0.2,0.3-0.4,0.6-0.4,1c0,0.8,0.7,1.5,1.5,1.5h9c0.3,0,0.5-0.2,0.5-0.5s-0.2-0.5-0.5-0.5h-0.6v-1H13 c0.3,0,0.5-0.2,0.5-0.5s-0.2-0.5-0.5-0.5h-0.6v-1H13z M11,7.5h0.4v1H4C3.7,8.5,3.5,8.3,3.5,8S3.7,7.5,4,7.5H11z M9.4,6.5H4 C3.7,6.5,3.5,6.3,3.5,6S3.7,5.5,4,5.5h5.4V6.5z M4,3.5h5.4v1H4C3.7,4.5,3.5,4.3,3.5,4S3.7,3.5,4,3.5z M11.4,12.5H4 c-0.3,0-0.5-0.2-0.5-0.5s0.2-0.5,0.5-0.5h7.4V12.5z M11.4,10.5H4c-0.3,0-0.5-0.2-0.5-0.5S3.7,9.5,4,9.5h7.4V10.5z"/></svg>
+                <span>Stack</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- SHELF VIEW (Vertical Sideways Spines) -->
+<div class="bm-shelf-row" id="bm-view-shelf">
+    {% for book in bookshelf %}
+    <button
+        type="button"
+        class="bm-shelf-spine {% if loop.first %}active{% endif %}"
+        data-book-spine
+        data-title="{{ book.title }}"
+        data-author="{{ book.author }}"
+        data-category="{{ book.category }}"
+        data-year="{{ book.year }}"
+        data-notes="{{ book.notes }}"
+        style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; height: {{ 360 + (loop.index0 % 4) * 18 }}px;"
+    >
+        <div class="bm-book-labels">
+            <small class="bm-book-author">{{ book.author }}</small>
+            <span class="bm-book-title">{{ book.title }}</span>
+        </div>
+        {% if book.cover %}
+        <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover bm-book-cover--spine" loading="lazy" />
+        {% endif %}
+    </button>
+    {% endfor %}
+</div>
+
+<!-- STACK VIEW (Horizontal Stacked Bars) -->
+<section class="bm-section bm-section--compact ed-hidden" id="bm-view-stack" style="padding-top: 0;">
+    <div class="bm-shelf-stack">
+        {% for book in bookshelf %}
+        <button
+            type="button"
+            class="bm-book-bar {% if loop.first %}active{% endif %}"
+            data-book-spine
+            data-title="{{ book.title }}"
+            data-author="{{ book.author }}"
+            data-category="{{ book.category }}"
+            data-year="{{ book.year }}"
+            data-notes="{{ book.notes }}"
+            style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; width: {{ 385 + (loop.index0 % 4) * 14 }}px;"
+        >
+            <div class="bm-book-labels">
+                <span class="bm-book-title">{{ book.title }}</span>
+                <span class="bm-book-author">{{ book.author }}</span>
+            </div>
+            {% if book.cover %}
+            <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover" loading="lazy" />
+            {% endif %}
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- BOOK NOTES DRAWER -->
+<section class="bm-section bm-section--compact" style="padding-top: 2rem;">
+    {% if bookshelf.length %}
+    {% set firstBook = bookshelf[0] %}
+    <div class="bm-book-notes" aria-live="polite">
+        <h2 class="bm-book-notes-title" id="book-detail-title">{{ firstBook.title }}</h2>
+        <div class="bm-book-notes-meta" id="book-detail-meta">
+            {{ firstBook.author }} &middot; {{ firstBook.category }} &middot; {{ firstBook.year }}
+        </div>
+        <p id="book-detail-notes">{{ firstBook.notes }}</p>
+    </div>
+    {% endif %}
+</section>
