@@ -758,6 +758,19 @@ ul, ol {
   color: var(--blue-500);
 }
 
+.bm-version-pill {
+  display: inline-block;
+  margin-left: 0.45rem;
+  border-radius: 9999px;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  color: var(--blue-500);
+  background-color: var(--blue-100);
+  vertical-align: middle;
+}
+
 /* Filter Bar */
 .bm-filter-bar {
   display: flex;
@@ -1381,6 +1394,96 @@ ul, ol {
   text-underline-offset: 3px;
 }
 
+/* Book Card */
+.bm-bm-book {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  border-radius: 0.25rem;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.bm-bm-book:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.bm-bm-book img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Movie Ticket Card for Videos (balajmarius.com/bookmarks) */
+.bm-bm-ticket {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 1.5rem;
+  background-color: var(--bg-white);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  mask-image:
+    radial-gradient(circle 7px at 0 0, transparent 7px, #000 7.5px),
+    radial-gradient(circle 7px at 100% 0, transparent 7px, #000 7.5px),
+    radial-gradient(circle 7px at 0 100%, transparent 7px, #000 7.5px),
+    radial-gradient(circle 7px at 100% 100%, transparent 7px, #000 7.5px);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bm-bm-ticket:hover {
+  transform: translateY(-3px);
+}
+
+.bm-ticket-top {
+  padding: 1.5rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bm-ticket-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 0.35rem;
+  background-color: var(--blue-500);
+  color: var(--bg-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bm-ticket-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.bm-ticket-tear {
+  position: relative;
+  border-top: 2px dotted var(--gray-200);
+  margin: 0 0.75rem;
+}
+
+.bm-ticket-tear::before,
+.bm-ticket-tear::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background-color: #f3f5f8;
+}
+
+.bm-ticket-tear::before { left: -1.15rem; }
+.bm-ticket-tear::after { right: -1.15rem; }
+
+.bm-ticket-bottom {
+  padding: 1rem 1.5rem 1.25rem;
+}
+
 /* === PARTIAL: blog-post.css === */
 /* Long-Form Prose, Code, KaTeX, and Tufte-Style Sidenotes */
 .ed-article {
@@ -1706,5 +1809,41 @@ label.margin-toggle:not(.sidenote-number) {
   .bm-book-bar {
     width: 100% !important;
     padding: 0.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .bm-folder-peek {
+    display: none !important;
+  }
+
+  .bm-folder:hover {
+    transform: none;
+  }
+
+  .bm-folders-section {
+    padding: 4.5rem 1.25rem 0;
+  }
+
+  .bm-folder {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .bm-folder.is-open {
+    padding: 1.75rem 1.25rem 2.5rem;
+  }
+
+  .bm-folder-tab {
+    width: 14rem;
+    height: 3rem;
+    padding: 0 3.25rem 0 1rem;
+  }
+
+  .bm-folder-cat {
+    font-size: 1.05rem;
+  }
+
+  .bm-folder-masonry {
+    columns: 1;
   }
 }

@@ -35,7 +35,7 @@ permalink: /journals/
                                 <span class="bm-entry-date">{{ entry.date | shortDate }}</span>
                                 {% for tag in entry.data.tags %}
                                 {% if tag != "journals" and loop.index0 == 1 %}
-                                <span class="bm-tag-pill bm-tag-pill--purple">{{ tag }}</span>
+                                <span class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</span>
                                 {% endif %}
                                 {% endfor %}
                             </div>

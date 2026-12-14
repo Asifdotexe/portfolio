@@ -1,7 +1,142 @@
 [
   {
     "number": "01",
-    "category": "ai & design",
+    "category": "ai",
+    "items": [
+      {
+        "type": "article",
+        "title": "Skills.sh",
+        "domain": "skills.sh",
+        "excerpt": "Full directory and index of Claude/Cursor AI skills.",
+        "url": "https://www.skills.sh/"
+      },
+      {
+        "type": "article",
+        "title": "NotebookLM",
+        "domain": "notebooklm.google.com",
+        "excerpt": "Google's AI research assistant — upload documents and ask questions about them.",
+        "url": "https://notebooklm.google.com/"
+      },
+      {
+        "type": "article",
+        "title": "Embedding Projector",
+        "domain": "projector.tensorflow.org",
+        "excerpt": "Visualize high-dimensional word/concept [[embeddings",
+        "url": "https://projector.tensorflow.org/"
+      },
+      {
+        "type": "article",
+        "title": "Tiktokenizer",
+        "domain": "tiktokenizer.vercel.app",
+        "excerpt": "See exactly how LLMs like GPT-4o tokenize any piece of text.",
+        "url": "https://tiktokenizer.vercel.app/?model=gpt-4o"
+      },
+      {
+        "type": "article",
+        "title": "MLU-Explain",
+        "domain": "mlu-explain.github.io",
+        "excerpt": "Interactive visual articles on ML concepts — Bias, Variance, Decision Trees, and more.",
+        "url": "https://mlu-explain.github.io/"
+      },
+      {
+        "type": "article",
+        "title": "The AI Revolution: The Road to Superintelligence",
+        "domain": "waitbutwhy.com",
+        "excerpt": "Tim Urban’s classic deep dive into exponential progress, narrow vs. general AI, and the path to superintelligence.",
+        "url": "https://waitbutwhy.com/2015/01/artificial-intelligence-revolution-1.html"
+      },
+      {
+        "type": "video",
+        "title": "Why LLMs Will Hit a Wall (MIT Proved It)",
+        "domain": "youtu.be",
+        "url": "https://youtu.be/GFeGowKupMo"
+      },
+      {
+        "type": "video",
+        "title": "How To Run Private & Uncensored LLMs Offline | Dolphin Llama 3",
+        "domain": "youtu.be",
+        "url": "https://youtu.be/eiMSapoeyaU"
+      },
+      {
+        "type": "video",
+        "title": "If Not Bubble... Why Bubble Shaped?",
+        "domain": "youtu.be",
+        "url": "https://youtu.be/tAXKxKTGWFQ?si=VadIFSbQclc5fcS3"
+      },
+      {
+        "type": "article",
+        "title": "Neural Networks Guide",
+        "domain": "jalammar.github.io",
+        "excerpt": "A visual and interactive guide to the basics of neural networks.",
+        "url": "https://jalammar.github.io/visual-interactive-guide-basics-neural-networks/"
+      },
+      {
+        "type": "article",
+        "title": "Illustrated Transformer",
+        "domain": "jalammar.github.io",
+        "excerpt": "A visual guide to the mechanics of the [[transformer-architecture",
+        "url": "https://jalammar.github.io/illustrated-transformer/"
+      },
+      {
+        "type": "article",
+        "title": "Annotated Transformer",
+        "domain": "nlp.seas.harvard.edu",
+        "excerpt": "A line-by-line implementation and explanation of \"Attention Is All You Need\".",
+        "url": "https://nlp.seas.harvard.edu/2018/04/03/attention.html"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "Skills.sh",
+      "domain": "skills.sh",
+      "excerpt": "Full directory and index of Claude/Cursor AI skills.",
+      "url": "https://www.skills.sh/"
+    }
+  },
+  {
+    "number": "02",
+    "category": "research",
+    "items": [
+      {
+        "type": "article",
+        "title": "AlphaXiv",
+        "domain": "alphaxiv.org",
+        "excerpt": "arXiv with interactive AI features and community leaderboards.",
+        "url": "https://www.alphaxiv.org/"
+      },
+      {
+        "type": "article",
+        "title": "Papers with Code",
+        "domain": "paperswithcode.com",
+        "excerpt": "Find trending research papers and the code to implement them.",
+        "url": "https://paperswithcode.com/"
+      },
+      {
+        "type": "article",
+        "title": "The Morning Paper",
+        "domain": "blog.acolyer.org",
+        "excerpt": "Adrian Colyer's excellent breakdown of interesting CS research papers.",
+        "url": "https://blog.acolyer.org/"
+      },
+      {
+        "type": "article",
+        "title": "Arpit Bhayani's Papershelf",
+        "domain": "arpitbhayani.me",
+        "excerpt": "A curated collection of highly influential computer science papers.",
+        "url": "https://arpitbhayani.me/papershelf/"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "AlphaXiv",
+      "domain": "alphaxiv.org",
+      "excerpt": "arXiv with interactive AI features and community leaderboards.",
+      "url": "https://www.alphaxiv.org/"
+    }
+  },
+  {
+    "number": "03",
+    "category": "design",
     "items": [
       {
         "type": "article",
@@ -40,80 +175,10 @@
       },
       {
         "type": "article",
-        "title": "Skills.sh",
-        "domain": "skills.sh",
-        "excerpt": "Full directory and index of Claude/Cursor AI skills.",
-        "url": "https://www.skills.sh/"
-      },
-      {
-        "type": "article",
-        "title": "NotebookLM",
-        "domain": "notebooklm.google.com",
-        "excerpt": "Google's AI research assistant — upload documents and ask questions about them.",
-        "url": "https://notebooklm.google.com/"
-      },
-      {
-        "type": "article",
-        "title": "Embedding Projector",
-        "domain": "projector.tensorflow.org",
-        "excerpt": "Visualize high-dimensional word/concept [[embeddings",
-        "url": "https://projector.tensorflow.org/"
-      },
-      {
-        "type": "article",
-        "title": "Tiktokenizer",
-        "domain": "tiktokenizer.vercel.app",
-        "excerpt": "See exactly how LLMs like GPT-4o tokenize any piece of text.",
-        "url": "https://tiktokenizer.vercel.app/?model=gpt-4o"
-      },
-      {
-        "type": "article",
-        "title": "METR",
-        "domain": "metr.org",
-        "excerpt": "Model Evaluation and Threat Research: assessing whether frontier AI models pose catastrophic risks.",
-        "url": "https://metr.org/"
-      },
-      {
-        "type": "article",
-        "title": "AlphaXiv",
-        "domain": "alphaxiv.org",
-        "excerpt": "arXiv with interactive AI features and community leaderboards.",
-        "url": "https://www.alphaxiv.org/"
-      },
-      {
-        "type": "article",
-        "title": "Papers with Code",
-        "domain": "paperswithcode.com",
-        "excerpt": "Find trending research papers and the code to implement them.",
-        "url": "https://paperswithcode.com/"
-      },
-      {
-        "type": "article",
-        "title": "The Morning Paper",
-        "domain": "blog.acolyer.org",
-        "excerpt": "Adrian Colyer's excellent breakdown of interesting CS research papers.",
-        "url": "https://blog.acolyer.org/"
-      },
-      {
-        "type": "article",
-        "title": "Arpit Bhayani's Papershelf",
-        "domain": "arpitbhayani.me",
-        "excerpt": "A curated collection of highly influential computer science papers.",
-        "url": "https://arpitbhayani.me/papershelf/"
-      },
-      {
-        "type": "article",
-        "title": "Notes2Tree",
-        "domain": "notes2tree.com",
-        "excerpt": "Visual mind maps for learning Deep Learning and math concepts side by side.",
-        "url": "https://notes2tree.com/?shared=AT47mwVJoI"
-      },
-      {
-        "type": "article",
-        "title": "MLU-Explain",
-        "domain": "mlu-explain.github.io",
-        "excerpt": "Interactive visual articles on ML concepts — Bias, Variance, Decision Trees, and more.",
-        "url": "https://mlu-explain.github.io/"
+        "title": "Minimal Gallery",
+        "domain": "minimal.gallery",
+        "excerpt": "A curated showcase of minimal, clean, and content-first websites for design inspiration.",
+        "url": "https://minimal.gallery/"
       }
     ],
     "featured": {
@@ -125,22 +190,15 @@
     }
   },
   {
-    "number": "02",
+    "number": "04",
     "category": "systems",
     "items": [
       {
-        "type": "article",
+        "type": "video",
         "title": "Will Crichton: Rust for Everyone!",
         "domain": "youtu.be",
         "excerpt": "A great introductory video on Rust",
         "url": "https://youtu.be/R0dP-QR5wQo?si=OGlds_2b1EMO9s8K"
-      },
-      {
-        "type": "article",
-        "title": "Rust Installation",
-        "domain": "rust-lang.org",
-        "excerpt": "Official instructions on how to install Rust",
-        "url": "https://rust-lang.org/tools/install/"
       },
       {
         "type": "article",
@@ -150,10 +208,11 @@
         "url": "https://github.com/rust-lang/rustlings/"
       },
       {
-        "type": "article",
+        "type": "book",
         "title": "The Rust Programming Language",
         "domain": "doc.rust-lang.org",
         "excerpt": "The official Rust book",
+        "cover": "/assets/images/bookshelf/rust-programming-language.jpg",
         "url": "https://doc.rust-lang.org/book/title-page.html"
       },
       {
@@ -179,84 +238,14 @@
       },
       {
         "type": "article",
-        "title": "Linux Ate My Ram",
-        "domain": "linuxatemyram.com",
-        "excerpt": "Why \"free memory\" is wasted memory in Linux and why `top` confuses you.",
-        "url": "https://www.linuxatemyram.com/"
-      },
-      {
-        "type": "article",
-        "title": "Linux Kernel Word Count",
-        "domain": "vidarholen.net",
-        "excerpt": "How often do specific words (and swear words) appear in the Linux source code?",
-        "url": "https://www.vidarholen.net/contents/wordcount/"
-      },
-      {
-        "type": "article",
         "title": "The Art of the Commit",
         "domain": "alistapart.com",
         "excerpt": "The Art of the Commit",
         "url": "https://alistapart.com/article/the-art-of-the-commit/"
-      },
-      {
-        "type": "article",
-        "title": "Self-Referential",
-        "domain": "github.com",
-        "excerpt": "The first commit in the Git repo describing Git itself.",
-        "url": "https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290"
-      },
-      {
-        "type": "article",
-        "title": "The Removed Promise",
-        "domain": "github.com",
-        "excerpt": "Mozilla removes the FAQ: \"Does Firefox sell your personal data? Nope. Never have, never will.\"",
-        "url": "https://github.com/mozilla/bedrock/commit/d459addab846d8144b61939b7f4310eb80c5470e"
-      },
-      {
-        "type": "article",
-        "title": "#386",
-        "domain": "github.com",
-        "excerpt": "The Typo Incident User tries to fix a typo. Bot politely says \"email us\". Chaos ensues in comments.",
-        "url": "https://github.com/torvalds/linux/pull/386"
-      },
-      {
-        "type": "article",
-        "title": "#486",
-        "domain": "github.com",
-        "excerpt": "\"This Code Very Fast\" A classic joke PR claiming to optimize the kernel for a calculator.",
-        "url": "https://github.com/torvalds/linux/pull/486"
-      },
-      {
-        "type": "article",
-        "title": "#698",
-        "domain": "github.com",
-        "excerpt": "\"Remove Extra Spaces\" A bold attempt to remove trailing whitespace from the *entire* kernel at once.",
-        "url": "https://github.com/torvalds/linux/pull/698"
-      },
-      {
-        "type": "article",
-        "title": "#437",
-        "domain": "github.com",
-        "excerpt": "\"Delete Linux\" A proposal to simply delete the [[operating-system",
-        "url": "https://github.com/torvalds/linux/pull/437"
-      },
-      {
-        "type": "article",
-        "title": "#765",
-        "domain": "github.com",
-        "excerpt": "\"Merry Christmas\" Optimizing the kernel for the holidays.",
-        "url": "https://github.com/torvalds/linux/pull/765"
-      },
-      {
-        "type": "article",
-        "title": "#779",
-        "domain": "github.com",
-        "excerpt": "\"Infinity Diff\" Another massive, mostly broken attempt to fix things via web UI.",
-        "url": "https://github.com/torvalds/linux/pull/779"
       }
     ],
     "featured": {
-      "type": "article",
+      "type": "video",
       "title": "Will Crichton: Rust for Everyone!",
       "domain": "youtu.be",
       "excerpt": "A great introductory video on Rust",
@@ -264,34 +253,7 @@
     }
   },
   {
-    "number": "03",
-    "category": "security",
-    "items": [
-      {
-        "type": "article",
-        "title": "KC7 Cyber",
-        "domain": "kc7cyber.com",
-        "excerpt": "A data-driven cybersecurity game that teaches investigation and threat-hunting skills.",
-        "url": "https://kc7cyber.com/"
-      },
-      {
-        "type": "article",
-        "title": "OpSec Failures",
-        "domain": "csoonline.com",
-        "excerpt": "Six spectacular real-world operational security failures — what went wrong and why.",
-        "url": "https://www.csoonline.com/article/571107/opsec-examples-6-spectacular-operational-security-failures.html"
-      }
-    ],
-    "featured": {
-      "type": "article",
-      "title": "KC7 Cyber",
-      "domain": "kc7cyber.com",
-      "excerpt": "A data-driven cybersecurity game that teaches investigation and threat-hunting skills.",
-      "url": "https://kc7cyber.com/"
-    }
-  },
-  {
-    "number": "04",
+    "number": "05",
     "category": "learning",
     "items": [
       {
@@ -359,31 +321,10 @@
       },
       {
         "type": "article",
-        "title": "Neural Networks Guide",
-        "domain": "jalammar.github.io",
-        "excerpt": "A visual and interactive guide to the basics of neural networks.",
-        "url": "https://jalammar.github.io/visual-interactive-guide-basics-neural-networks/"
-      },
-      {
-        "type": "article",
         "title": "CNN Explainer",
         "domain": "poloclub.github.io",
         "excerpt": "Interactive visualization of how [[convolutional-neural-networks",
         "url": "https://poloclub.github.io/cnn-explainer/"
-      },
-      {
-        "type": "article",
-        "title": "Illustrated Transformer",
-        "domain": "jalammar.github.io",
-        "excerpt": "A visual guide to the mechanics of the [[transformer-architecture",
-        "url": "https://jalammar.github.io/illustrated-transformer/"
-      },
-      {
-        "type": "article",
-        "title": "Annotated Transformer",
-        "domain": "nlp.seas.harvard.edu",
-        "excerpt": "A line-by-line implementation and explanation of \"Attention Is All You Need\".",
-        "url": "https://nlp.seas.harvard.edu/2018/04/03/attention.html"
       },
       {
         "type": "article",
@@ -440,6 +381,13 @@
         "domain": "downdetector.in",
         "excerpt": "The actual site for checking whether a service is down.",
         "url": "https://downdetector.in/"
+      },
+      {
+        "type": "article",
+        "title": "KC7 Cyber",
+        "domain": "kc7cyber.com",
+        "excerpt": "A data-driven cybersecurity game that teaches investigation and threat-hunting skills.",
+        "url": "https://kc7cyber.com/"
       }
     ],
     "featured": {
@@ -451,7 +399,7 @@
     }
   },
   {
-    "number": "05",
+    "number": "06",
     "category": "mind",
     "items": [
       {
@@ -467,6 +415,12 @@
         "domain": "en.wikipedia.org",
         "excerpt": "Wikipedia's massive catalogue of the ways human reasoning goes wrong.",
         "url": "https://en.wikipedia.org/wiki/List_of_cognitive_biases"
+      },
+      {
+        "type": "quote",
+        "quote": "All complex systems are just a bunch of simple systems.",
+        "author": "@geohot",
+        "url": "https://github.com/geohot"
       }
     ],
     "featured": {
@@ -475,6 +429,89 @@
       "domain": "philpapers.org",
       "excerpt": "An international database of journal articles, books, personal pages, and open access archives in philosophy.",
       "url": "https://philpapers.org/"
+    }
+  },
+  {
+    "number": "07",
+    "category": "funny",
+    "items": [
+      {
+        "type": "article",
+        "title": "Linux Ate My Ram",
+        "domain": "linuxatemyram.com",
+        "excerpt": "Why \"free memory\" is wasted memory in Linux and why `top` confuses you.",
+        "url": "https://www.linuxatemyram.com/"
+      },
+      {
+        "type": "article",
+        "title": "Linux Kernel Word Count",
+        "domain": "vidarholen.net",
+        "excerpt": "How often do specific words (and swear words) appear in the Linux source code?",
+        "url": "https://www.vidarholen.net/contents/wordcount/"
+      },
+      {
+        "type": "article",
+        "title": "Self-Referential",
+        "domain": "github.com",
+        "excerpt": "The first commit in the Git repo describing Git itself.",
+        "url": "https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290"
+      },
+      {
+        "type": "article",
+        "title": "The Removed Promise",
+        "domain": "github.com",
+        "excerpt": "Mozilla removes the FAQ: \"Does Firefox sell your personal data? Nope. Never have, never will.\"",
+        "url": "https://github.com/mozilla/bedrock/commit/d459addab846d8144b61939b7f4310eb80c5470e"
+      },
+      {
+        "type": "article",
+        "title": "#386",
+        "domain": "github.com",
+        "excerpt": "The Typo Incident User tries to fix a typo. Bot politely says \"email us\". Chaos ensues in comments.",
+        "url": "https://github.com/torvalds/linux/pull/386"
+      },
+      {
+        "type": "article",
+        "title": "#486",
+        "domain": "github.com",
+        "excerpt": "\"This Code Very Fast\" A classic joke PR claiming to optimize the kernel for a calculator.",
+        "url": "https://github.com/torvalds/linux/pull/486"
+      },
+      {
+        "type": "article",
+        "title": "#698",
+        "domain": "github.com",
+        "excerpt": "\"Remove Extra Spaces\" A bold attempt to remove trailing whitespace from the *entire* kernel at once.",
+        "url": "https://github.com/torvalds/linux/pull/698"
+      },
+      {
+        "type": "article",
+        "title": "#437",
+        "domain": "github.com",
+        "excerpt": "\"Delete Linux\" A proposal to simply delete the [[operating-system",
+        "url": "https://github.com/torvalds/linux/pull/437"
+      },
+      {
+        "type": "article",
+        "title": "#765",
+        "domain": "github.com",
+        "excerpt": "\"Merry Christmas\" Optimizing the kernel for the holidays.",
+        "url": "https://github.com/torvalds/linux/pull/765"
+      },
+      {
+        "type": "article",
+        "title": "#779",
+        "domain": "github.com",
+        "excerpt": "\"Infinity Diff\" Another massive, mostly broken attempt to fix things via web UI.",
+        "url": "https://github.com/torvalds/linux/pull/779"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "Linux Ate My Ram",
+      "domain": "linuxatemyram.com",
+      "excerpt": "Why \"free memory\" is wasted memory in Linux and why `top` confuses you.",
+      "url": "https://www.linuxatemyram.com/"
     }
   }
 ]

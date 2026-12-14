@@ -77,6 +77,26 @@ permalink: /bookmarks/
                             <p class="bm-bm-quote-text">{{ item.quote }}</p>
                             <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="bm-bm-quote-author">- {{ item.author }}</a>
                         </div>
+                        {% elif item.type == "book" %}
+                        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="bm-bm-book">
+                            <img src="{{ item.cover }}" alt="{{ item.title }}" loading="lazy" />
+                        </a>
+                        {% elif item.type == "video" %}
+                        <article class="bm-bm-ticket">
+                            <div class="bm-ticket-top">
+                                <div class="bm-ticket-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M14 2H2C1.4 2 1 2.4 1 3v10c0 .6.4 1 1 1h12c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1zM4 12.5H2.5V11H4v1.5zm0-3H2.5V8H4v1.5zm0-3H2.5V5H4v1.5zm7 6H5v-9h6v9zm2.5 0H12V11h1.5v1.5zm0-3H12V8h1.5v1.5zm0-3H12V5h1.5v1.5z"/></svg>
+                                </div>
+                                <h3 class="bm-bm-card-title">{{ item.title }}</h3>
+                            </div>
+                            <div class="bm-ticket-tear"></div>
+                            <div class="bm-ticket-bottom">
+                                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="bm-peek-link bm-blue">
+                                    <span>Watch the video</span>
+                                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.5,4.8c-0.1-0.1-0.1-0.2-0.3-0.3C11.1,4.5,11.1,4.5,11,4.5H5.5C5.2,4.5,5,4.7,5,5s0.2,0.5,0.5,0.5h4.3L4.6,10.6c-0.2,0.2-0.2,0.5,0,0.7C4.7,11.4,4.9,11.5,5,11.5s0.3,0,0.4-0.1l5.1-5.1v4.3c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5V5C11.5,4.9,11.5,4.9,11.5,4.8z"/></svg>
+                                </a>
+                            </div>
+                        </article>
                         {% else %}
                         <article class="bm-bm-card">
                             <div class="bm-peek-domain">

@@ -58,3 +58,39 @@
     padding: 0.75rem 1.25rem;
   }
 }
+
+@media (max-width: 767px) {
+  .bm-folder-peek {
+    display: none !important;
+  }
+
+  .bm-folder:hover {
+    transform: none;
+  }
+
+  .bm-folders-section {
+    padding: 4.5rem 1.25rem 0;
+  }
+
+  .bm-folder {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+
+  .bm-folder.is-open {
+    padding: 1.75rem 1.25rem 2.5rem;
+  }
+
+  .bm-folder-tab {
+    width: 14rem;
+    height: 3rem;
+    padding: 0 3.25rem 0 1rem;
+  }
+
+  .bm-folder-cat {
+    font-size: 1.05rem;
+  }
+
+  .bm-folder-masonry {
+    columns: 1;
+  }
+}

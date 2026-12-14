@@ -77,15 +77,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Bookmarks folder click-to-open masonry view (balajmarius.com/bookmarks)
   const foldersStack = document.getElementById('bm-folders-stack');
-  const foldersSection = document.getElementById('bm-folders-section');
-  const bookmarksHero = document.getElementById('bm-bookmarks-hero');
   const folders = document.querySelectorAll('[data-folder]');
   if (folders.length && foldersStack) {
     const closeAllFolders = () => {
       folders.forEach((f) => f.classList.remove('is-open'));
       foldersStack.classList.remove('has-open');
-      if (bookmarksHero) bookmarksHero.classList.remove('ed-hidden');
-      if (foldersSection) foldersSection.style.paddingTop = '';
     };
 
     folders.forEach((folder) => {
@@ -95,8 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
         folders.forEach((f) => f.classList.remove('is-open'));
         folder.classList.add('is-open');
         foldersStack.classList.add('has-open');
-        if (bookmarksHero) bookmarksHero.classList.add('ed-hidden');
-        if (foldersSection) foldersSection.style.paddingTop = '8rem';
       });
     });
 
