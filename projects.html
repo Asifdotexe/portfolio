@@ -7,6 +7,7 @@ permalink: /projects/
 
 <section class="bm-hero">
     <h1 class="bm-hero-h1">
+        I like making some
         <span class="bm-line"><span class="bm-serif-i bm-blue">Projects</span></span>
     </h1>
     <div class="bm-prose-stack">
@@ -35,6 +36,9 @@ permalink: /projects/
                     {% else %}
                     {{ project.title }}
                     {% endif %}
+                    {% if project.github and project_versions[project.github] %}
+                    <span class="bm-version-pill">{{ project_versions[project.github] }}</span>
+                    {% endif %}
                 </p>
                 <div class="bm-hairline"></div>
                 <div class="bm-work-links">
@@ -43,6 +47,12 @@ permalink: /projects/
                     {% endif %}
                     {% if project.github and not project.is_private %}
                     <a href="https://github.com/{{ project.github }}" target="_blank" rel="noopener noreferrer">Code</a>
+                    {% endif %}
+                    {% if project.doc_link %}
+                    <a href="{{ project.doc_link }}" target="_blank" rel="noopener noreferrer">Docs</a>
+                    {% endif %}
+                    {% if project.journal_link %}
+                    <a href="{{ project.journal_link }}" target="_blank" rel="noopener noreferrer">Journal</a>
                     {% endif %}
                 </div>
             </div>

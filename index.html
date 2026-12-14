@@ -121,6 +121,9 @@ permalink: /
                         {% else %}
                         {{ p.title }}
                         {% endif %}
+                        {% if p.github and project_versions[p.github] %}
+                        <span class="bm-version-pill">{{ project_versions[p.github] }}</span>
+                        {% endif %}
                     </p>
                     <div class="bm-hairline"></div>
                     <div class="bm-work-links">
@@ -129,6 +132,12 @@ permalink: /
                         {% endif %}
                         {% if p.github and not p.is_private %}
                         <a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener noreferrer">Code</a>
+                        {% endif %}
+                        {% if p.doc_link %}
+                        <a href="{{ p.doc_link }}" target="_blank" rel="noopener noreferrer">Docs</a>
+                        {% endif %}
+                        {% if p.journal_link %}
+                        <a href="{{ p.journal_link }}" target="_blank" rel="noopener noreferrer">Journal</a>
                         {% endif %}
                     </div>
                 </div>
