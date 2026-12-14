@@ -182,8 +182,13 @@ permalink: /
     <div class="bm-shelf-stack">
         {% for book in bookshelf %}
         <a href="/bookshelf/" class="bm-book-bar" style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; width: {{ 385 + (loop.index0 % 4) * 14 }}px;">
-            <span class="bm-book-title">{{ book.title }}</span>
-            <span class="bm-book-author">{{ book.author }}</span>
+            <div class="bm-book-labels">
+                <span class="bm-book-title">{{ book.title }}</span>
+                <span class="bm-book-author">{{ book.author }}</span>
+            </div>
+            {% if book.cover %}
+            <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover" loading="lazy" />
+            {% endif %}
         </a>
         {% endfor %}
     </div>

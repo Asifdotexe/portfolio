@@ -75,6 +75,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Bookmarks folder click-to-open masonry view (balajmarius.com/bookmarks)
+  const foldersStack = document.getElementById('bm-folders-stack');
+  const foldersSection = document.getElementById('bm-folders-section');
+  const bookmarksHero = document.getElementById('bm-bookmarks-hero');
+  const folders = document.querySelectorAll('[data-folder]');
+  if (folders.length && foldersStack) {
+    const closeAllFolders = () => {
+      folders.forEach((f) => f.classList.remove('is-open'));
+      foldersStack.classList.remove('has-open');
+      if (bookmarksHero) bookmarksHero.classList.remove('ed-hidden');
+      if (foldersSection) foldersSection.style.paddingTop = '';
+    };
+
+    folders.forEach((folder) => {
+      folder.addEventListener('click', (e) => {
+        if (e.target.closest('a') || e.target.closest('[data-folder-close]')) return;
+        if (folder.classList.contains('is-open')) return;
+        folders.forEach((f) => f.classList.remove('is-open'));
+        folder.classList.add('is-open');
+        foldersStack.classList.add('has-open');
+        if (bookmarksHero) bookmarksHero.classList.add('ed-hidden');
+        if (foldersSection) foldersSection.style.paddingTop = '8rem';
+      });
+    });
+
+    document.querySelectorAll('[data-folder-close]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeAllFolders();
+      });
+    });
+  }
+
   // Interactive Bookshelf (Shelf / Stack toggle + spine/bar selector)
   const shelfBtns = document.querySelectorAll('[data-shelf-view]');
   const shelfView = document.getElementById('bm-view-shelf');

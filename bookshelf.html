@@ -50,8 +50,13 @@ permalink: /bookshelf/
         data-notes="{{ book.notes }}"
         style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; height: {{ 360 + (loop.index0 % 4) * 18 }}px;"
     >
-        <small class="bm-book-author">{{ book.author }}</small>
-        <span class="bm-book-title">{{ book.title }}</span>
+        <div class="bm-book-labels">
+            <small class="bm-book-author">{{ book.author }}</small>
+            <span class="bm-book-title">{{ book.title }}</span>
+        </div>
+        {% if book.cover %}
+        <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover bm-book-cover--spine" loading="lazy" />
+        {% endif %}
     </button>
     {% endfor %}
 </div>
@@ -71,8 +76,13 @@ permalink: /bookshelf/
             data-notes="{{ book.notes }}"
             style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; width: {{ 385 + (loop.index0 % 4) * 14 }}px;"
         >
-            <span class="bm-book-title">{{ book.title }}</span>
-            <span class="bm-book-author">{{ book.author }}</span>
+            <div class="bm-book-labels">
+                <span class="bm-book-title">{{ book.title }}</span>
+                <span class="bm-book-author">{{ book.author }}</span>
+            </div>
+            {% if book.cover %}
+            <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover" loading="lazy" />
+            {% endif %}
         </button>
         {% endfor %}
     </div>

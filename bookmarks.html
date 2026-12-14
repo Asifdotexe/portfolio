@@ -1,0 +1,106 @@
+---
+layout: base.njk
+title: Bookmarks
+description: A personal commonplace book of ideas, passages, and references.
+permalink: /bookmarks/
+---
+
+<section class="bm-hero" id="bm-bookmarks-hero">
+    <div style="margin-bottom: 2rem;">
+        <a href="/" class="bm-back-btn">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.8,7.4H4.6L7.9,4c0.2-0.2,0.2-0.5,0-0.7s-0.5-0.2-0.7,0L3,7.5c0,0-0.1,0.1-0.1,0.2 c-0.1,0.1-0.1,0.3,0,0.4C2.9,8.1,3,8.2,3,8.2l4.2,4.2c0.1,0.1,0.2,0.1,0.4,0.1s0.3,0,0.4-0.1c0.2-0.2,0.2-0.5,0-0.7L4.6,8.4h7.3 c0.3,0,0.5-0.2,0.5-0.5S12.1,7.4,11.8,7.4z"/></svg>
+            <span>Home</span>
+        </a>
+    </div>
+    <h1 class="bm-hero-h1">
+        Things worth <span class="bm-serif-i bm-blue">reading</span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>A personal commonplace book of ideas, passages, and references.</p>
+    </div>
+</section>
+
+<section class="bm-folders-section" id="bm-folders-section">
+    <div class="bm-folders-stack" id="bm-folders-stack">
+        {% for folder in bookmarks %}
+        <div class="bm-folder" data-folder style="z-index: {{ loop.index0 }};">
+            <!-- Curved Manila Folder Tab (exact balajmarius.com SVG path) -->
+            <div class="bm-folder-tab-wrap">
+                <div class="bm-folder-tab">
+                    <svg viewBox="0 0 215 50" fill="currentColor" class="bm-folder-tab-svg" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M180.8 25.3C166.6.7 159.9 0 143 0H16C7.2 0 0 7.2 0 16v34h215c-16.9 0-23-5-34.2-24.7"></path>
+                    </svg>
+                    <span class="bm-folder-num">{{ folder.number }}</span>
+                    <h2 class="bm-folder-cat">{{ folder.category }}</h2>
+                </div>
+            </div>
+
+            <!-- "<- Folders" back button (visible when folder is open) -->
+            <button type="button" class="bm-folder-back" data-folder-close>
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.8,7.4H4.6L7.9,4c0.2-0.2,0.2-0.5,0-0.7s-0.5-0.2-0.7,0L3,7.5c0,0-0.1,0.1-0.1,0.2 c-0.1,0.1-0.1,0.3,0,0.4C2.9,8.1,3,8.2,3,8.2l4.2,4.2c0.1,0.1,0.2,0.1,0.4,0.1s0.3,0,0.4-0.1c0.2-0.2,0.2-0.5,0-0.7L4.6,8.4h7.3 c0.3,0,0.5-0.2,0.5-0.5S12.1,7.4,11.8,7.4z"/></svg>
+                <span>Folders</span>
+            </button>
+
+            <!-- Fanned 3-Card Preview on Hover (balajmarius.com/bookmarks) -->
+            <div class="bm-folder-peek">
+                <div class="bm-peek-fan">
+                    {% set pCount = 0 %}
+                    {% for item in folder.items %}
+                        {% if item.type != "quote" and pCount < 3 %}
+                        {% set pCount = pCount + 1 %}
+                        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="bm-peek-card bm-peek-card--{{ pCount }}">
+                            <div class="bm-peek-domain">
+                                <img
+                                    src="https://www.google.com/s2/favicons?domain={{ item.domain }}&sz=64"
+                                    alt="{{ item.domain }}"
+                                    width="16"
+                                    height="16"
+                                    loading="lazy"
+                                />
+                                <span>{{ item.domain }}</span>
+                            </div>
+                            <h3 class="bm-peek-title">{{ item.title }}</h3>
+                            <p class="bm-peek-excerpt">{{ item.excerpt }}</p>
+                        </a>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Opened Folder Masonry Grid (exact balajmarius.com opened folder view) -->
+            <div class="bm-folder-body">
+                <div class="bm-folder-masonry">
+                    {% for item in folder.items %}
+                        {% if item.type == "quote" %}
+                        <div class="bm-bm-quote">
+                            <div class="bm-bm-quote-mark">&ldquo;</div>
+                            <p class="bm-bm-quote-text">{{ item.quote }}</p>
+                            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="bm-bm-quote-author">- {{ item.author }}</a>
+                        </div>
+                        {% else %}
+                        <article class="bm-bm-card">
+                            <div class="bm-peek-domain">
+                                <img
+                                    src="https://www.google.com/s2/favicons?domain={{ item.domain }}&sz=64"
+                                    alt="{{ item.domain }}"
+                                    width="16"
+                                    height="16"
+                                    loading="lazy"
+                                />
+                                <span>{{ item.domain }}</span>
+                            </div>
+                            <h3 class="bm-bm-card-title">{{ item.title }}</h3>
+                            <p class="bm-bm-card-excerpt">{{ item.excerpt }}</p>
+                            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="bm-peek-link">
+                                <span>Read article</span>
+                                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.5,4.8c-0.1-0.1-0.1-0.2-0.3-0.3C11.1,4.5,11.1,4.5,11,4.5H5.5C5.2,4.5,5,4.7,5,5s0.2,0.5,0.5,0.5h4.3L4.6,10.6c-0.2,0.2-0.2,0.5,0,0.7C4.7,11.4,4.9,11.5,5,11.5s0.3,0,0.4-0.1l5.1-5.1v4.3c0,0.3,0.2,0.5,0.5,0.5s0.5-0.2,0.5-0.5V5C11.5,4.9,11.5,4.9,11.5,4.8z"/></svg>
+                            </a>
+                        </article>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>

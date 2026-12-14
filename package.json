@@ -15,7 +15,8 @@
   },
   "scripts": {
     "start": "eleventy --serve",
-    "build:assets": "python scripts/minify_assets.py",
+    "fetch:covers": "node scripts/fetch_book_covers.js",
+    "build:assets": "node scripts/build_assets.js",
     "build": "eleventy"
   },
   "repository": {

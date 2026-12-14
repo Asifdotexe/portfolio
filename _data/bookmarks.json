@@ -1,0 +1,480 @@
+[
+  {
+    "number": "01",
+    "category": "ai & design",
+    "items": [
+      {
+        "type": "article",
+        "title": "Design.md",
+        "domain": "getdesign.md",
+        "excerpt": "Download semantic design system markdown files (`DESIGN.md`) for major tech companies.",
+        "url": "https://getdesign.md/"
+      },
+      {
+        "type": "article",
+        "title": "Emil Kowalski's Animations",
+        "domain": "emilkowal.ski",
+        "excerpt": "High-quality interactive guide and techniques for building animations in React.",
+        "url": "https://emilkowal.ski/skill"
+      },
+      {
+        "type": "article",
+        "title": "React Bits",
+        "domain": "reactbits.dev",
+        "excerpt": "Ready made components to animate or spice up your website.",
+        "url": "https://reactbits.dev/"
+      },
+      {
+        "type": "article",
+        "title": "Stitch",
+        "domain": "stitch.withgoogle.com",
+        "excerpt": "AI-powered front-end design tool from Google.",
+        "url": "https://stitch.withgoogle.com/"
+      },
+      {
+        "type": "article",
+        "title": "CSS Radar",
+        "domain": "cssradar.com",
+        "excerpt": "Scan a public page to see where modern HTML and CSS can replace custom code.",
+        "url": "https://cssradar.com/"
+      },
+      {
+        "type": "article",
+        "title": "Skills.sh",
+        "domain": "skills.sh",
+        "excerpt": "Full directory and index of Claude/Cursor AI skills.",
+        "url": "https://www.skills.sh/"
+      },
+      {
+        "type": "article",
+        "title": "NotebookLM",
+        "domain": "notebooklm.google.com",
+        "excerpt": "Google's AI research assistant — upload documents and ask questions about them.",
+        "url": "https://notebooklm.google.com/"
+      },
+      {
+        "type": "article",
+        "title": "Embedding Projector",
+        "domain": "projector.tensorflow.org",
+        "excerpt": "Visualize high-dimensional word/concept [[embeddings",
+        "url": "https://projector.tensorflow.org/"
+      },
+      {
+        "type": "article",
+        "title": "Tiktokenizer",
+        "domain": "tiktokenizer.vercel.app",
+        "excerpt": "See exactly how LLMs like GPT-4o tokenize any piece of text.",
+        "url": "https://tiktokenizer.vercel.app/?model=gpt-4o"
+      },
+      {
+        "type": "article",
+        "title": "METR",
+        "domain": "metr.org",
+        "excerpt": "Model Evaluation and Threat Research: assessing whether frontier AI models pose catastrophic risks.",
+        "url": "https://metr.org/"
+      },
+      {
+        "type": "article",
+        "title": "AlphaXiv",
+        "domain": "alphaxiv.org",
+        "excerpt": "arXiv with interactive AI features and community leaderboards.",
+        "url": "https://www.alphaxiv.org/"
+      },
+      {
+        "type": "article",
+        "title": "Papers with Code",
+        "domain": "paperswithcode.com",
+        "excerpt": "Find trending research papers and the code to implement them.",
+        "url": "https://paperswithcode.com/"
+      },
+      {
+        "type": "article",
+        "title": "The Morning Paper",
+        "domain": "blog.acolyer.org",
+        "excerpt": "Adrian Colyer's excellent breakdown of interesting CS research papers.",
+        "url": "https://blog.acolyer.org/"
+      },
+      {
+        "type": "article",
+        "title": "Arpit Bhayani's Papershelf",
+        "domain": "arpitbhayani.me",
+        "excerpt": "A curated collection of highly influential computer science papers.",
+        "url": "https://arpitbhayani.me/papershelf/"
+      },
+      {
+        "type": "article",
+        "title": "Notes2Tree",
+        "domain": "notes2tree.com",
+        "excerpt": "Visual mind maps for learning Deep Learning and math concepts side by side.",
+        "url": "https://notes2tree.com/?shared=AT47mwVJoI"
+      },
+      {
+        "type": "article",
+        "title": "MLU-Explain",
+        "domain": "mlu-explain.github.io",
+        "excerpt": "Interactive visual articles on ML concepts — Bias, Variance, Decision Trees, and more.",
+        "url": "https://mlu-explain.github.io/"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "Design.md",
+      "domain": "getdesign.md",
+      "excerpt": "Download semantic design system markdown files (`DESIGN.md`) for major tech companies.",
+      "url": "https://getdesign.md/"
+    }
+  },
+  {
+    "number": "02",
+    "category": "systems",
+    "items": [
+      {
+        "type": "article",
+        "title": "Will Crichton: Rust for Everyone!",
+        "domain": "youtu.be",
+        "excerpt": "A great introductory video on Rust",
+        "url": "https://youtu.be/R0dP-QR5wQo?si=OGlds_2b1EMO9s8K"
+      },
+      {
+        "type": "article",
+        "title": "Rust Installation",
+        "domain": "rust-lang.org",
+        "excerpt": "Official instructions on how to install Rust",
+        "url": "https://rust-lang.org/tools/install/"
+      },
+      {
+        "type": "article",
+        "title": "Rustlings",
+        "domain": "github.com",
+        "excerpt": "Small exercises to get you used to reading and writing Rust code!",
+        "url": "https://github.com/rust-lang/rustlings/"
+      },
+      {
+        "type": "article",
+        "title": "The Rust Programming Language",
+        "domain": "doc.rust-lang.org",
+        "excerpt": "The official Rust book",
+        "url": "https://doc.rust-lang.org/book/title-page.html"
+      },
+      {
+        "type": "article",
+        "title": "The Rust Programming Language (Brown Univ)",
+        "domain": "rust-book.cs.brown.edu",
+        "excerpt": "Experimental fork of The Rust Programming Language by Researchers at the Cognitive Engineering Lab at Brown University.",
+        "url": "https://rust-book.cs.brown.edu/experiment-intro.html"
+      },
+      {
+        "type": "article",
+        "title": "Rust by Example",
+        "domain": "doc.rust-lang.org",
+        "excerpt": "Rust by Example (RBE) is a collection of runnable examples",
+        "url": "https://doc.rust-lang.org/rust-by-example/index.html"
+      },
+      {
+        "type": "article",
+        "title": "Tour of Rust",
+        "domain": "tourofrust.com",
+        "excerpt": "Tour of rust, interactive learning experience",
+        "url": "https://tourofrust.com/"
+      },
+      {
+        "type": "article",
+        "title": "Linux Ate My Ram",
+        "domain": "linuxatemyram.com",
+        "excerpt": "Why \"free memory\" is wasted memory in Linux and why `top` confuses you.",
+        "url": "https://www.linuxatemyram.com/"
+      },
+      {
+        "type": "article",
+        "title": "Linux Kernel Word Count",
+        "domain": "vidarholen.net",
+        "excerpt": "How often do specific words (and swear words) appear in the Linux source code?",
+        "url": "https://www.vidarholen.net/contents/wordcount/"
+      },
+      {
+        "type": "article",
+        "title": "The Art of the Commit",
+        "domain": "alistapart.com",
+        "excerpt": "The Art of the Commit",
+        "url": "https://alistapart.com/article/the-art-of-the-commit/"
+      },
+      {
+        "type": "article",
+        "title": "Self-Referential",
+        "domain": "github.com",
+        "excerpt": "The first commit in the Git repo describing Git itself.",
+        "url": "https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290"
+      },
+      {
+        "type": "article",
+        "title": "The Removed Promise",
+        "domain": "github.com",
+        "excerpt": "Mozilla removes the FAQ: \"Does Firefox sell your personal data? Nope. Never have, never will.\"",
+        "url": "https://github.com/mozilla/bedrock/commit/d459addab846d8144b61939b7f4310eb80c5470e"
+      },
+      {
+        "type": "article",
+        "title": "#386",
+        "domain": "github.com",
+        "excerpt": "The Typo Incident User tries to fix a typo. Bot politely says \"email us\". Chaos ensues in comments.",
+        "url": "https://github.com/torvalds/linux/pull/386"
+      },
+      {
+        "type": "article",
+        "title": "#486",
+        "domain": "github.com",
+        "excerpt": "\"This Code Very Fast\" A classic joke PR claiming to optimize the kernel for a calculator.",
+        "url": "https://github.com/torvalds/linux/pull/486"
+      },
+      {
+        "type": "article",
+        "title": "#698",
+        "domain": "github.com",
+        "excerpt": "\"Remove Extra Spaces\" A bold attempt to remove trailing whitespace from the *entire* kernel at once.",
+        "url": "https://github.com/torvalds/linux/pull/698"
+      },
+      {
+        "type": "article",
+        "title": "#437",
+        "domain": "github.com",
+        "excerpt": "\"Delete Linux\" A proposal to simply delete the [[operating-system",
+        "url": "https://github.com/torvalds/linux/pull/437"
+      },
+      {
+        "type": "article",
+        "title": "#765",
+        "domain": "github.com",
+        "excerpt": "\"Merry Christmas\" Optimizing the kernel for the holidays.",
+        "url": "https://github.com/torvalds/linux/pull/765"
+      },
+      {
+        "type": "article",
+        "title": "#779",
+        "domain": "github.com",
+        "excerpt": "\"Infinity Diff\" Another massive, mostly broken attempt to fix things via web UI.",
+        "url": "https://github.com/torvalds/linux/pull/779"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "Will Crichton: Rust for Everyone!",
+      "domain": "youtu.be",
+      "excerpt": "A great introductory video on Rust",
+      "url": "https://youtu.be/R0dP-QR5wQo?si=OGlds_2b1EMO9s8K"
+    }
+  },
+  {
+    "number": "03",
+    "category": "security",
+    "items": [
+      {
+        "type": "article",
+        "title": "KC7 Cyber",
+        "domain": "kc7cyber.com",
+        "excerpt": "A data-driven cybersecurity game that teaches investigation and threat-hunting skills.",
+        "url": "https://kc7cyber.com/"
+      },
+      {
+        "type": "article",
+        "title": "OpSec Failures",
+        "domain": "csoonline.com",
+        "excerpt": "Six spectacular real-world operational security failures — what went wrong and why.",
+        "url": "https://www.csoonline.com/article/571107/opsec-examples-6-spectacular-operational-security-failures.html"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "KC7 Cyber",
+      "domain": "kc7cyber.com",
+      "excerpt": "A data-driven cybersecurity game that teaches investigation and threat-hunting skills.",
+      "url": "https://kc7cyber.com/"
+    }
+  },
+  {
+    "number": "04",
+    "category": "learning",
+    "items": [
+      {
+        "type": "article",
+        "title": "The Farmer Was Replaced",
+        "domain": "thefarmerwasreplaced.com",
+        "excerpt": "A programming game where you automate a farm drone by writing Python.",
+        "url": "https://thefarmerwasreplaced.com"
+      },
+      {
+        "type": "article",
+        "title": "SQL Island",
+        "domain": "sql-island.informatik.uni-kl.de",
+        "excerpt": "A text adventure game that teaches you SQL from scratch.",
+        "url": "https://sql-island.informatik.uni-kl.de/"
+      },
+      {
+        "type": "article",
+        "title": "SQL Murder Mystery",
+        "domain": "mystery.knightlab.com",
+        "excerpt": "Solve a database murder mystery using SQL queries.",
+        "url": "https://mystery.knightlab.com/"
+      },
+      {
+        "type": "article",
+        "title": "TensorFlow Playground",
+        "domain": "playground.tensorflow.org",
+        "excerpt": "Visualize and experiment with neural networks directly in the browser.",
+        "url": "https://playground.tensorflow.org/"
+      },
+      {
+        "type": "article",
+        "title": "VisuAlgo",
+        "domain": "visualgo.net",
+        "excerpt": "Visualizing data structures and algorithms through step-by-step animation.",
+        "url": "https://visualgo.net/en"
+      },
+      {
+        "type": "article",
+        "title": "CS Vis Tool",
+        "domain": "csvistool.com",
+        "excerpt": "Interactive visualization tool for computer science algorithms and data structures.",
+        "url": "https://csvistool.com"
+      },
+      {
+        "type": "article",
+        "title": "Language Transfer",
+        "domain": "languagetransfer.org",
+        "excerpt": "Free audio language courses that teach you to think in the new language.",
+        "url": "https://www.languagetransfer.org/"
+      },
+      {
+        "type": "article",
+        "title": "Seeing Theory",
+        "domain": "seeing-theory.brown.edu",
+        "excerpt": "A beautiful visual introduction to probability and statistics — distributions, inference, regression.",
+        "url": "https://seeing-theory.brown.edu"
+      },
+      {
+        "type": "article",
+        "title": "roadmap.sh",
+        "domain": "roadmap.sh",
+        "excerpt": "Interactive learning roadmaps for frontend, backend, DevOps, and more.",
+        "url": "https://roadmap.sh/"
+      },
+      {
+        "type": "article",
+        "title": "Neural Networks Guide",
+        "domain": "jalammar.github.io",
+        "excerpt": "A visual and interactive guide to the basics of neural networks.",
+        "url": "https://jalammar.github.io/visual-interactive-guide-basics-neural-networks/"
+      },
+      {
+        "type": "article",
+        "title": "CNN Explainer",
+        "domain": "poloclub.github.io",
+        "excerpt": "Interactive visualization of how [[convolutional-neural-networks",
+        "url": "https://poloclub.github.io/cnn-explainer/"
+      },
+      {
+        "type": "article",
+        "title": "Illustrated Transformer",
+        "domain": "jalammar.github.io",
+        "excerpt": "A visual guide to the mechanics of the [[transformer-architecture",
+        "url": "https://jalammar.github.io/illustrated-transformer/"
+      },
+      {
+        "type": "article",
+        "title": "Annotated Transformer",
+        "domain": "nlp.seas.harvard.edu",
+        "excerpt": "A line-by-line implementation and explanation of \"Attention Is All You Need\".",
+        "url": "https://nlp.seas.harvard.edu/2018/04/03/attention.html"
+      },
+      {
+        "type": "article",
+        "title": "React Graph Gallery",
+        "domain": "react-graph-gallery.com",
+        "excerpt": "Production-quality chart examples in React with source code.",
+        "url": "https://react-graph-gallery.com/example/radar-chart-animation"
+      },
+      {
+        "type": "article",
+        "title": "CS Vis Tool",
+        "domain": "csvistool.com",
+        "excerpt": "Interactive visualization tool for computer science algorithms and data structures.",
+        "url": "https://csvistool.com"
+      },
+      {
+        "type": "article",
+        "title": "Map of Reddit",
+        "domain": "mapofreddit.com",
+        "excerpt": "An interactive 2D map visualization of the Reddit universe.",
+        "url": "https://www.mapofreddit.com/"
+      },
+      {
+        "type": "article",
+        "title": "Map of Reddit (Graph View)",
+        "domain": "anvaka.github.io",
+        "excerpt": "A 3D force-directed graph of Reddit communities.",
+        "url": "https://anvaka.github.io/map-of-reddit/?v=2"
+      },
+      {
+        "type": "article",
+        "title": "Map of GitHub",
+        "domain": "anvaka.github.io",
+        "excerpt": "Interactive visualization of open-source projects on GitHub.",
+        "url": "https://anvaka.github.io/map-of-github/"
+      },
+      {
+        "type": "article",
+        "title": "Spurious Correlations",
+        "domain": "tylervigen.com",
+        "excerpt": "Funny graphs proving that correlation is not causation (cheese vs. strangulation by bedsheets).",
+        "url": "https://www.tylervigen.com/spurious-correlations"
+      },
+      {
+        "type": "article",
+        "title": "Perfectly.so",
+        "domain": "candidate.perfectly.so",
+        "excerpt": "AI-powered mock interview tool — practice answers and get instant feedback.",
+        "url": "https://candidate.perfectly.so/"
+      },
+      {
+        "type": "article",
+        "title": "Down Detector",
+        "domain": "downdetector.in",
+        "excerpt": "The actual site for checking whether a service is down.",
+        "url": "https://downdetector.in/"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "The Farmer Was Replaced",
+      "domain": "thefarmerwasreplaced.com",
+      "excerpt": "A programming game where you automate a farm drone by writing Python.",
+      "url": "https://thefarmerwasreplaced.com"
+    }
+  },
+  {
+    "number": "05",
+    "category": "mind",
+    "items": [
+      {
+        "type": "article",
+        "title": "PhilPapers",
+        "domain": "philpapers.org",
+        "excerpt": "An international database of journal articles, books, personal pages, and open access archives in philosophy.",
+        "url": "https://philpapers.org/"
+      },
+      {
+        "type": "article",
+        "title": "List of Cognitive Biases",
+        "domain": "en.wikipedia.org",
+        "excerpt": "Wikipedia's massive catalogue of the ways human reasoning goes wrong.",
+        "url": "https://en.wikipedia.org/wiki/List_of_cognitive_biases"
+      }
+    ],
+    "featured": {
+      "type": "article",
+      "title": "PhilPapers",
+      "domain": "philpapers.org",
+      "excerpt": "An international database of journal articles, books, personal pages, and open access archives in philosophy.",
+      "url": "https://philpapers.org/"
+    }
+  }
+]
