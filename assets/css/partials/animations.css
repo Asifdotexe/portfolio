@@ -19,18 +19,13 @@
 .bm-delay-4 { animation-delay: 200ms; }
 .bm-delay-5 { animation-delay: 250ms; }
 
-/* Signature Squiggle Underline Draw Animation */
-@keyframes draw-squiggle {
+/* Continuous Looping Wave Squiggle */
+@keyframes squiggle-wave {
   from {
-    stroke-dashoffset: 260;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
+    transform: translateX(0);
   }
   to {
-    stroke-dashoffset: 0;
-    opacity: 1;
+    transform: translateX(-50%);
   }
 }
 
@@ -39,14 +34,22 @@
   display: inline-block;
 }
 
-.bm-squiggle-svg {
+.bm-squiggle-clip {
   position: absolute;
   left: 0;
-  bottom: -2px;
+  bottom: -3px;
   width: 100%;
-  height: 10px;
-  overflow: visible;
+  height: 12px;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.bm-squiggle-svg {
+  display: block;
+  width: 200%;
+  height: 12px;
+  animation: squiggle-wave 2.2s linear infinite;
+  will-change: transform;
 }
 
 .bm-squiggle-path {
@@ -54,9 +57,6 @@
   stroke: var(--blue-500);
   stroke-width: 2.2;
   stroke-linecap: round;
-  stroke-dasharray: 260;
-  stroke-dashoffset: 260;
-  animation: draw-squiggle 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
 }
 
 /* GitHub Map Cell Entrance */

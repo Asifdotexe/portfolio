@@ -9,15 +9,13 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   background-color: var(--blue-500);
   color: var(--gray-600);
   font-family: var(--ff-sans);
-  font-size: 1rem;
+  font-size: 0.9375rem; /* 15px: General Sans one step smaller */
   line-height: 1.5;
   counter-reset: sidenote-counter;
 }

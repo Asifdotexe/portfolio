@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Writings
-description: Essays and technical deep dives on data science, SEO, statistics, and software engineering.
+description: Essays, research journals, and technical deep dives on data science, ML, SEO, and software engineering.
 permalink: /blogs/
 ---
 
@@ -10,14 +10,14 @@ permalink: /blogs/
         <span class="bm-line"><span class="bm-serif-i bm-blue">Writings</span></span>
     </h1>
     <div class="bm-prose-stack">
-        <p>Long-form essays on data science, statistical paradoxes, codebase entropy, and search engineering.</p>
+        <p>Long-form essays and engineering journals—complete with Tufte-style sidenotes and KaTeX math.</p>
     </div>
 </section>
 
 <section class="bm-section bm-section--compact">
     <div class="bm-archive">
         {% set currentYear = "" %}
-        {% for post in collections.blogs | reverse %}
+        {% for post in collections.writings %}
             {% set postDate = post.data.date if post.data.date else post.date %}
             {% set postYear = postDate | yearOf %}
             {% if postYear != currentYear %}
@@ -35,8 +35,8 @@ permalink: /blogs/
                             <div class="bm-entry-meta">
                                 <span class="bm-entry-date">{{ postDate | shortDate }}</span>
                                 {%- for tag in post.data.tags %}
-                                {%- if tag != "blogs" and loop.index0 == 1 %}
-                                <span class="bm-tag-pill">{{ tag }}</span>
+                                {%- if tag != "blogs" and tag != "journals" and loop.index0 == 1 %}
+                                <span class="bm-tag-pill {% if '/journals/' in post.url %}bm-tag-pill--purple{% endif %}">{{ tag }}</span>
                                 {%- endif %}
                                 {%- endfor %}
                             </div>

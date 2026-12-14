@@ -153,6 +153,15 @@ module.exports = function(eleventyConfig) {
     });
   });
 
+  // Unified Writings collection (blogs + journals) sorted newest-first
+  eleventyConfig.addCollection("writings", function(collectionApi) {
+    return collectionApi.getFilteredByGlob(["blogs/*.md", "journals/*.md"]).sort(function(a, b) {
+      const da = a.data?.date ? new Date(a.data.date) : a.date;
+      const db = b.data?.date ? new Date(b.data.date) : b.date;
+      return db - da;
+    });
+  });
+
   // Date filters for sitemap, RSS feed, and editorial DD/MM lists
   eleventyConfig.addFilter("isoDate", function(date) {
     if (!date) return "";
