@@ -55,9 +55,10 @@
 
 .bm-menu-btn {
   border-radius: 0.25rem;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.9375rem;
-  line-height: 1.4;
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
   color: var(--gray-600);
   transition: background-color var(--transition), color var(--transition);
 }
@@ -107,7 +108,9 @@
   gap: 0.65rem;
   padding: 0.4rem 0.65rem;
   border-radius: 0.375rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
   color: var(--gray-600);
   opacity: 0;
   transform: translateY(6px);
@@ -148,7 +151,7 @@
 .bm-hero-h1 {
   font-size: 1.875rem; /* text-3xl */
   line-height: 3rem;   /* leading-12 */
-  font-weight: 500;
+  font-weight: 400;
   color: var(--gray-600);
   margin-bottom: 2rem; /* space-y-8 */
 }
@@ -160,7 +163,7 @@
 .bm-serif-i {
   font-family: var(--ff-serif);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .bm-blue {
@@ -168,7 +171,7 @@
 }
 
 .bm-prose-stack {
-  max-width: 38rem; /* ~65ch editorial measure like balajmarius.com */
+  max-width: 42rem; /* max-w-2xl */
   display: flex;
   flex-direction: column;
   gap: 1rem; /* space-y-4 */
@@ -176,9 +179,9 @@
 
 .bm-prose-stack p {
   font-family: var(--ff-sans);
-  font-weight: 500;
-  font-size: 0.95rem;
-  line-height: 1.55rem;
+  font-weight: 400;
+  font-size: 1rem;      /* text-base */
+  line-height: 1.5rem;  /* leading-6 */
   color: var(--gray-600);
 }
 

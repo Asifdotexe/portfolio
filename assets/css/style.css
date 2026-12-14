@@ -51,8 +51,9 @@ body {
   background-color: var(--blue-500);
   color: var(--gray-600);
   font-family: var(--ff-sans);
-  font-size: 0.9375rem; /* 15px: General Sans one step smaller */
-  line-height: 1.5;
+  font-size: 1rem; /* 16px (text-base) */
+  line-height: 1.5rem; /* 24px (leading-6) */
+  font-weight: 400;
   counter-reset: sidenote-counter;
 }
 
@@ -235,9 +236,10 @@ ul, ol {
 
 .bm-menu-btn {
   border-radius: 0.25rem;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.9375rem;
-  line-height: 1.4;
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
   color: var(--gray-600);
   transition: background-color var(--transition), color var(--transition);
 }
@@ -287,7 +289,9 @@ ul, ol {
   gap: 0.65rem;
   padding: 0.4rem 0.65rem;
   border-radius: 0.375rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
   color: var(--gray-600);
   opacity: 0;
   transform: translateY(6px);
@@ -328,7 +332,7 @@ ul, ol {
 .bm-hero-h1 {
   font-size: 1.875rem; /* text-3xl */
   line-height: 3rem;   /* leading-12 */
-  font-weight: 500;
+  font-weight: 400;
   color: var(--gray-600);
   margin-bottom: 2rem; /* space-y-8 */
 }
@@ -340,7 +344,7 @@ ul, ol {
 .bm-serif-i {
   font-family: var(--ff-serif);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .bm-blue {
@@ -348,7 +352,7 @@ ul, ol {
 }
 
 .bm-prose-stack {
-  max-width: 38rem; /* ~65ch editorial measure like balajmarius.com */
+  max-width: 42rem; /* max-w-2xl */
   display: flex;
   flex-direction: column;
   gap: 1rem; /* space-y-4 */
@@ -356,9 +360,9 @@ ul, ol {
 
 .bm-prose-stack p {
   font-family: var(--ff-sans);
-  font-weight: 500;
-  font-size: 0.95rem;
-  line-height: 1.55rem;
+  font-weight: 400;
+  font-size: 1rem;      /* text-base */
+  line-height: 1.5rem;  /* leading-6 */
   color: var(--gray-600);
 }
 
@@ -665,7 +669,8 @@ ul, ol {
 .bm-tag-pill {
   border-radius: 9999px;
   padding: 0.125rem 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--gray-600);
   background-color: var(--pill-blue);
   white-space: nowrap;
@@ -690,9 +695,9 @@ ul, ol {
 }
 
 .bm-work-desc {
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: var(--gray-500);
-  line-height: 1.55;
 }
 
 .bm-work-links {
@@ -704,7 +709,8 @@ ul, ol {
 .bm-work-links a {
   border-radius: 9999px;
   padding: 0.125rem 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--gray-600);
   border: 1px solid var(--gray-200);
   transition: border-color var(--transition), color var(--transition);

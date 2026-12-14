@@ -15,8 +15,9 @@ body {
   background-color: var(--blue-500);
   color: var(--gray-600);
   font-family: var(--ff-sans);
-  font-size: 0.9375rem; /* 15px: General Sans one step smaller */
-  line-height: 1.5;
+  font-size: 1rem; /* 16px (text-base) */
+  line-height: 1.5rem; /* 24px (leading-6) */
+  font-weight: 400;
   counter-reset: sidenote-counter;
 }
 

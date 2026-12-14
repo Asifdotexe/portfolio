@@ -177,7 +177,8 @@
 .bm-tag-pill {
   border-radius: 9999px;
   padding: 0.125rem 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--gray-600);
   background-color: var(--pill-blue);
   white-space: nowrap;
@@ -202,9 +203,9 @@
 }
 
 .bm-work-desc {
-  font-size: 0.9375rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   color: var(--gray-500);
-  line-height: 1.55;
 }
 
 .bm-work-links {
@@ -216,7 +217,8 @@
 .bm-work-links a {
   border-radius: 9999px;
   padding: 0.125rem 0.75rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--gray-600);
   border: 1px solid var(--gray-200);
   transition: border-color var(--transition), color var(--transition);
