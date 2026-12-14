@@ -1,0 +1,56 @@
+[
+  {
+    "title": "The Art of War",
+    "author": "Sun Tzu",
+    "year": "2023",
+    "category": "Strategy",
+    "spineColor": "#1F2937",
+    "textColor": "#F9FAFB",
+    "notes": "Source of the quote that anchors my work: 'In the midst of chaos, there is also opportunity.' Essential thinking on leverage, positioning, and preparation."
+  },
+  {
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "year": "2025",
+    "category": "Engineering",
+    "spineColor": "#7F1D1D",
+    "textColor": "#FEF2F2",
+    "notes": "The single best mental model for distributed state, storage engines, replication, and why systems fail under load."
+  },
+  {
+    "title": "The Art of Doing Science and Engineering",
+    "author": "Richard W. Hamming",
+    "year": "2024",
+    "category": "Craft",
+    "spineColor": "#14532D",
+    "textColor": "#F0FDF4",
+    "notes": "A manual on taste, independent thinking, and working on important problems rather than chasing incremental polish."
+  },
+  {
+    "title": "Thinking in Systems",
+    "author": "Donella H. Meadows",
+    "year": "2024",
+    "category": "Systems",
+    "spineColor": "#365314",
+    "textColor": "#F7FEE7",
+    "notes": "Feedback loops, delays, and leverage points—shapes how I approach both cyber risk modeling and codebase entropy."
+  },
+  {
+    "title": "The Elements of Statistical Learning",
+    "author": "Hastie, Tibshirani, Friedman",
+    "year": "2023",
+    "category": "Data Science",
+    "spineColor": "#1E3A8A",
+    "textColor": "#EFF6FF",
+    "notes": "Foundational reference for bias-variance tradeoffs, regularization, and ensemble methods."
+  },
+  {
+    "title": "How to Take Smart Notes",
+    "author": "Sönke Ahrens",
+    "year": "2024",
+    "category": "Writing",
+    "spineColor": "#78350F",
+    "textColor": "#FFFBEB",
+    "notes": "Directly influenced my Second Brain and personal journal workflow—treating writing as a thinking medium, not an afterthought."
+  }
+]

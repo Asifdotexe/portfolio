@@ -1,0 +1,49 @@
+---
+layout: base.njk
+title: Journals
+description: Technical journals, paper reproductions, and engineering notes with Tufte-style sidenotes.
+permalink: /journals/
+---
+
+<section class="bm-hero">
+    <h1 class="bm-hero-h1">
+        <span class="bm-line"><span class="bm-serif-i bm-blue">Journals</span></span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>Personal engineering logs, paper reproductions, and decision-making notes with Tufte-style sidenotes and KaTeX math.</p>
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact">
+    <div class="bm-archive">
+        {% set currentYear = "" %}
+        {% for entry in collections.journals %}
+            {% set entryYear = entry.date | yearOf %}
+            {% if entryYear != currentYear %}
+                {% if currentYear != "" %}
+                    </div>
+                </div>
+                {% endif %}
+                {% set currentYear = entryYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <a href="{{ entry.url }}" class="bm-entry-row">
+                            <span class="bm-entry-title">{{ entry.data.title }}</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">{{ entry.date | shortDate }}</span>
+                                {% for tag in entry.data.tags %}
+                                {% if tag != "journals" and loop.index0 == 1 %}
+                                <span class="bm-tag-pill bm-tag-pill--purple">{{ tag }}</span>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+                        </a>
+        {% endfor %}
+        {% if currentYear != "" %}
+                    </div>
+                </div>
+        {% endif %}
+    </div>
+</section>

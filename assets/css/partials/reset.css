@@ -1,69 +1,51 @@
-/*-----------------------------------*\
-  #RESET
-\*-----------------------------------*/
-
 *,
 *::before,
 *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--blue-500);
+  color: var(--gray-600);
+  font-family: var(--ff-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  counter-reset: sidenote-counter;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
+  color: inherit;
   text-decoration: none;
-}
-
-li {
-  list-style: none;
-}
-
-img,
-ion-icon,
-a,
-button,
-time,
-span {
-  display: block;
 }
 
 button {
   font: inherit;
+  color: inherit;
   background: none;
   border: none;
-  text-align: left;
   cursor: pointer;
 }
 
-input,
-textarea {
-  display: block;
-  width: 100%;
-  background: none;
-  font: inherit;
+ul, ol {
+  list-style: none;
 }
 
 ::selection {
-  background: var(--vibrant-green);
-  color: var(--smoky-black);
-}
-
-:focus {
-  outline-color: var(--vibrant-green);
-}
-
-html {
-  font-family: 'Poppins', sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6,
-.title, .contact-title, .timeline-item span, .navbar-link {
-  font-family: 'JetBrains Mono', monospace;
-  letter-spacing: -0.02em;
-}
-
-body {
-  background: var(--smoky-black);
-  background-image: var(--bg-radial, radial-gradient(circle at top right, hsla(240, 5%, 15%, 1) 0%, var(--smoky-black) 50%));
-  background-attachment: fixed;
+  background: var(--blue-500);
+  color: var(--bg-white);
 }

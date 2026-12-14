@@ -1,3 +1,10 @@
+const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
+const markdownIt = require("markdown-it");
+const texmath = require("markdown-it-texmath");
+const katex = require("katex");
+const fs = require("fs");
+const path = require("path");
+
 module.exports = function(eleventyConfig) {
   // Pass through files and folders
   eleventyConfig.addPassthroughCopy("assets");
@@ -6,11 +13,166 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("llms.txt");
   eleventyConfig.addPassthroughCopy("llms-full.txt");
 
-  // Date filters for sitemap and RSS feed
+  // Resolve relative/notes_assets image paths in migrated journals and blogs
+  function resolveAssetSrc(rawSrc, fileSlug) {
+    if (!rawSrc) return rawSrc;
+    const src = rawSrc.replace(/\\/g, "/");
+
+    if (
+      src.startsWith("http://") ||
+      src.startsWith("https://") ||
+      src.startsWith("//") ||
+      src.startsWith("data:")
+    ) {
+      return src;
+    }
+
+    if (src.includes("assets/")) {
+      const assetSubpath = src.slice(src.indexOf("assets/"));
+      return `/${assetSubpath}`.replace(/\/+/g, "/");
+    }
+
+    const cleanName = src.replace(/^\.\//, "");
+    if (fileSlug) {
+      const perPostCandidate = path.join(__dirname, "assets", "notes_assets", fileSlug, cleanName);
+      if (fs.existsSync(perPostCandidate)) {
+        return `/assets/notes_assets/${fileSlug}/${cleanName}`.replace(/\/+/g, "/");
+      }
+    }
+
+    const directCandidate = path.join(__dirname, "assets", cleanName);
+    if (fs.existsSync(directCandidate)) {
+      return `/assets/${cleanName}`.replace(/\/+/g, "/");
+    }
+
+    const notesAssetsDir = path.join(__dirname, "assets", "notes_assets");
+    if (fs.existsSync(notesAssetsDir)) {
+      try {
+        for (const subdir of fs.readdirSync(notesAssetsDir)) {
+          if (fs.existsSync(path.join(notesAssetsDir, subdir, cleanName))) {
+            return `/assets/notes_assets/${subdir}/${cleanName}`.replace(/\/+/g, "/");
+          }
+        }
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    return src;
+  }
+
+  const markdownLib = markdownIt({
+    html: true,
+    breaks: false,
+    linkify: true
+  }).use(texmath, {
+    engine: katex,
+    delimiters: "dollars",
+    katexOptions: {
+      throwOnError: false
+    }
+  });
+
+  const defaultImageRender =
+    markdownLib.renderer.rules.image ||
+    function(tokens, idx, options, env, self) {
+      return self.renderToken(tokens, idx, options);
+    };
+
+  markdownLib.renderer.rules.image = function(tokens, idx, options, env, self) {
+    const token = tokens[idx];
+    const srcIndex = token.attrIndex("src");
+    if (srcIndex >= 0) {
+      const rawSrc = token.attrs[srcIndex][1] || "";
+      const fileSlug = env?.page?.fileSlug;
+      token.attrs[srcIndex][1] = resolveAssetSrc(rawSrc, fileSlug);
+    }
+    return defaultImageRender(tokens, idx, options, env, self);
+  };
+
+  const defaultLinkRender =
+    markdownLib.renderer.rules.link_open ||
+    function(tokens, idx, options, env, self) {
+      return self.renderToken(tokens, idx, options);
+    };
+
+  markdownLib.renderer.rules.link_open = function(tokens, idx, options, env, self) {
+    const token = tokens[idx];
+    const hrefIndex = token.attrIndex("href");
+    if (hrefIndex >= 0) {
+      const href = token.attrs[hrefIndex][1] || "";
+      if (/^(https?:)?\/\//i.test(href)) {
+        token.attrSet("target", "_blank");
+        token.attrSet("rel", "noopener noreferrer");
+      }
+    }
+    return defaultLinkRender(tokens, idx, options, env, self);
+  };
+
+  eleventyConfig.setLibrary("md", markdownLib);
+  eleventyConfig.addPlugin(syntaxHighlight);
+  eleventyConfig.addLayoutAlias("post", "journal.njk");
+
+  // Tufte-style sidenote paired shortcode (works in Liquid & Nunjucks)
+  const pageSidenotes = new Map();
+  eleventyConfig.on("eleventy.before", () => {
+    pageSidenotes.clear();
+  });
+
+  eleventyConfig.addPairedShortcode("sidenote", function(content, id) {
+    const pageKey = this.page?.inputPath || this.page?.url || "default";
+    if (!pageSidenotes.has(pageKey)) {
+      pageSidenotes.set(pageKey, { counter: 0, notes: new Map() });
+    }
+    const state = pageSidenotes.get(pageKey);
+    const cleanContent = content.trim();
+
+    if (state.notes.has(id)) {
+      const existing = state.notes.get(id);
+      if (existing.content === cleanContent) {
+        const safeTitle = existing.content
+          .replace(/"/g, "&quot;")
+          .replace(/<[^>]*>/g, "")
+          .trim();
+        return `<a href="#sidenote-${id}" class="sidenote-number sidenote-ref" data-number="${existing.number}" title="${safeTitle}"></a>`;
+      }
+      id = `${id}-${state.counter + 1}`;
+    }
+
+    state.counter += 1;
+    const num = state.counter;
+    state.notes.set(id, { number: num, content: cleanContent });
+
+    return `<label for="${id}" class="margin-toggle sidenote-number" data-number="${num}"></label><input type="checkbox" id="${id}" class="margin-toggle"><span class="sidenote" id="sidenote-${id}" data-number="${num}">${cleanContent}</span>`;
+  });
+
+  // Journals collection sorted newest-first
+  eleventyConfig.addCollection("journals", function(collectionApi) {
+    return collectionApi.getFilteredByGlob("journals/*.md").sort(function(a, b) {
+      return b.date - a.date;
+    });
+  });
+
+  // Date filters for sitemap, RSS feed, and editorial DD/MM lists
   eleventyConfig.addFilter("isoDate", function(date) {
     if (!date) return "";
     const d = date instanceof Date ? date : new Date(date);
     return isNaN(d.getTime()) ? "" : d.toISOString().split("T")[0];
+  });
+
+  eleventyConfig.addFilter("shortDate", function(date) {
+    if (!date) return "";
+    const d = date instanceof Date ? date : new Date(date);
+    if (isNaN(d.getTime())) return "";
+    const day = String(d.getDate()).padStart(2, "0");
+    const month = String(d.getMonth() + 1).padStart(2, "0");
+    return `${day}/${month}`;
+  });
+
+  eleventyConfig.addFilter("yearOf", function(date) {
+    if (!date) return "";
+    const d = date instanceof Date ? date : new Date(date);
+    return isNaN(d.getTime()) ? "" : String(d.getFullYear());
   });
 
   eleventyConfig.addFilter("rfc822Date", function(date) {
@@ -19,7 +181,6 @@ module.exports = function(eleventyConfig) {
     return isNaN(d.getTime()) ? new Date().toUTCString() : d.toUTCString();
   });
 
-  // Project last updated date filter
   eleventyConfig.addFilter("projectDate", function(dateStr) {
     if (!dateStr) return "Recently";
     const d = new Date(dateStr);

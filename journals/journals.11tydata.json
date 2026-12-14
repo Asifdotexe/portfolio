@@ -1,0 +1,5 @@
+{
+  "layout": "journal.njk",
+  "permalink": "/journals/{{ page.fileSlug }}/",
+  "tags": ["journals"]
+}

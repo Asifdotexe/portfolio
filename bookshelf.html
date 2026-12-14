@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: Bookshelf
+description: A curated shelf of books on data science, systems engineering, strategy, and craft.
+permalink: /bookshelf/
+---
+
+<section class="bm-hero">
+    <h1 class="bm-hero-h1">
+        <span class="bm-line"><span class="bm-serif-i bm-blue">Bookshelf</span></span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>Books that shaped how I think about data, systems, strategy, and writing. Click any book to read my notes.</p>
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact">
+    <div class="bm-shelf-stack">
+        {% for book in bookshelf %}
+        <button
+            type="button"
+            class="bm-book-bar {% if loop.first %}active{% endif %}"
+            data-book-spine
+            data-title="{{ book.title }}"
+            data-author="{{ book.author }}"
+            data-category="{{ book.category }}"
+            data-year="{{ book.year }}"
+            data-notes="{{ book.notes }}"
+            style="color: {{ book.textColor }}; background-color: {{ book.spineColor }}; width: {{ 385 + (loop.index0 % 4) * 14 }}px;"
+        >
+            <span class="bm-book-title">{{ book.title }}</span>
+            <span class="bm-book-author">{{ book.author }}</span>
+        </button>
+        {% endfor %}
+    </div>
+
+    {% if bookshelf.length %}
+    {% set firstBook = bookshelf[0] %}
+    <div class="bm-book-notes" aria-live="polite">
+        <h2 class="bm-book-notes-title" id="book-detail-title">{{ firstBook.title }}</h2>
+        <div class="bm-book-notes-meta" id="book-detail-meta">
+            {{ firstBook.author }} &middot; {{ firstBook.category }} &middot; {{ firstBook.year }}
+        </div>
+        <p id="book-detail-notes">{{ firstBook.notes }}</p>
+    </div>
+    {% endif %}
+</section>

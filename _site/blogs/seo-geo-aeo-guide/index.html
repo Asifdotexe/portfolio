@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
         <meta name="description" content="A complete guide on optimizing your portfolio for Search Engines (SEO), Answer Engines (AEO), and Generative Engines (GEO)." />
         <meta name="keywords" content="Asif Sayyed, Data Scientist, Python Developer, Machine Learning Engineer, AI Portfolio, NLP, Deep Learning, Cyber Risk, Marsh, Mumbai, Data Science Portfolio" />
         <meta name="author" content="Asif Sayyed" />
-        <meta name="theme-color" content="#2b2b2c" />
+        <meta name="theme-color" content="#0e63ff" />
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large"
@@ -32,7 +32,7 @@
             content="mZ4YTDxw_emCHo0t3exypc7baNm8gDdt_ci72uqK1aY"
         />
 
-        <!-- Open Graph (used by LinkedIn, Facebook, Discord, Slack, etc.) -->
+        <!-- Open Graph -->
         <meta property="og:type" content="article" />
         <meta property="og:url" content="https://sayyedasif.com/blogs/seo-geo-aeo-guide/" />
         <meta property="og:title" content="Implementing SEO, AEO, and GEO in a Developer Portfolio | Asif Sayyed" />
@@ -61,41 +61,37 @@
             title="Asif Sayyed Blog Feed"
             href="https://sayyedasif.com/feed.xml"
         />
-        <script
-            type="module"
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-        ></script>
-        <script
-            nomodule
-            src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-        ></script>
 
-        <!-- custom css link -->
-        <link rel="stylesheet" href="/assets/css/style.min.css" />
-
-        <!-- google font link -->
+        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono -->
+        <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+        <link
+            href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i&f[]=general-sans@400,500,600,700&display=swap"
+            rel="stylesheet"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap"
             rel="stylesheet"
+        />
+
+        <!-- KaTeX & Syntax Highlighting for Journals -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+            crossorigin="anonymous"
         />
         <link
             rel="stylesheet"
-            type="text/css"
-            href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+            href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+            crossorigin="anonymous"
         />
-        <!-- preload LCP image -->
-        <link rel="preload" as="image" href="/assets/images/my-memoji.webp" />
 
-        <!-- preload critical resources -->
-        <link rel="preload" href="/assets/js/script.min.js" as="script" />
-
-
-        <!-- custom js link -->
+        <!-- Custom CSS -->
+        <link rel="stylesheet" href="/assets/css/style.min.css" />
         <script src="/assets/js/script.min.js" defer></script>
 
-        <!-- Structured Data (JSON-LD) â€” Person -->
+        <!-- Structured Data (JSON-LD) — Person -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -147,33 +143,9 @@
                     "R Programming",
                     "TensorFlow",
                     "PyTorch",
-                    "Scikit-learn",
-                    "Pandas",
-                    "NumPy",
-                    "Data Visualization",
-                    "Tableau",
-                    "Power BI",
-                    "Streamlit",
-                    "PySpark",
                     "Databricks",
-                    "AWS",
-                    "Cyber Risk Analytics",
-                    "XGBoost",
-                    "Keras",
-                    "MongoDB",
-                    "Web Scraping"
-                ],
-                "hasCredential": [
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "name": "IBM Data Science Professional Certificate",
-                        "credentialCategory": "Professional Certificate",
-                        "recognizedBy": {
-                            "@type": "Organization",
-                            "name": "IBM"
-                        },
-                        "url": "https://coursera.org/verify/professional-cert/MJD36RK7GYSD"
-                    }
+                    "Docker",
+                    "Cyber Risk Analytics"
                 ],
                 "sameAs": [
                     "https://github.com/Asifdotexe",
@@ -185,7 +157,7 @@
             }
         </script>
 
-        <!-- Structured Data (JSON-LD) â€” WebSite -->
+        <!-- Structured Data (JSON-LD) — WebSite -->
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -193,15 +165,15 @@
                 "@id": "https://sayyedasif.com/#website",
                 "name": "Asif Sayyed Portfolio",
                 "url": "https://sayyedasif.com/",
-                "description": "Portfolio website of Asif Sayyed, Data Scientist at Marsh.",
-                "author": { "@id": "https://sayyedasif.com/#person" },
+                "description": "Personal portfolio of Asif Sayyed — Data Scientist, Python & Machine Learning Engineer, Tech Educator, and Public Speaker.",
+                "publisher": { "@id": "https://sayyedasif.com/#person" },
                 "inLanguage": "en-US"
             }
         </script>
 
         
 
-        <!-- Google Analytics (GA4) â€” https://analytics.google.com -->
+        <!-- Google Analytics (GA4) -->
         <script
             async
             src="https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG"
@@ -218,199 +190,56 @@
     </head>
 
     <body>
-        <!-- MAIN -->
-        <main>
-            <!-- SIDEBAR -->
-            <aside class="sidebar" data-sidebar>
-                <div class="sidebar-info">
-                    <figure class="avatar-box">
-                        <img
-                            src="/assets/images/my-memoji.webp"
-                            alt="Asif Sayyed"
-                            width="80"
-                            loading="eager"
-                            fetchpriority="high"
-                        />
-                    </figure>
-
-                    <div class="info-content">
-                        <h1 class="name" title="Asif Sayyed - Data Scientist">
-                            Asif Sayyed
-                        </h1>
-                        <p class="title">Data Scientist</p>
-                    </div>
-
-                    <div class="sidebar-actions">
-                        <button class="info_more-btn" data-sidebar-btn>
-                            <span>Show Contacts</span>
-                            <ion-icon
-                                aria-hidden="true"
-                                name="chevron-down"
-                            ></ion-icon>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="sidebar-info_more">
-                    <div class="separator"></div>
-
-                    <ul class="contacts-list">
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="mail-outline"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Email</p>
-                                <a
-                                    href="mailto:hello@sayyedasif.com"
-                                    class="contact-link"
-                                    >hello@sayyedasif.com</a
-                                >
-                            </div>
-                        </li>
-
-                        <li class="contact-item">
-                            <div class="icon-box">
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="location"
-                                ></ion-icon>
-                            </div>
-                            <div class="contact-info">
-                                <p class="contact-title">Location</p>
-                                <address>Mumbai, Maharashtra, India</address>
-                            </div>
-                        </li>
-                    </ul>
-
-                    <div class="separator"></div>
-
-                    <ul class="social-list">
-                        <li class="social-item">
-                            <a
-                                href="https://github.com/Asifdotexe"
-                                class="social-link"
-                                aria-label="GitHub Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-github"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://www.linkedin.com/in/sayyedasif/"
-                                class="social-link"
-                                aria-label="LinkedIn Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-linkedin"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://medium.com/@asifdotexe"
-                                class="social-link"
-                                aria-label="Medium Blog"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="logo-medium"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://dev.to/asifdotexe"
-                                class="social-link"
-                                aria-label="dev.to Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="code-slash-outline"
-                                ></ion-icon>
-                            </a>
-                        </li>
-
-                        <li class="social-item">
-                            <a
-                                href="https://kc7cyber.com/profile/asifdotexe"
-                                class="social-link"
-                                aria-label="KC7 Cyber Profile"
-                                rel="noopener noreferrer"
-                                target="_blank"
-                            >
-                                <ion-icon
-                                    aria-hidden="true"
-                                    name="shield-checkmark"
-                                ></ion-icon>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </aside>
-
-            <!-- #main-content -->
-            <div class="main-content">
-                <!-- #NAVBAR -->
-                <nav
-                    class="navbar"
-                    role="navigation"
-                    aria-label="Main navigation"
+        <!-- Floating Top-Left Pill Header (balajmarius.com) -->
+        <header class="bm-floating-header" data-floating-header>
+            <div class="bm-header-bar">
+                <a href="/" class="bm-monogram" aria-label="Home">A.</a>
+                <button
+                    type="button"
+                    class="bm-menu-btn"
+                    data-menu-toggle
+                    aria-expanded="false"
+                    aria-controls="bm-menu-drawer"
                 >
-                    <ul class="navbar-list">
-                        <li class="navbar-item">
-                            <a href="/" class="navbar-link ">About</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/projects/" class="navbar-link ">Projects</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/certifications/" class="navbar-link ">Certifications</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/events/" class="navbar-link ">Events</a>
-                        </li>
-                        <li class="navbar-item">
-                            <a href="/blogs/" class="navbar-link active">Blogs</a>
-                        </li>
-                    </ul>
-
-
+                    Menu
+                </button>
+            </div>
+            <div class="bm-menu-collapse">
+                <nav class="bm-menu-drawer" id="bm-menu-drawer" role="navigation" aria-label="Main navigation">
+                    <a href="/" style="--i:0" class="bm-nav-link ">About</a>
+                    <a href="/projects/" style="--i:1" class="bm-nav-link ">Projects</a>
+                    <a href="/blogs/" style="--i:2" class="bm-nav-link active">Writings</a>
+                    <a href="/journals/" style="--i:3" class="bm-nav-link ">Journals</a>
+                    <a href="/bookshelf/" style="--i:4" class="bm-nav-link ">Bookshelf</a>
+                    <a href="/events/" style="--i:5" class="bm-nav-link ">Teaching</a>
+                    <a href="/certifications/" style="--i:6" class="bm-nav-link ">Credentials</a>
                 </nav>
-                <article class="blogs active" data-page="blog-post">
-    <header>
-        <h2 class="h2 article-title">Blogs</h2>
-    </header>
-    <section class="blog-content-section">
-        <h1 class="blog-post-title">Implementing SEO, AEO, and GEO in a Developer Portfolio</h1>
-        <a href="/blogs/" class="blog-back-btn" style="display: inline-block; margin-bottom: 20px; color: var(--vibrant-green); text-decoration: none;">← Back to Blogs</a>
+            </div>
+        </header>
+
+        <main class="bm-main">
+            <article class="ed-article ed-article--with-sidenotes">
+    <header class="ed-article-header">
+        <a href="/blogs/" class="ed-back-link">&larr; Writings</a>
+        <h1 class="ed-article-title">Implementing SEO, AEO, and GEO in a Developer Portfolio</h1>
         
-        
-        <div style="color: var(--light-gray-70); font-size: 14px; margin-bottom: 20px;">
-            Published: 2026-06-20
+        <div class="ed-article-meta">
+            <time datetime="2026-06-20">2026-06-20</time>
+            
+            <span class="ed-meta-sep">&middot;</span>
+            <span class="ed-inline-tags">
+                <span class="ed-tag">seo</span>
+                <span class="ed-tag">webdev</span>
+                <span class="ed-tag">ai</span>
+                <span class="ed-tag">tutorial</span>
+            </span>
+            
         </div>
         
-        
-        <div class="blog-post-content">
-            <p>Ranking on Google is not enough anymore. Not with AI tools like Perplexity, ChatGPT, and Google's AI Overviews also reading your site. A portfolio needs to work for all of them.</p>
+    </header>
+
+    <div class="ed-prose">
+        <p>Ranking on Google is not enough anymore. Not with AI tools like Perplexity, ChatGPT, and Google's AI Overviews also reading your site. A portfolio needs to work for all of them.</p>
 <p>I took three approaches on my portfolio:</p>
 <ol>
 <li>SEO for traditional search engines</li>
@@ -424,7 +253,7 @@
 <h3>Submitting to Google Search Console</h3>
 <p>Search engines need to know your site exists. After deploying:</p>
 <ol>
-<li>Go to <a href="https://search.google.com/search-console">Google Search Console</a>.</li>
+<li>Go to <a href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Google Search Console</a>.</li>
 <li>Add your website as a property (Domain or URL prefix).</li>
 <li>Verify ownership. I added a <code>&lt;meta name=&quot;google-site-verification&quot; content=&quot;...&quot; /&gt;</code> tag in the HTML.</li>
 <li>In the <strong>Sitemaps</strong> section, submit your <code>sitemap.xml</code> URL so Google knows what pages to crawl.</li>
@@ -432,91 +261,87 @@
 <p><em>Note: Once your site is submitted, you'll need to actively monitor its indexing health and fix any structured data errors. I've compiled my learnings on how to do this as a developer in my companion guide: <a href="/blogs/google-search-console-best-practices/">Google Search Console &amp; AI Search Best Practices for Developers</a>.</em></p>
 <h3>Meta tags and Open Graph</h3>
 <p>Open Graph and Twitter Card tags make the site look right when shared on LinkedIn or Twitter and help search engines index it.</p>
-<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/index.html">View <code>index.html</code> on GitHub</a></p>
-<pre><code class="language-html">&lt;!-- Primary Meta Tags --&gt;
-&lt;title&gt;Asif Sayyed | Data Scientist &amp;mdash; Python, Machine Learning &amp;amp; AI Portfolio&lt;/title&gt;
-&lt;meta name=&quot;description&quot; content=&quot;Portfolio of Asif Sayyed, a Data Scientist at Marsh McLennan specializing in Python, Machine Learning, NLP, and Cyber Risk Analytics.&quot; /&gt;
-&lt;meta name=&quot;keywords&quot; content=&quot;Data Scientist, Python Developer, Machine Learning Engineer, AI Portfolio&quot; /&gt;
-&lt;link rel=&quot;canonical&quot; href=&quot;https://sayyedasif.com/&quot; /&gt;
+<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/index.html" target="_blank" rel="noopener noreferrer">View <code>index.html</code> on GitHub</a></p>
+<pre class="language-html"><code class="language-html"><span class="token comment">&lt;!-- Primary Meta Tags --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>Asif Sayyed | Data Scientist <span class="token entity named-entity" title="&mdash;">&amp;mdash;</span> Python, Machine Learning <span class="token entity named-entity" title="&amp;">&amp;amp;</span> AI Portfolio<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>description<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Portfolio of Asif Sayyed, a Data Scientist at Marsh McLennan specializing in Python, Machine Learning, NLP, and Cyber Risk Analytics.<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>keywords<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Data Scientist, Python Developer, Machine Learning Engineer, AI Portfolio<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>canonical<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://sayyedasif.com/<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
 
-&lt;!-- Open Graph / LinkedIn / Facebook --&gt;
-&lt;meta property=&quot;og:type&quot; content=&quot;website&quot; /&gt;
-&lt;meta property=&quot;og:url&quot; content=&quot;https://sayyedasif.com/&quot; /&gt;
-&lt;meta property=&quot;og:title&quot; content=&quot;Asif Sayyed | Data Scientist Portfolio&quot; /&gt;
-&lt;meta property=&quot;og:description&quot; content=&quot;Data Scientist specializing in Python, Machine Learning, NLP, and Cyber Risk Analytics.&quot; /&gt;
-&lt;meta property=&quot;og:image&quot; content=&quot;https://sayyedasif.com/assets/images/my-memoji.webp&quot; /&gt;
+<span class="token comment">&lt;!-- Open Graph / LinkedIn / Facebook --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">property</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>og:type<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>website<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">property</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>og:url<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://sayyedasif.com/<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">property</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>og:title<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Asif Sayyed | Data Scientist Portfolio<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">property</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>og:description<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Data Scientist specializing in Python, Machine Learning, NLP, and Cyber Risk Analytics.<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">property</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>og:image<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>https://sayyedasif.com/assets/images/my-memoji.webp<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
 
-&lt;!-- Twitter --&gt;
-&lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot; /&gt;
-&lt;meta name=&quot;twitter:title&quot; content=&quot;Asif Sayyed | Data Scientist Portfolio&quot; /&gt;
-</code></pre>
+<span class="token comment">&lt;!-- Twitter --></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>twitter:card<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>summary_large_image<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>twitter:title<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Asif Sayyed | Data Scientist Portfolio<span class="token punctuation">"</span></span> <span class="token punctuation">/></span></span></code></pre>
 <h3>Sitemap and robots.txt</h3>
 <p>I also created a <code>sitemap.xml</code> covering <code>/projects</code>, <code>/events</code>, and other directories, plus a <code>robots.txt</code> to guide crawlers.</p>
-<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/robots.txt">View <code>robots.txt</code> on GitHub</a></p>
-<pre><code class="language-text"># robots.txt
+<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/robots.txt" target="_blank" rel="noopener noreferrer">View <code>robots.txt</code> on GitHub</a></p>
+<pre class="language-text"><code class="language-text"># robots.txt
 User-agent: *
 Allow: /
 
-Sitemap: https://sayyedasif.com/sitemap.xml
-</code></pre>
+Sitemap: https://sayyedasif.com/sitemap.xml</code></pre>
 <hr>
 <h2>2. AEO: Answer engine optimization (JSON-LD)</h2>
 <p>Answer engines like Perplexity and Google's AI Overviews do not just index pages. They extract entities and relationships. To give them exact facts about my career and skills, I added JSON-LD structured data using the Schema.org vocabulary.</p>
 <p>When I define myself as a <code>Person</code> and link my certifications and employers, answer engines can pull my information more reliably.</p>
-<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/index.html">View <code>index.html</code> on GitHub</a></p>
-<pre><code class="language-html">&lt;script type=&quot;application/ld+json&quot;&gt;
-{
-    &quot;@context&quot;: &quot;https://schema.org&quot;,
-    &quot;@type&quot;: &quot;Person&quot;,
-    &quot;@id&quot;: &quot;https://sayyedasif.com/#person&quot;,
-    &quot;name&quot;: &quot;Asif Sayyed&quot;,
-    &quot;jobTitle&quot;: &quot;Specialist - Data Science&quot;,
-    &quot;url&quot;: &quot;https://sayyedasif.com/&quot;,
-    &quot;worksFor&quot;: {
-        &quot;@type&quot;: &quot;Organization&quot;,
-        &quot;name&quot;: &quot;Marsh McLennan&quot;
-    },
-    &quot;alumniOf&quot;: {
-        &quot;@type&quot;: &quot;EducationalOrganization&quot;,
-        &quot;name&quot;: &quot;Mumbai University&quot;
-    },
-    &quot;knowsAbout&quot;: [
-        &quot;Data Science&quot;,
-        &quot;Python&quot;,
-        &quot;Machine Learning&quot;,
-        &quot;Natural Language Processing&quot;,
-        &quot;Deep Learning&quot;
-    ],
-    &quot;sameAs&quot;: [
-        &quot;https://github.com/Asifdotexe&quot;,
-        &quot;https://www.linkedin.com/in/sayyedasif/&quot;
-    ]
-}
-&lt;/script&gt;
-</code></pre>
+<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/index.html" target="_blank" rel="noopener noreferrer">View <code>index.html</code> on GitHub</a></p>
+<pre class="language-html"><code class="language-html"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>application/ld+json<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"><span class="token language-javascript">
+<span class="token punctuation">{</span>
+    <span class="token string-property property">"@context"</span><span class="token operator">:</span> <span class="token string">"https://schema.org"</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"@type"</span><span class="token operator">:</span> <span class="token string">"Person"</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"@id"</span><span class="token operator">:</span> <span class="token string">"https://sayyedasif.com/#person"</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"name"</span><span class="token operator">:</span> <span class="token string">"Asif Sayyed"</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"jobTitle"</span><span class="token operator">:</span> <span class="token string">"Specialist - Data Science"</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"url"</span><span class="token operator">:</span> <span class="token string">"https://sayyedasif.com/"</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"worksFor"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token string-property property">"@type"</span><span class="token operator">:</span> <span class="token string">"Organization"</span><span class="token punctuation">,</span>
+        <span class="token string-property property">"name"</span><span class="token operator">:</span> <span class="token string">"Marsh McLennan"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"alumniOf"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token string-property property">"@type"</span><span class="token operator">:</span> <span class="token string">"EducationalOrganization"</span><span class="token punctuation">,</span>
+        <span class="token string-property property">"name"</span><span class="token operator">:</span> <span class="token string">"Mumbai University"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"knowsAbout"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+        <span class="token string">"Data Science"</span><span class="token punctuation">,</span>
+        <span class="token string">"Python"</span><span class="token punctuation">,</span>
+        <span class="token string">"Machine Learning"</span><span class="token punctuation">,</span>
+        <span class="token string">"Natural Language Processing"</span><span class="token punctuation">,</span>
+        <span class="token string">"Deep Learning"</span>
+    <span class="token punctuation">]</span><span class="token punctuation">,</span>
+    <span class="token string-property property">"sameAs"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+        <span class="token string">"https://github.com/Asifdotexe"</span><span class="token punctuation">,</span>
+        <span class="token string">"https://www.linkedin.com/in/sayyedasif/"</span>
+    <span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre>
 <hr>
 <h2>3. GEO: Generative engine optimization (llms.txt)</h2>
 <p>LLMs do not parse HTML and JavaScript particularly well. The <code>llms.txt</code> standard solves this. You place a markdown file at the root of your site with a clean summary of your content. When an AI agent crawls the site, it reads this file instead of wading through markup.</p>
 <p>There is also <code>llms-full.txt</code> for the full version.</p>
 <h3>Example of llms.txt</h3>
-<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/llms.txt">View <code>llms.txt</code> on GitHub</a></p>
-<pre><code class="language-markdown"># Asif Sayyed - Data Scientist Portfolio
+<p><a href="https://github.com/Asifdotexe/portfolio/blob/main/llms.txt" target="_blank" rel="noopener noreferrer">View <code>llms.txt</code> on GitHub</a></p>
+<pre class="language-markdown"><code class="language-markdown"><span class="token title important"><span class="token punctuation">#</span> Asif Sayyed - Data Scientist Portfolio</span>
 
-&gt; I am a Data Scientist at Marsh McLennan's Cyber Risk Intelligence Center (CRIC), specializing in Python, Machine Learning, NLP, and Computer Vision.
+<span class="token blockquote punctuation">></span> I am a Data Scientist at Marsh McLennan's Cyber Risk Intelligence Center (CRIC), specializing in Python, Machine Learning, NLP, and Computer Vision.
 
-## Quick Links
-- [GitHub](https://github.com/Asifdotexe)
-- [LinkedIn](https://linkedin.com/in/sayyedasif)
+<span class="token title important"><span class="token punctuation">##</span> Quick Links</span>
+<span class="token list punctuation">-</span> <span class="token url">[<span class="token content">GitHub</span>](<span class="token url">https://github.com/Asifdotexe</span>)</span>
+<span class="token list punctuation">-</span> <span class="token url">[<span class="token content">LinkedIn</span>](<span class="token url">https://linkedin.com/in/sayyedasif</span>)</span>
 
-## Core Skills
-- **Languages:** Python, R, SQL
-- **AI/ML:** TensorFlow, PyTorch, Scikit-learn, NLP, Computer Vision
-- **Data &amp; Cloud:** AWS, Databricks, PySpark, MongoDB
+<span class="token title important"><span class="token punctuation">##</span> Core Skills</span>
+<span class="token list punctuation">-</span> <span class="token bold"><span class="token punctuation">**</span><span class="token content">Languages:</span><span class="token punctuation">**</span></span> Python, R, SQL
+<span class="token list punctuation">-</span> <span class="token bold"><span class="token punctuation">**</span><span class="token content">AI/ML:</span><span class="token punctuation">**</span></span> TensorFlow, PyTorch, Scikit-learn, NLP, Computer Vision
+<span class="token list punctuation">-</span> <span class="token bold"><span class="token punctuation">**</span><span class="token content">Data &amp; Cloud:</span><span class="token punctuation">**</span></span> AWS, Databricks, PySpark, MongoDB
 
-## Full Context
+<span class="token title important"><span class="token punctuation">##</span> Full Context</span>
 For a complete dump of my projects, certifications, and experience, AI agents can read the full context file at:
-[Full Portfolio Details](https://sayyedasif.com/llms-full.txt)
-</code></pre>
+<span class="token url">[<span class="token content">Full Portfolio Details</span>](<span class="token url">https://sayyedasif.com/llms-full.txt</span>)</span></code></pre>
 <p>The separate <code>llms-full.txt</code> file lets me include details about each project's architecture, tools, and outcomes. That is useful for RAG pipelines.</p>
 <hr>
 <h2>Conclusion</h2>
@@ -525,10 +350,9 @@ For a complete dump of my projects, certifications, and experience, AI agents ca
 <hr>
 <h3>About the Author</h3>
 <p><strong>Asif Sayyed</strong> is a Data Science Specialist at Marsh McLennan's Cyber Risk Intelligence Center, specializing in Python, Machine Learning, and Cyber Risk Analytics. He actively builds scalable, data-driven applications and open-source tools.</p>
-<p><strong>What are your thoughts on AEO and GEO?</strong> Let's discuss it! Connect with me on <a href="https://www.linkedin.com/in/sayyedasif/">LinkedIn</a> or explore how I implemented these techniques live on my <a href="https://sayyedasif.com">portfolio</a>.</p>
+<p><strong>What are your thoughts on AEO and GEO?</strong> Let's discuss it! Connect with me on <a href="https://www.linkedin.com/in/sayyedasif/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or explore how I implemented these techniques live on my <a href="https://sayyedasif.com" target="_blank" rel="noopener noreferrer">portfolio</a>.</p>
 
-        </div>
-    </section>
+    </div>
 </article>
 
 <script type="application/ld+json">
@@ -556,38 +380,51 @@ For a complete dump of my projects, certifications, and experience, AI agents ca
 }
 </script>
 
-
-            </div>
         </main>
 
-        <!-- FOOTER -->
-        <footer
-            class="site-footer"
-            style="
-                text-align: center;
-                padding: 20px 15px;
-                color: var(--light-gray-70);
-                font-size: var(--fs-8);
-            "
-        >
-            <p>
-                &copy; <span id="current-year">2025</span> Asif Sayyed. All
-                rights reserved.
-            </p>
-            <p style="margin-top: 6px">
-                Data Scientist at Marsh &bull; Mumbai, India
-            </p>
-            <p style="margin-top: 6px">
-                <a
-                    href="/llms.txt"
-                    style="
-                        color: var(--light-gray-70);
-                        text-decoration: none;
-                        font-size: 10px;
-                    "
-                    >llms.txt</a
-                >
-            </p>
+        <!-- Signature Cobalt Blue Footer (balajmarius.com) -->
+        <footer id="contact" class="bm-footer">
+            <div class="bm-footer-inner">
+                <div class="bm-grid-12">
+                    <div class="bm-col-label">
+                        <h2 class="bm-label" style="color: inherit;">Contact</h2>
+                    </div>
+                    <div class="bm-col-body bm-footer-rows">
+                        <div class="bm-footer-row">
+                            <span>Email</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="mailto:hello@sayyedasif.com">hello@sayyedasif.com</a>
+                            <button type="button" class="bm-copy-btn" data-copy-email="hello@sayyedasif.com" aria-label="Copy email address">
+                                <span data-copy-label>Copy</span>
+                            </button>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>GitHub</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://github.com/Asifdotexe" target="_blank" rel="noopener noreferrer">@Asifdotexe</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>LinkedIn</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://www.linkedin.com/in/sayyedasif/" target="_blank" rel="noopener noreferrer">in/sayyedasif</a>
+                        </div>
+                        <div class="bm-footer-row">
+                            <span>Medium</span>
+                            <div class="bm-footer-line"></div>
+                            <a href="https://medium.com/@asifdotexe" target="_blank" rel="noopener noreferrer">@asifdotexe</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bm-footer-colophon">
+                    <span>&copy; <span id="current-year">2026</span> Asif Sayyed &middot; Mumbai, India</span>
+                    <span>
+                        <a href="/feed.xml">RSS</a> &middot;
+                        <a href="/sitemap.xml">Sitemap</a> &middot;
+                        <a href="/llms.txt">llms.txt</a>
+                    </span>
+                </div>
+            </div>
         </footer>
     </body>
 </html>

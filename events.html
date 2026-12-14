@@ -1,70 +1,38 @@
 ---
 layout: base.njk
 title: Events
+description: Guest lectures, student orientations, and community events organized and spoken at by Asif Sayyed.
 permalink: /events/
 ---
-<!-- ABOUT -->
-                <article class="events active" data-page="events">
-                    <header>
-                        <h2 class="h2 article-title">Events</h2>
-                    </header>
 
-                    <section class="events">
-                        <ul class="filter-list">
-                            <li class="filter-item">
-                                <button class="active" data-filter-btn>
-                                    All
-                                </button>
-                            </li>
-                            <li class="filter-item">
-                                <button data-filter-btn>Organized</button>
-                            </li>
-                            <li class="filter-item">
-                                <button data-filter-btn>Attended</button>
-                            </li>
-                        </ul>
+<section class="bm-hero">
+    <h1 class="bm-hero-h1">
+        <span class="bm-line"><span class="bm-serif-i bm-blue">Teaching</span> &amp; Events</span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>Guest lectures, career orientations, and technical workshops for data science students.</p>
+    </div>
+</section>
 
-                        <div class="filter-select-box">
-                            <button class="filter-select" data-select>
-                                <div class="select-value" data-selecct-value>
-                                    Select category
-                                </div>
-                                <div class="select-icon">
-                                    <span>&#9660;</span>
-                                </div>
-                            </button>
-                            <ul class="select-list">
-                                <li class="select-item">
-                                    <button data-select-item>All</button>
-                                </li>
-                                <li class="select-item">
-                                    <button data-select-item>Organized</button>
-                                </li>
-                                <li class="select-item">
-                                    <button data-select-item>Attended</button>
-                                </li>
-                            </ul>
-                        </div>
+<section class="bm-section bm-section--compact">
+    <div class="bm-filter-bar" role="group" aria-label="Filter events">
+        <button type="button" class="bm-filter-btn active" data-filter-btn data-filter="all">All</button>
+        <button type="button" class="bm-filter-btn" data-filter-btn data-filter="organized">Organized</button>
+        <button type="button" class="bm-filter-btn" data-filter-btn data-filter="attended">Attended</button>
+    </div>
 
-                        <ul class="event-posts-list" id="events-list">
-                            {% for event in events %}
-                            <li class="event-post-item active fade-in-up" style="animation-delay: {{ loop.index0 * 0.1 }}s;" data-filter-item data-category="{{ event.type | default('organized') | lower }}">
-                                <a href="{{ event.url }}">
-                                    <figure class="event-banner-box">
-                                        <img src="{{ event.image }}" alt="{{ event.title }}" loading="lazy">
-                                    </figure>
-                                    <div class="event-content">
-                                        <div class="event-meta">
-                                            <p class="event-category">{{ event.category }}</p>
-                                            <span class="dot"></span>
-                                            <time datetime="{{ event.date }}">{{ event.formattedDate }}</time>
-                                        </div>
-                                        <h3 class="h3 event-item-title">{{ event.title }}</h3>
-                                        <p class="event-text">{{ event.description }}</p>
-                                    </div>
-                                </a>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </section>
-                </article>
+    <div class="bm-work-list" id="events-list">
+        {% for event in events %}
+        <div class="bm-work-item" data-filter-item data-category="{{ event.type | default('organized') | lower }}">
+            <div class="bm-exp-row">
+                <p class="bm-exp-company">
+                    <a href="{{ event.url }}" target="_blank" rel="noopener noreferrer">{{ event.title }}</a>
+                </p>
+                <div class="bm-hairline"></div>
+                <span class="bm-date-pill">{{ event.formattedDate }}</span>
+            </div>
+            <p class="bm-work-desc">{{ event.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>

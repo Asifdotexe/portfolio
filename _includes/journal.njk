@@ -1,0 +1,53 @@
+---
+layout: base.njk
+---
+<article class="ed-article ed-article--with-sidenotes">
+    <header class="ed-article-header">
+        <a href="/journals/" class="ed-back-link">&larr; Journals</a>
+        <h1 class="ed-article-title">{{ title }}</h1>
+        <div class="ed-article-meta">
+            {% if date %}
+            <time datetime="{{ date | isoDate }}">{{ date | isoDate }}</time>
+            {% endif %}
+            {% if tags %}
+            <span class="ed-meta-sep">&middot;</span>
+            <span class="ed-inline-tags">
+                {%- for tag in tags %}
+                {%- if tag != "journals" %}
+                <span class="ed-tag">{{ tag }}</span>
+                {%- endif %}
+                {%- endfor %}
+            </span>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="ed-prose">
+        {{ content | safe }}
+    </div>
+</article>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ title | dump | safe }},
+    "description": {{ (description or summary or title or "") | dump | safe }},
+    "image": "{% if image %}{{ site.url }}{{ image }}{% else %}{{ site.url }}{{ site.defaultImage }}{% endif %}",
+    {% if date %}"datePublished": "{{ date | isoDate }}",{% endif %}
+    "author": {
+        "@type": "Person",
+        "name": "{{ site.author }}",
+        "url": "{{ site.url }}/"
+    },
+    "publisher": {
+        "@type": "Person",
+        "name": "{{ site.author }}",
+        "url": "{{ site.url }}/"
+    },
+    "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{ site.url }}{{ page.url }}"
+    }
+}
+</script>

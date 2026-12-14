@@ -1,32 +1,50 @@
 ---
 layout: base.njk
-title: Blogs
+title: Writings
+description: Essays and technical deep dives on data science, SEO, statistics, and software engineering.
 permalink: /blogs/
 ---
-<!-- ABOUT -->
-                <article class="blogs active" data-page="blogs">
-                    <header><h2 class="h2 article-title">Blogs</h2></header>
-                    <section class="blogs">
-                        <div class="pf-v6-c-simple-list">
-                            <ul class="pf-v6-c-simple-list__list" role="list">
-                                {%- for post in collections.blogs | reverse %}
-                                <li class="pf-v6-c-simple-list__item">
-                                    <a class="pf-v6-c-simple-list__item-link" href="{{ post.url }}">
-                                        <div class="pf-v6-c-simple-list__item-content">
-                                            <span class="pf-v6-c-simple-list__item-title">{{ post.data.title }}</span>
-                                            <div class="project-tags">
-                                                {%- for tag in post.data.tags %}
-                                                {%- if tag != "blogs" %}
-                                                <span class="tag">{{ tag }}</span>
-                                                {%- endif %}
-                                                {%- endfor %}
-                                            </div>
-                                        </div>
-                                        <span class="pf-v6-c-simple-list__item-date">{{ post.data.date | isoDate if post.data.date else (post.date | isoDate) }}</span>
-                                    </a>
-                                </li>
+
+<section class="bm-hero">
+    <h1 class="bm-hero-h1">
+        <span class="bm-line"><span class="bm-serif-i bm-blue">Writings</span></span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>Long-form essays on data science, statistical paradoxes, codebase entropy, and search engineering.</p>
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact">
+    <div class="bm-archive">
+        {% set currentYear = "" %}
+        {% for post in collections.blogs | reverse %}
+            {% set postDate = post.data.date if post.data.date else post.date %}
+            {% set postYear = postDate | yearOf %}
+            {% if postYear != currentYear %}
+                {% if currentYear != "" %}
+                    </div>
+                </div>
+                {% endif %}
+                {% set currentYear = postYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <a href="{{ post.url }}" class="bm-entry-row">
+                            <span class="bm-entry-title">{{ post.data.title }}</span>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">{{ postDate | shortDate }}</span>
+                                {%- for tag in post.data.tags %}
+                                {%- if tag != "blogs" and loop.index0 == 1 %}
+                                <span class="bm-tag-pill">{{ tag }}</span>
+                                {%- endif %}
                                 {%- endfor %}
-                            </ul>
-                        </div>
-                    </section>
-                </article>
+                            </div>
+                        </a>
+        {% endfor %}
+        {% if currentYear != "" %}
+                    </div>
+                </div>
+        {% endif %}
+    </div>
+</section>
