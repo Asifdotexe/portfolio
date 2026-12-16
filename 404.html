@@ -3,59 +3,24 @@ layout: base.njk
 title: 404 Not Found
 permalink: /404.html
 ---
-<article class="about active" data-page="404">
-                    <header>
-                        <h2 class="h2 article-title">404 - Not Found</h2>
-                    </header>
-                    <div style="width: 100%; display: flex; justify-content: center; padding: 2rem 0;">
-                        <canvas id="fuzzy-404" aria-hidden="true" style="max-width: 100%; height: auto;"></canvas>
-                    </div>
 
-                    <section class="about-text">
-                        <p>
-                            <b>The path you're looking for doesn't exist in this directory.</b>
-                        </p>
-                        <p>
-                            <i>"In the midst of chaos, there is also opportunity."</i> Even in an error state, you can find your way back. Let's get you back on track.
-                        </p>
-                    </section>
+<section class="bm-hero">
+    <div class="tf-wrap" id="true-focus-404" data-tf-cycle>
+        <span class="tf-word is-active" data-tf-word="0">Error</span>
+        <span class="tf-word" data-tf-word="1">404</span>
+        <div class="tf-frame" aria-hidden="true">
+            <span class="tf-corner tf-tl" data-corner="tl"></span>
+            <span class="tf-corner tf-tr" data-corner="tr"></span>
+            <span class="tf-corner tf-bl" data-corner="bl"></span>
+            <span class="tf-corner tf-br" data-corner="br"></span>
+        </div>
+    </div>
 
-                    <section class="service">
-                        <h3 class="h3 service-title">Return to familiar territory</h3>
-                        <ul class="service-list">
-                            <li class="service-item as-link">
-                                <a href="/" class="service-item-anchor">
-                                    <div class="service-icon-box">
-                                        <ion-icon name="home-outline" style="color: var(--vibrant-green); font-size: 24px;"></ion-icon>
-                                    </div>
-                                    <div class="service-content-box">
-                                        <h4 class="h4 service-item-title">Home Base</h4>
-                                        <p class="service-item-text">Return to the main dashboard.</p>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="service-item as-link">
-                                <a href="/projects/" class="service-item-anchor">
-                                    <div class="service-icon-box">
-                                        <ion-icon name="code-slash-outline" style="color: var(--vibrant-green); font-size: 24px;"></ion-icon>
-                                    </div>
-                                    <div class="service-content-box">
-                                        <h4 class="h4 service-item-title">Projects</h4>
-                                        <p class="service-item-text">Explore technical builds and case studies.</p>
-                                    </div>
-                                </a>
-                            </li>
-                            <li class="service-item as-link">
-                                <a href="/blogs/" class="service-item-anchor">
-                                    <div class="service-icon-box">
-                                        <ion-icon name="book-outline" style="color: var(--vibrant-green); font-size: 24px;"></ion-icon>
-                                    </div>
-                                    <div class="service-content-box">
-                                        <h4 class="h4 service-item-title">Blogs</h4>
-                                        <p class="service-item-text">Read technical articles and insights.</p>
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
-                    </section>
-                </article>
+    <h1 class="bm-hero-h1" style="margin-top: 2rem;">
+        Well, this is <span class="bm-serif-i bm-blue">awkward</span>.
+    </h1>
+    <div class="bm-prose-stack">
+        <p>Either I broke a link, or you're guessing URLs for sport. Either way, there's nothing at this address.</p>
+        <p>Try heading <a href="/">home</a>, or jump straight to <a href="/projects/">projects</a>, <a href="/blogs/">writings</a>, <a href="/bookshelf/">bookshelf</a>, or <a href="/bookmarks/">bookmarks</a>.</p>
+    </div>
+</section>

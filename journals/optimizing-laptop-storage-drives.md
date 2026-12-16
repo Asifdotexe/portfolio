@@ -6,7 +6,6 @@ date: 2026-09-25
 excerpt: "A raw log of how I reclaimed over 60 GB of disk space, merged my C: and D: partitions back together without breaking Windows, and set up a simple two-level folder structure."
 tags:
   - productivity
-  - tech
   - workflow
 ---
 <style>

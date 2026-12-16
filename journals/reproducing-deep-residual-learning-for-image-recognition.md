@@ -7,6 +7,8 @@ excerpt: This blog is just documenting my understanding of the paper and just ve
 tags:
   - reproduce-papers
   - learning
+  - statistics
+  - analysis
 ---
 
 ### What is the paper about?

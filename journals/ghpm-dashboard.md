@@ -6,6 +6,7 @@ date: 2026-09-07
 excerpt: This journal all the decisions I made and why I made them while developing towards updating / refactoring the GHPM project
 tags:
   - project
+  - productivity
 ---
 <style>
 .post-header h1 {

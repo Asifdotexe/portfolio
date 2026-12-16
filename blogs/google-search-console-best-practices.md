@@ -3,7 +3,7 @@ title: "Google Search Console & AI Search Best Practices for Developers"
 published: true
 date: "2026-06-22"
 description: "A guide to maintaining site health in Google Search Console, optimizing for AI overviews, and enforcing strict schema formatting."
-tags: ["seo", "google-search-console", "webdev", "troubleshooting", "ai-search"]
+tags: ["seo"]
 ---
 
 Google Search Console (GSC) shows you how Google sees your site, but ranking is no longer just about traditional search. When I was building my own portfolio, I realized you don't have to be an SEO expert to manage this.

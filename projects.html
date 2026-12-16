@@ -7,15 +7,14 @@ permalink: /projects/
 
 <section class="bm-hero">
     <h1 class="bm-hero-h1">
-        I like making some
-        <span class="bm-line"><span class="bm-serif-i bm-blue">Projects</span></span>
+        Things I've <span class="bm-serif-i bm-blue">built</span>
     </h1>
     <div class="bm-prose-stack">
-        <p>{{ collections.projects.length }} tools, machine learning models, analytics studies, and knowledge systems.</p>
+        <p>{{ collections.projects.length }} open-source tools, ML models, and experiments. Built to solve my own bottlenecks first, then cleaned up so anyone can run them.</p>
     </div>
 </section>
 
-<section class="bm-section bm-section--compact">
+<section class="bm-section bm-section--compact" data-reveal>
     <div class="bm-filter-bar" role="group" aria-label="Filter projects by category">
         <button type="button" class="bm-filter-btn active" data-filter-btn data-filter="all">All</button>
         <button type="button" class="bm-filter-btn" data-filter-btn data-filter="tools">Tools</button>
@@ -29,32 +28,39 @@ permalink: /projects/
         {% set project = projectItem.data %}
         {% set primaryUrl = project.deployment_url if project.deployment_url else (('https://github.com/' + project.github) if not project.is_private else null) %}
         <div class="bm-work-item" data-filter-item data-category="{{ project.category | default('tools') | lower }}">
-            <div class="bm-exp-row">
+            <div class="bm-work-head">
                 <p class="bm-exp-company">
                     {% if primaryUrl %}
                     <a href="{{ primaryUrl }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>
                     {% else %}
                     {{ project.title }}
                     {% endif %}
-                    {% if project.github and project_versions[project.github] %}
-                    <span class="bm-version-pill">{{ project_versions[project.github] }}</span>
-                    {% endif %}
                 </p>
-                <div class="bm-hairline"></div>
-                <div class="bm-work-links">
-                    {% if project.deployment_url %}
-                    <a href="{{ project.deployment_url }}" target="_blank" rel="noopener noreferrer">Live</a>
-                    {% endif %}
-                    {% if project.github and not project.is_private %}
-                    <a href="https://github.com/{{ project.github }}" target="_blank" rel="noopener noreferrer">Code</a>
-                    {% endif %}
-                    {% if project.doc_link %}
-                    <a href="{{ project.doc_link }}" target="_blank" rel="noopener noreferrer">Docs</a>
-                    {% endif %}
-                    {% if project.journal_link %}
-                    <a href="{{ project.journal_link }}" target="_blank" rel="noopener noreferrer">Journal</a>
-                    {% endif %}
-                </div>
+                {% if project.github and project_versions[project.github] %}
+                <span class="bm-version-pill">{{ project_versions[project.github] }}</span>
+                {% endif %}
+            </div>
+            <div class="bm-work-links">
+                {% if project.deployment_url %}
+                <a href="{{ project.deployment_url }}" target="_blank" rel="noopener noreferrer">Live</a>
+                {% else %}
+                <span class="bm-work-btn is-disabled" aria-disabled="true">Live</span>
+                {% endif %}
+                {% if project.github and not project.is_private %}
+                <a href="https://github.com/{{ project.github }}" target="_blank" rel="noopener noreferrer">Code</a>
+                {% else %}
+                <span class="bm-work-btn is-disabled" aria-disabled="true">Code</span>
+                {% endif %}
+                {% if project.doc_link %}
+                <a href="{{ project.doc_link }}" target="_blank" rel="noopener noreferrer">Docs</a>
+                {% else %}
+                <span class="bm-work-btn is-disabled" aria-disabled="true">Docs</span>
+                {% endif %}
+                {% if project.journal_link %}
+                <a href="{{ project.journal_link }}" {% if not project.journal_link.startsWith('/') %}target="_blank" rel="noopener noreferrer"{% endif %}>Journal</a>
+                {% else %}
+                <span class="bm-work-btn is-disabled" aria-disabled="true">Journal</span>
+                {% endif %}
             </div>
             {% if project.description %}
             <p class="bm-work-desc">{{ project.description }}</p>

@@ -13,7 +13,7 @@ layout: base.njk
             <span class="ed-inline-tags">
                 {%- for tag in tags %}
                 {%- if tag != "blogs" %}
-                <span class="ed-tag">{{ tag }}</span>
+                <a href="/blogs/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
                 {%- endif %}
                 {%- endfor %}
             </span>

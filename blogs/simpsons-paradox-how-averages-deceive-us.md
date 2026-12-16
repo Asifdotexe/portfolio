@@ -3,7 +3,7 @@ title: "How Averages Deceive Us: The Math and Meaning of Simpson's Paradox"
 published: true
 date: "2025-10-18"
 description: "How Simpson's Paradox works, why aggregated data can flip trends, and why subgroup analysis matters."
-tags: ["data-science", "statistics", "math", "analysis", "simpsons-paradox"]
+tags: ["statistics", "analysis"]
 ---
 
 ## Introduction

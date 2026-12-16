@@ -6,6 +6,7 @@ date: 2026-09-20
 excerpt: This journal all the brainstorming I am doing to make the news extractor and summarizer thingy
 tags:
   - project
+  - ideation
 ---
 <style>
 .post-header h1 {
@@ -25,4 +26,4 @@ There is too much noise online, it is hard to keep up with trends and news. I am
 The constraint I want to give myself is the budget of 0 INR to build it, all it can take is my labor and workaround skills
 
 ## What does done look like?
-I need to get a weekly report 
+I need to get a weekly report

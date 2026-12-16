@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Writings
-description: Essays, research journals, and technical deep dives on data science, ML, SEO, and software engineering.
+description: Essays, build logs, and paper reproductions I put down so I don't forget how I solved something, with margin sidenotes where I second-guess my own decisions.
 permalink: /blogs/
 ---
 
@@ -10,11 +10,11 @@ permalink: /blogs/
         <span class="bm-line"><span class="bm-serif-i bm-blue">Writings</span></span>
     </h1>
     <div class="bm-prose-stack">
-        <p>Long-form essays and engineering journals—complete with Tufte-style sidenotes and KaTeX math.</p>
+        <p>Essays, build logs, and paper reproductions I put down so I don't forget how I solved something, with margin sidenotes where I second-guess my own decisions.</p>
     </div>
 </section>
 
-<section class="bm-section bm-section--compact">
+<section class="bm-section bm-section--compact" data-reveal>
     <div class="bm-archive">
         {% set currentYear = "" %}
         {% for post in collections.writings %}
@@ -30,17 +30,17 @@ permalink: /blogs/
                     <div class="bm-year-col">{{ currentYear }}</div>
                     <div class="bm-entries-col">
             {% endif %}
-                        <a href="{{ post.url }}" class="bm-entry-row">
-                            <span class="bm-entry-title">{{ post.data.title }}</span>
+                        <div class="bm-entry-row">
+                            <a href="{{ post.url }}" class="bm-entry-title">{{ post.data.title }}</a>
                             <div class="bm-entry-meta">
                                 <span class="bm-entry-date">{{ postDate | shortDate }}</span>
                                 {%- for tag in post.data.tags %}
                                 {%- if tag != "blogs" and tag != "journals" and loop.index0 == 1 %}
-                                <span class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</span>
+                                <a href="/blogs/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
                                 {%- endif %}
                                 {%- endfor %}
                             </div>
-                        </a>
+                        </div>
         {% endfor %}
         {% if currentYear != "" %}
                     </div>
