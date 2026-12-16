@@ -3,7 +3,7 @@ title: "Implementing SEO, AEO, and GEO in a Developer Portfolio"
 published: true
 date: "2026-06-20"
 description: "A complete guide on optimizing your portfolio for Search Engines (SEO), Answer Engines (AEO), and Generative Engines (GEO)."
-tags: ["seo", "webdev", "ai", "tutorial"]
+tags: ["seo", "tutorial"]
 ---
 
 Ranking on Google is not enough anymore. Not with AI tools like Perplexity, ChatGPT, and Google's AI Overviews also reading your site. A portfolio needs to work for all of them.

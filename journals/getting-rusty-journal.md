@@ -6,6 +6,7 @@ date: 2026-08-01
 excerpt: This blog contains the raw journal of all the trial and errors I made while learning rust and all the nuances I wanted to keep track of
 tags:
   - learning
+  - tutorial
 ---
 
 <style>

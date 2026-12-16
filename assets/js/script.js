@@ -190,12 +190,17 @@ document.addEventListener('DOMContentLoaded', () => {
             <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" class="react-activity-calendar__calendar" role="img" aria-label="GitHub contribution graph">${labels}${rects}</svg>
           </div>
           <footer class="react-activity-calendar__footer">
-            <div class="react-activity-calendar__count">${displayTotal} contributions in the last year</div>
+            <div class="react-activity-calendar__count" data-gh-count="${displayTotal}">${displayTotal.toLocaleString()} contributions in the last year</div>
             <div class="react-activity-calendar__legend-colors">
               <span style="margin-right:4px">Less</span>${legendBoxes}<span style="margin-left:4px">More</span>
             </div>
           </footer>
         </article>`;
+
+      const countEl = ghContainer.querySelector('[data-gh-count]');
+      if (countEl && typeof window.__observeGhCount === 'function') {
+        window.__observeGhCount(countEl, displayTotal);
+      }
     };
 
     const seedEl = document.getElementById('bm-gh-seed');
@@ -233,4 +238,273 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateFooterCurve, { passive: true });
     updateFooterCurve();
   }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // React Bits: BlurText (subpage H1 word-by-word soft-focus reveal)
+  const initBlurText = () => {
+    if (prefersReducedMotion) return;
+    const h1 = document.querySelector('.bm-hero-h1');
+    if (!h1 || h1.hasAttribute('data-split-hero') || h1.querySelector('.bm-enter') || h1.querySelector('.bm-tf-word')) return;
+
+    const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.trim().length > 0) {
+        textNodes.push(node);
+      }
+    }
+
+    let wordIndex = 0;
+    textNodes.forEach((textNode) => {
+      const parts = textNode.nodeValue.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const span = document.createElement('span');
+          span.className = 'bm-blur-word';
+          span.style.animationDelay = `${wordIndex * 45}ms`;
+          span.textContent = part;
+          frag.appendChild(span);
+          wordIndex += 1;
+        }
+      });
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  };
+
+  // React Bits: AnimatedContent (scroll-triggered section reveal)
+  const initScrollReveal = () => {
+    const targets = document.querySelectorAll('[data-reveal]');
+    if (!targets.length) return;
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => { el.dataset.reveal = 'visible'; });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.dataset.reveal = 'visible';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.dataset.reveal = 'visible';
+      } else {
+        el.dataset.reveal = 'pending';
+        observer.observe(el);
+      }
+    });
+  };
+
+  // React Bits: CountUp (ease-out counter on scroll into view)
+  const initCountUp = () => {
+    const animateNumber = (el, target, suffix) => {
+      if (prefersReducedMotion || !target) {
+        el.textContent = `${target.toLocaleString()}${suffix}`;
+        return;
+      }
+      const duration = 900;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(target * eased);
+        el.textContent = `${current.toLocaleString()}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const countEls = document.querySelectorAll('[data-countup]');
+    if (countEls.length) {
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        countEls.forEach((el) => {
+          const target = Number(el.dataset.countup) || 0;
+          const suffix = el.dataset.countSuffix || '';
+          el.textContent = `${target.toLocaleString()}${suffix}`;
+        });
+      } else {
+        const countObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = Number(el.dataset.countup) || 0;
+                const suffix = el.dataset.countSuffix || '';
+                animateNumber(el, target, suffix);
+                countObserver.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        countEls.forEach((el) => countObserver.observe(el));
+      }
+    }
+
+    let ghAnimated = false;
+    window.__observeGhCount = (el, total) => {
+      if (prefersReducedMotion || ghAnimated || !('IntersectionObserver' in window)) return;
+      const ghObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !ghAnimated) {
+              ghAnimated = true;
+              animateNumber(el, Number(total) || 0, ' contributions in the last year');
+              ghObserver.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      ghObserver.observe(el);
+    };
+
+    const existingGhCount = document.querySelector('[data-gh-count]');
+    if (existingGhCount) {
+      window.__observeGhCount(existingGhCount, Number(existingGhCount.dataset.ghCount) || 0);
+    }
+  };
+
+  // React Bits: ClickSpark (cobalt-blue micro-burst on interactive controls)
+  const initClickSpark = () => {
+    if (prefersReducedMotion) return;
+    const selector = '[data-copy-email], [data-shelf-view], [data-filter-btn], [data-menu-toggle]';
+    document.addEventListener('click', (e) => {
+      const control = e.target.closest(selector);
+      if (!control) return;
+
+      let x = e.clientX;
+      let y = e.clientY;
+      if (x === 0 && y === 0) {
+        const rect = control.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+
+      const burst = document.createElement('div');
+      burst.className = 'bm-spark-burst';
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+
+      for (let i = 0; i < 6; i += 1) {
+        const dash = document.createElement('span');
+        dash.className = 'bm-spark-dash';
+        dash.style.setProperty('--spark-angle', `${i * 60}deg`);
+        burst.appendChild(dash);
+      }
+
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 360);
+    });
+  };
+
+  // React Bits: SplitText (masked word rise for home hero)
+  const initSplitHero = () => {
+    if (prefersReducedMotion) return;
+    const h1 = document.querySelector('.bm-hero-h1[data-split-hero]');
+    if (!h1) return;
+
+    const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.trim().length > 0) {
+        textNodes.push(node);
+      }
+    }
+
+    let wordIndex = 0;
+    textNodes.forEach((textNode) => {
+      const parts = textNode.nodeValue.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      parts.forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) {
+          frag.appendChild(document.createTextNode(part));
+        } else {
+          const clip = document.createElement('span');
+          clip.className = 'bm-split-clip';
+          const word = document.createElement('span');
+          word.className = 'bm-split-word';
+          word.style.setProperty('--split-delay', `${wordIndex * 45}ms`);
+          word.textContent = part;
+          clip.appendChild(word);
+          frag.appendChild(clip);
+          wordIndex += 1;
+        }
+      });
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  };
+
+  // React Bits: TrueFocus (404 cycling corner brackets)
+  const initTrueFocus = () => {
+    const wrap = document.querySelector('[data-tf-cycle]');
+    if (!wrap) return;
+    const words = Array.from(wrap.querySelectorAll('[data-tf-word]'));
+    const tl = wrap.querySelector('[data-corner="tl"]');
+    const tr = wrap.querySelector('[data-corner="tr"]');
+    const bl = wrap.querySelector('[data-corner="bl"]');
+    const br = wrap.querySelector('[data-corner="br"]');
+    if (!words.length || !tl || !tr || !bl || !br) return;
+
+    const gap = 10;
+    const corner = 14;
+    let active = 0;
+
+    const positionFrame = () => {
+      const w = words[active];
+      if (!w) return;
+      const x = w.offsetLeft;
+      const y = w.offsetTop;
+      const width = w.offsetWidth;
+      const height = w.offsetHeight;
+
+      tl.style.transform = `translate(${x - gap}px, ${y - gap}px)`;
+      tr.style.transform = `translate(${x + width + gap - corner}px, ${y - gap}px)`;
+      bl.style.transform = `translate(${x - gap}px, ${y + height + gap - corner}px)`;
+      br.style.transform = `translate(${x + width + gap - corner}px, ${y + height + gap - corner}px)`;
+    };
+
+    const setActive = (idx) => {
+      active = idx % words.length;
+      words.forEach((el, i) => el.classList.toggle('is-active', i === active));
+      positionFrame();
+    };
+
+    words.forEach((el, i) => el.addEventListener('mouseenter', () => setActive(i)));
+    window.addEventListener('resize', positionFrame);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(positionFrame);
+    }
+    positionFrame();
+
+    if (!prefersReducedMotion) {
+      setInterval(() => setActive(active + 1), 1500);
+    }
+  };
+
+  initSplitHero();
+  initTrueFocus();
+  initBlurText();
+  initScrollReveal();
+  initCountUp();
+  initClickSpark();
 });

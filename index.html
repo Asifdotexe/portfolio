@@ -6,17 +6,18 @@ permalink: /
 
 <!-- ABOUT / HERO -->
 <section class="bm-hero" id="about">
-    <h1 class="bm-hero-h1">
-        <span class="bm-line bm-enter">
-            <span class="bm-serif-i bm-blue bm-squiggle-wrap">Data scientist<span class="bm-squiggle-clip" aria-hidden="true"><svg class="bm-squiggle-svg" viewBox="0 0 360 12" preserveAspectRatio="none"><path class="bm-squiggle-path" d="M0,6 Q15,1 30,6 T60,6 T90,6 T120,6 T150,6 T180,6 T210,6 T240,6 T270,6 T300,6 T330,6 T360,6" /></svg></span></span> turned <span class="bm-serif-i">builder</span>.
+    <h1 class="bm-hero-h1" data-split-hero>
+        <span class="bm-line">
+            I ship <span class="bm-serif-i bm-blue bm-shiny-text bm-tf-highlight">production ML</span>,
         </span>
-        <span class="bm-line bm-enter bm-delay-1">
-            I turn <span class="bm-serif-i">raw chaos</span> into <span class="bm-serif-i bm-blue">systems</span>.
+        <span class="bm-line">
+            from <span class="bm-serif-i">cyber risk</span> models to <span class="bm-serif-i bm-blue bm-shiny-text">open-source tools</span>.
         </span>
     </h1>
     <div class="bm-prose-stack">
         <p class="bm-enter bm-delay-2">
-            I'm Asif Sayyed. I've spent half a decade in data science, starting at SDBI, Mumbai University, and now at
+            I'm Asif Sayyed. I've spent half a decade in data science, starting at
+            <a href="https://sdbi.in/" target="_blank" rel="noopener noreferrer">SDBI, Mumbai University</a>, and now at
             <a href="https://marsh.com/" target="_blank" rel="noopener noreferrer">Marsh</a>'s
             Cyber Risk Intelligence Center, where I work with sharp folks to build models that quantify cyber risk.
         </p>
@@ -29,6 +30,11 @@ permalink: /
         <p class="bm-enter bm-delay-4">
             When I'm away from the terminal, I'm usually
             <a href="#bookshelf">reading</a> philosophy, picking up new mental models, or watching the UFC.
+        </p>
+        <p class="bm-enter bm-delay-4">
+            Always happy to talk data science, speaking, or interesting problems:
+            <a href="mailto:hello@sayyedasif.com?subject=Saw%20your%20portfolio%20%E2%80%94%20let%27s%20connect&body=Hi%20Asif%2C%0A%0ACame%20across%20your%20work%20on%20sayyedasif.com%20and%20wanted%20to%20reach%20out%20about%20">get in touch</a>
+            or <a href="#selected">see what I've built</a>.
         </p>
     </div>
 </section>
@@ -100,10 +106,10 @@ permalink: /
 </section>
 
 <!-- SELECTED WORK (BUILD / MAKE) -->
-<section class="bm-section" id="selected">
+<section class="bm-section" id="selected" data-reveal>
     <div class="bm-grid-12">
         <div class="bm-col-label">
-            <h2 class="bm-label">Selected</h2>
+            <h2 class="bm-label">Projects</h2>
         </div>
         <div class="bm-col-body bm-work-list">
             {% set shown = 0 %}
@@ -112,7 +118,7 @@ permalink: /
             {% if shown < 5 %}
             {% set shown = shown + 1 %}
             <div class="bm-work-item">
-                <div class="bm-exp-row">
+                <div class="bm-work-head">
                     <p class="bm-exp-company">
                         {% if p.deployment_url %}
                         <a href="{{ p.deployment_url }}" target="_blank" rel="noopener noreferrer">{{ p.title }}</a>
@@ -121,25 +127,32 @@ permalink: /
                         {% else %}
                         {{ p.title }}
                         {% endif %}
-                        {% if p.github and project_versions[p.github] %}
-                        <span class="bm-version-pill">{{ project_versions[p.github] }}</span>
-                        {% endif %}
                     </p>
-                    <div class="bm-hairline"></div>
-                    <div class="bm-work-links">
-                        {% if p.deployment_url %}
-                        <a href="{{ p.deployment_url }}" target="_blank" rel="noopener noreferrer">Live</a>
-                        {% endif %}
-                        {% if p.github and not p.is_private %}
-                        <a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener noreferrer">Code</a>
-                        {% endif %}
-                        {% if p.doc_link %}
-                        <a href="{{ p.doc_link }}" target="_blank" rel="noopener noreferrer">Docs</a>
-                        {% endif %}
-                        {% if p.journal_link %}
-                        <a href="{{ p.journal_link }}" target="_blank" rel="noopener noreferrer">Journal</a>
-                        {% endif %}
-                    </div>
+                    {% if p.github and project_versions[p.github] %}
+                    <span class="bm-version-pill">{{ project_versions[p.github] }}</span>
+                    {% endif %}
+                </div>
+                <div class="bm-work-links">
+                    {% if p.deployment_url %}
+                    <a href="{{ p.deployment_url }}" target="_blank" rel="noopener noreferrer">Live</a>
+                    {% else %}
+                    <span class="bm-work-btn is-disabled" aria-disabled="true">Live</span>
+                    {% endif %}
+                    {% if p.github and not p.is_private %}
+                    <a href="https://github.com/{{ p.github }}" target="_blank" rel="noopener noreferrer">Code</a>
+                    {% else %}
+                    <span class="bm-work-btn is-disabled" aria-disabled="true">Code</span>
+                    {% endif %}
+                    {% if p.doc_link %}
+                    <a href="{{ p.doc_link }}" target="_blank" rel="noopener noreferrer">Docs</a>
+                    {% else %}
+                    <span class="bm-work-btn is-disabled" aria-disabled="true">Docs</span>
+                    {% endif %}
+                    {% if p.journal_link %}
+                    <a href="{{ p.journal_link }}" {% if not p.journal_link.startsWith('/') %}target="_blank" rel="noopener noreferrer"{% endif %}>Journal</a>
+                    {% else %}
+                    <span class="bm-work-btn is-disabled" aria-disabled="true">Journal</span>
+                    {% endif %}
                 </div>
                 {% if p.description %}
                 <p class="bm-work-desc">{{ p.description }}</p>
@@ -155,7 +168,7 @@ permalink: /
 </section>
 
 <!-- WRITINGS (Unified Essays + Journals, exact balajmarius.com style) -->
-<section class="bm-section" id="posts">
+<section class="bm-section" id="posts" data-reveal>
     <div class="bm-section-head">
         <h2 class="bm-label">Writings</h2>
         <a href="/blogs/" class="bm-more-link">All {{ collections.writings.length }} pieces &rarr;</a>
@@ -176,17 +189,17 @@ permalink: /
                     <div class="bm-year-col">{{ currentYear }}</div>
                     <div class="bm-entries-col">
             {% endif %}
-                        <a href="{{ post.url }}" class="bm-entry-row">
-                            <span class="bm-entry-title">{{ post.data.title }}</span>
+                        <div class="bm-entry-row">
+                            <a href="{{ post.url }}" class="bm-entry-title">{{ post.data.title }}</a>
                             <div class="bm-entry-meta">
                                 <span class="bm-entry-date">{{ postDate | shortDate }}</span>
                                 {%- for tag in post.data.tags %}
                                 {%- if tag != "blogs" and tag != "journals" and loop.index0 == 1 %}
-                                <span class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</span>
+                                <a href="/blogs/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
                                 {%- endif %}
                                 {%- endfor %}
                             </div>
-                        </a>
+                        </div>
             {% endif %}
         {% endfor %}
         {% if currentYear != "" %}
@@ -197,7 +210,7 @@ permalink: /
 </section>
 
 <!-- BOOKSHELF (Top 3 stacked book bars + View bookshelf link) -->
-<section class="bm-section" id="bookshelf">
+<section class="bm-section" id="bookshelf" data-reveal>
     <div class="bm-section-head">
         <h2 class="bm-label">Bookshelf</h2>
     </div>
@@ -222,25 +235,25 @@ permalink: /
 </section>
 
 <!-- TEACHING & SPEAKING (Signature Ice-Blue Highlight Card) -->
-<section class="bm-section" id="teaching">
+<section class="bm-section" id="teaching" data-reveal>
     <div class="bm-blue-card-outer">
         <div class="bm-blue-card-inner">
             <div class="bm-section-head" style="margin-bottom: 0;">
-                <h2 class="bm-blue-card-title">Teaching &amp; Speaking</h2>
+                <h2 class="bm-blue-card-title">Teaching</h2>
                 <a href="/events/" class="bm-more-link">All {{ events.length }} events &rarr;</a>
             </div>
             <div class="bm-stats-row">
                 <div>
                     <p class="bm-stat-label">Sessions</p>
-                    <p class="bm-stat-val">{{ events.length }} events</p>
+                    <p class="bm-stat-val" data-countup="{{ events.length }}" data-count-suffix=" events">{{ events.length }} events</p>
                 </div>
                 <div>
                     <p class="bm-stat-label">Projects</p>
-                    <p class="bm-stat-val">{{ collections.projects.length }} built</p>
+                    <p class="bm-stat-val" data-countup="{{ collections.projects.length }}" data-count-suffix=" built">{{ collections.projects.length }} built</p>
                 </div>
                 <div>
                     <p class="bm-stat-label">Writing</p>
-                    <p class="bm-stat-val">{{ collections.blogs.length + collections.journals.length }} pieces</p>
+                    <p class="bm-stat-val" data-countup="{{ collections.blogs.length + collections.journals.length }}" data-count-suffix=" pieces">{{ collections.blogs.length + collections.journals.length }} pieces</p>
                 </div>
             </div>
         </div>

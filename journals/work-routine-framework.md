@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Work Routine, Best Practices and Frameworks
+title: Work routine, best practices and frameworks
 author: Asif Sayyed
 date: 2026-09-02
 excerpt: This journal is about my current work routine and framework that work, this is subject to update in future

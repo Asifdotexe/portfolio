@@ -168,6 +168,23 @@ module.exports = function(eleventyConfig) {
     });
   });
 
+  // Unique sorted list of topic tags across blogs & journals
+  eleventyConfig.addCollection("writingTagList", function(collectionApi) {
+    const tagSet = new Set();
+    for (const item of collectionApi.getFilteredByGlob(["blogs/*.md", "journals/*.md"])) {
+      for (const tag of item.data?.tags || []) {
+        if (tag !== "blogs" && tag !== "journals") {
+          tagSet.add(tag);
+        }
+      }
+    }
+    return [...tagSet].sort((a, b) => a.localeCompare(b));
+  });
+
+  eleventyConfig.addFilter("filterByTag", function(items, targetTag) {
+    return (items || []).filter((item) => (item.data?.tags || []).includes(targetTag));
+  });
+
   // Date filters for sitemap, RSS feed, and editorial DD/MM lists
   eleventyConfig.addFilter("isoDate", function(date) {
     if (!date) return "";
