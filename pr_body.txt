@@ -1,5 +1,8 @@
 This PR updates the project data via the automated schedule.
 
 ### Changes:
-- **Asifdotexe/doh**: Activity updated to `2026-11-05T04:41:52Z`
-- **Asifdotexe/doh**: Version updated to `v0.1.0`
+- **Asifdotexe/yoink**: Activity updated to `2026-12-11T10:08:52Z`
+- **Asifdotexe/yoink**: Version updated to `v1.5.1`
+- **Asifdotexe/Elenchus**: Activity updated to `2026-11-28T13:41:00Z`
+- **Asifdotexe/doh**: Activity updated to `2026-11-25T18:28:56Z`
+- **Asifdotexe/Theseus**: Activity updated to `2026-12-01T16:10:12Z`
