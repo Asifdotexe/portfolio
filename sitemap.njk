@@ -13,8 +13,8 @@ eleventyExcludeFromCollections: true
     {%- elif item.date %}
     <lastmod>{{ item.date | isoDate }}</lastmod>
     {%- endif %}
-    <changefreq>{% if item.url == '/' or item.url == '/blogs/' or item.url == '/projects/' %}weekly{% else %}monthly{% endif %}</changefreq>
-    <priority>{% if item.url == '/' %}1.0{% elif item.url == '/projects/' or item.url == '/blogs/' %}0.9{% elif '/blogs/' in item.url or '/projects/' in item.url %}0.8{% else %}0.7{% endif %}</priority>
+    <changefreq>{% if item.url == '/' %}weekly{% elif '/reports/' in item.url %}yearly{% else %}monthly{% endif %}</changefreq>
+    <priority>{% if item.url == '/' %}1.0{% elif item.url == '/projects/' or item.url == '/blogs/' or item.url == '/reports/' %}0.9{% elif '/blogs/' in item.url or '/projects/' in item.url or '/reports/' in item.url %}0.8{% else %}0.7{% endif %}</priority>
   </url>
   {%- endif %}
 {%- endfor %}

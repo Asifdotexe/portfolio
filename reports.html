@@ -1,0 +1,61 @@
+---
+layout: base.njk
+title: Reports
+description: Self-published technical reports, whitepapers, and deep-dive research notes by Asif Sayyed.
+permalink: /reports/
+---
+
+<section class="bm-hero">
+    <h1 class="bm-hero-h1">
+        Self-published <span class="bm-serif-i bm-blue">reports</span>
+    </h1>
+    <div class="bm-prose-stack">
+        <p>Long-form technical reports, empirical benchmarks, and deep-dive research notes I publish independently.</p>
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact" data-reveal>
+    {% if collections.reports.length > 0 %}
+    <div class="bm-archive">
+        {% set currentYear = "" %}
+        {% for report in collections.reports %}
+            {% set reportDate = report.data.date if report.data.date else report.date %}
+            {% set reportYear = reportDate | yearOf %}
+            {% if reportYear != currentYear %}
+                {% if currentYear != "" %}
+                    </div>
+                </div>
+                {% endif %}
+                {% set currentYear = reportYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <div class="bm-entry-row">
+                            <a href="{{ report.data.pdf_url if report.data.external_only and report.data.pdf_url else report.url }}" {% if report.data.external_only and report.data.pdf_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="bm-entry-title">{{ report.data.title }}</a>
+                            <div class="bm-entry-meta">
+                                {% if report.data.pdf_url %}
+                                <a href="{{ report.data.pdf_url }}" target="_blank" rel="noopener noreferrer" class="bm-tag-pill bm-tag-pill--gray">PDF &nearr;</a>
+                                {% endif %}
+                                <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
+                                {%- set shownReportTag = false %}
+                                {%- for tag in report.data.tags %}
+                                {%- if tag != "reports" and not shownReportTag %}
+                                {%- set shownReportTag = true %}
+                                <a href="/reports/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
+                                {%- endif %}
+                                {%- endfor %}
+                            </div>
+                        </div>
+        {% endfor %}
+        {% if currentYear != "" %}
+                    </div>
+                </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="bm-prose-stack">
+        <p>No reports published here yet. The first standalone technical reports are on the way — in the meantime, you can browse <a href="/blogs/">writings</a> or <a href="/projects/">projects</a>.</p>
+    </div>
+    {% endif %}
+</section>

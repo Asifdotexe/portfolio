@@ -209,6 +209,64 @@ permalink: /
     </div>
 </section>
 
+<!-- REPORTS (Same layout as Writings: section-head + year-grouped bm-archive) -->
+<section class="bm-section bm-section--compact" id="reports" data-reveal>
+    <div class="bm-section-head">
+        <h2 class="bm-label">Reports</h2>
+        <a href="/reports/" class="bm-more-link">{% if collections.reports.length > 0 %}All {{ collections.reports.length }} reports{% else %}Browse reports{% endif %} &rarr;</a>
+    </div>
+    <div class="bm-archive">
+        {% if collections.reports.length > 0 %}
+        {% set currentReportYear = "" %}
+        {% for report in collections.reports %}
+            {% if loop.index0 < 5 %}
+            {% set reportDate = report.data.date if report.data.date else report.date %}
+            {% set reportYear = reportDate | yearOf %}
+            {% if reportYear != currentReportYear %}
+                {% if currentReportYear != "" %}
+                    </div>
+                </div>
+                {% endif %}
+                {% set currentReportYear = reportYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentReportYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <div class="bm-entry-row">
+                            <a href="{{ report.data.pdf_url if report.data.external_only and report.data.pdf_url else report.url }}" {% if report.data.external_only and report.data.pdf_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="bm-entry-title">{{ report.data.title }}</a>
+                            <div class="bm-entry-meta">
+                                {% if report.data.pdf_url %}
+                                <a href="{{ report.data.pdf_url }}" target="_blank" rel="noopener noreferrer" class="bm-tag-pill bm-tag-pill--gray">PDF &nearr;</a>
+                                {% endif %}
+                                <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
+                                {%- set shownReportTag = false %}
+                                {%- for tag in report.data.tags %}
+                                {%- if tag != "reports" and not shownReportTag %}
+                                {%- set shownReportTag = true %}
+                                <a href="/reports/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
+                                {%- endif %}
+                                {%- endfor %}
+                            </div>
+                        </div>
+            {% endif %}
+        {% endfor %}
+        {% if currentReportYear != "" %}
+                    </div>
+                </div>
+        {% endif %}
+        {% else %}
+        <div class="bm-year-block">
+            <div class="bm-year-col">&mdash;</div>
+            <div class="bm-entries-col">
+                <div class="bm-entry-row">
+                    <a href="/reports/" class="bm-entry-title" style="color: var(--gray-600);">Self-published technical &amp; research reports</a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
 <!-- BOOKSHELF (Top 3 stacked book bars + View bookshelf link) -->
 <section class="bm-section" id="bookshelf" data-reveal>
     <div class="bm-section-head">

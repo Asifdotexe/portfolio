@@ -1,0 +1,7 @@
+{
+  "layout": "journal.njk",
+  "permalink": "/reports/{{ page.fileSlug }}/",
+  "tags": ["reports"],
+  "backLabel": "Reports",
+  "backUrl": "/reports/"
+}
