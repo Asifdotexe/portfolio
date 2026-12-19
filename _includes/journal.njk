@@ -3,18 +3,23 @@ layout: base.njk
 ---
 <article class="ed-article ed-article--with-sidenotes">
     <header class="ed-article-header">
-        <a href="/journals/" class="ed-back-link">&larr; Journals</a>
+        <a href="{{ backUrl or '/journals/' }}" class="ed-back-link">&larr; {{ backLabel or 'Journals' }}</a>
         <h1 class="ed-article-title">{{ title }}</h1>
         <div class="ed-article-meta">
             {% if date %}
             <time datetime="{{ date | isoDate }}">{{ date | isoDate }}</time>
             {% endif %}
+            {% if pdf_url %}
+            <span class="ed-meta-sep">&middot;</span>
+            <a href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer" class="bm-tag-pill bm-tag-pill--gray">Download PDF &nearr;</a>
+            {% endif %}
             {% if tags %}
             <span class="ed-meta-sep">&middot;</span>
             <span class="ed-inline-tags">
+                {%- set tagBase = '/reports/tags/' if (backUrl == '/reports/' or backUrl == '/reports/theseus-index/') else '/blogs/tags/' %}
                 {%- for tag in tags %}
-                {%- if tag != "journals" %}
-                <a href="/blogs/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
+                {%- if tag != "journals" and tag != "reports" and tag != "theseus-index" %}
+                <a href="{{ tagBase }}{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
                 {%- endif %}
                 {%- endfor %}
             </span>
@@ -30,9 +35,9 @@ layout: base.njk
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": "{{ schemaType or 'BlogPosting' }}",
     "headline": {{ title | dump | safe }},
-    "description": {{ (description or summary or title or "") | dump | safe }},
+    "description": {{ (description or excerpt or summary or title or "") | dump | safe }},
     "image": "{% if image %}{{ site.url }}{{ image }}{% else %}{{ site.url }}{{ site.defaultImage }}{% endif %}",
     {% if date %}"datePublished": "{{ date | isoDate }}",{% endif %}
     "author": {
@@ -44,10 +49,29 @@ layout: base.njk
         "@type": "Person",
         "name": "{{ site.author }}",
         "url": "{{ site.url }}/"
-    },
+    },{% if backUrl == '/reports/theseus-index/' %}
+    "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "The Theseus Index",
+        "url": "{{ site.url }}/reports/theseus-index/"
+    },{% endif %}
     "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "{{ site.url }}{{ page.url }}"
     }
 }
 </script>
+{% if backUrl == '/reports/theseus-index/' %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Reports", "item": "{{ site.url }}/reports/" },
+        { "@type": "ListItem", "position": 3, "name": "The Theseus Index", "item": "{{ site.url }}/reports/theseus-index/" },
+        { "@type": "ListItem", "position": 4, "name": {{ title | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
+    ]
+}
+</script>
+{% endif %}

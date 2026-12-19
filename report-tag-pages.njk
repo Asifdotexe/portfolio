@@ -1,0 +1,73 @@
+---
+pagination:
+  data: collections.reportTagList
+  size: 1
+  alias: tag
+permalink: /reports/tags/{{ tag | slugify }}/
+layout: base.njk
+eleventyComputed:
+  title: "Reports: {{ tag }}"
+  description: "Self-published reports tagged with {{ tag }} by Asif Sayyed."
+---
+
+<section class="bm-hero">
+    <div style="margin-bottom: 2rem;">
+        <a href="/reports/" class="bm-back-btn">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.8,7.4H4.6L7.9,4c0.2-0.2,0.2-0.5,0-0.7s-0.5-0.2-0.7,0L3,7.5c0,0-0.1,0.1-0.1,0.2 c-0.1,0.1-0.1,0.3,0,0.4C2.9,8.1,3,8.2,3,8.2l4.2,4.2c0.1,0.1,0.2,0.1,0.4,0.1s0.3,0,0.4-0.1c0.2-0.2,0.2-0.5,0-0.7L4.6,8.4h7.3 c0.3,0,0.5-0.2,0.5-0.5S12.1,7.4,11.8,7.4z"/></svg>
+            <span>All reports</span>
+        </a>
+    </div>
+    <h1 class="bm-hero-h1">
+        Down the <span class="bm-serif-i bm-blue">{{ tag }}</span> rabbit hole
+    </h1>
+    <div class="bm-filter-bar" style="margin-top: 1.5rem; margin-bottom: 0;">
+        {% for t in collections.reportTagList %}
+        <a
+            href="/reports/tags/{{ t | slugify }}/"
+            class="bm-tag-pill {% if t == tag %}is-active-tag{% endif %}"
+            style="{{ t | tagStyle }}{% if t == tag %}outline: 2px solid var(--blue-500); outline-offset: 1px;{% endif %}"
+        >{{ t }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact" data-reveal>
+    <div class="bm-archive">
+        {% set matching = collections.reports | filterByTag(tag) %}
+        {% set currentYear = "" %}
+        {% for report in matching %}
+            {% set reportDate = report.data.date if report.data.date else report.date %}
+            {% set reportYear = reportDate | yearOf %}
+            {% if reportYear != currentYear %}
+                {% if currentYear != "" %}
+                    </div>
+                </div>
+                {% endif %}
+                {% set currentYear = reportYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <div class="bm-entry-row">
+                            <a href="{{ report.data.pdf_url if report.data.external_only and report.data.pdf_url else report.url }}" {% if report.data.external_only and report.data.pdf_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="bm-entry-title">{{ report.data.title }}</a>
+                            <div class="bm-entry-meta">
+                                {% if report.data.pdf_url %}
+                                <a href="{{ report.data.pdf_url }}" target="_blank" rel="noopener noreferrer" class="bm-tag-pill bm-tag-pill--gray">PDF &nearr;</a>
+                                {% endif %}
+                                <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
+                                {%- set shownReportTag = false %}
+                                {%- for t in report.data.tags %}
+                                {%- if t != "reports" and t != "theseus-index" and not shownReportTag %}
+                                {%- set shownReportTag = true %}
+                                <a href="/reports/tags/{{ t | slugify }}/" class="bm-tag-pill" style="{{ t | tagStyle }}">{{ t }}</a>
+                                {%- endif %}
+                                {%- endfor %}
+                            </div>
+                        </div>
+        {% endfor %}
+        {% if currentYear != "" %}
+                    </div>
+                </div>
+        {% endif %}
+    </div>
+</section>

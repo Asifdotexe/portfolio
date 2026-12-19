@@ -1,0 +1,299 @@
+---
+layout: post
+title: "The Theseus Index: 2026 Wrapped (Annual Year-over-Year Analysis)"
+author: Asif Sayyed
+date: 2026-12-19
+description: "Year-end comparative survival, dependency, and automation analysis across 1547 matched open-source repositories over equal 12-month windows (2025 vs. 2026)."
+excerpt: "Year-end comparative survival, dependency, and automation analysis across 1547 matched open-source repositories over equal 12-month windows (2025 vs. 2026)."
+image: /assets/images/reports/report-annual.webp
+tags:
+  - yearly
+  - theseus
+---
+<style>
+.post-header h1 {
+    font-size: 35px;
+}
+.post pre,
+.post code {
+    background-color: #EEEEFF;
+    font-size: 13px; /* make code smaller for this post... */
+}
+</style>
+
+![The Theseus Index: 2026 Wrapped](assets/images/reports/report-annual.webp)
+
+## Abstract
+Software codebases are constantly in motion: dependencies get swapped out, files get rewritten, dependency bots open automated pull requests, and AI coding assistants are changing how fast new code lands. Knowing *what actually sticks* versus *what gets rewritten* gives engineering teams concrete evidence for decisions on tech stack longevity, test investment, dependency hygiene, and AI workflow adoption.
+
+This 2026 Wrapped edition of **The Theseus Index** tracks **1547 matched open-source repositories** across two equal 12-month windows: 2025 (`2024-12` to `2025-11`) and 2026 (`2025-12` to `2026-11`). Across those paired cohorts, we measure programming language share shifts, top packages and dependency bloat, automated bot commit share (5.53% in 2025 vs. 6.12% in 2026), 12-month code retention by codebase size, six statistical hypotheses (`H1`–`H6`) on what drives code survival, and AI-attributed commit telemetry.
+
+## 1. Introduction
+Project Theseus ([`Asifdotexe/theseus-dockyard`](https://github.com/Asifdotexe/theseus-dockyard), [`Asifdotexe/Theseus`](https://github.com/Asifdotexe/Theseus), and [`AsifSayyed/theseus-warehouse`](https://huggingface.co/datasets/AsifSayyed/theseus-warehouse)) measures how quickly open-source repositories rewrite or delete previously written lines of code. While quarterly editions examine multi-year survival curves, this annual Wrapped report isolates year-over-year changes between two equal 12-month spans (2025 vs. 2026) on the exact same set of repositories {% sidenote "base-sample" %}Evaluated on the fixed longitudinal base sample (`base_sample`, N = 1858, SHA-256 prefix `4c131deef3c2`) to prevent year-over-year sample drift.{% endsidenote %}.
+
+For example, if a repository held 100,000 source lines at the start of December 2025 and 85,000 of those lines remained untouched by November 2026, its 12-month retention is 85.0%. Tracking retention alongside language shifts, manifest declarations {% sidenote "manifest-def" %}Manifest declarations are the dependency lists checked into a repo—such as `package.json` (npm), `pyproject.toml` or `requirements.txt` (PyPI), `Cargo.toml` (Cargo), and `go.mod` (Go).{% endsidenote %}, bot activity, and AI-assisted commits shows how real-world engineering workflows evolve from one year to the next.
+
+### 1.1 Metric and Size-Tier Definitions
+Table 0 defines every term, size tier, and telemetry metric used in this report:
+
+| Term / Tier | Definition | What It Tells You |
+| :--- | :--- | :--- |
+| Matched Repositories | Repositories observed in both `Dec-Nov` windows | Prevents sample changes from distorting year-over-year trends. |
+| Share Shift (`pp`) | Percentage-point change in total source lines | Positive values mean a language grew as a share of the corpus. |
+| `Small` / `Medium` / `Large` / `Monorepo` | `<10k`, `10k-100k`, `100k-1M`, `>1M` source lines | Assigned from each repository's source line count at window start. |
+| 12-Month Retention (%) | Pre-window lines still untouched 12 months later | Higher percentages mean slower annual rewrite/churn rates. |
+| Manifest Dependencies | Direct packages listed in ecosystem manifest files | Measures direct library footprint (excludes lockfile trees). |
+| Bot Commits | Commits authored by `[bot]`, `dependabot`, or `renovate` | Tracks automated dependency/CI maintenance (distinct from AI coding agents). |
+| AI-Attributed Commits | Commits with AI co-author trailers or AI-agent authors | Tracks observable LLM-assisted and agentic coding activity. |
+| Burstiness / Conventional / Reverts | Monthly commit variance, `feat:`/`fix:` share, and revert share | Measures workflow discipline and rollback rate across AI adoption tiers. |
+
+## 2. Methodology: Fair Year-over-Year Comparison
+Publishing an annual report in December creates a partial-month gap for December 2026. To keep both comparison windows strictly equal, each period spans 12 full months: `2024-12` through `2025-11` (2025) and `2025-12` through `2026-11` (2026) {% sidenote "equal-horizon" %}Dropping partial December data keeps incomplete commit logs from artificially lowering year-end churn and dependency counts.{% endsidenote %}.
+
+Only repositories with snapshots in both windows (`N = 1547`) enter the comparative language and retention tables. Retention in each 12-month window tracks lines written before the window starts that survive untouched to its final month {% sidenote "retention-def" %}If a file is slightly reorganized and Git attributes a few extra lines back to an earlier year, capping retention at 100% keeps that single-file quirk from skewing the average.{% endsidenote %}.
+
+## 3. Empirical Findings
+### 3.1 Language Share Shifts
+![Diverging bar chart showing top 3 language share gainers and decliners in source lines across 1547 matched repositories from 2025 to 2026](assets/images/reports/q42026/wrapped_languages_yoy.png)
+ 
+*Figure 1: Percentage-point change in source line share across matched repositories (2025 vs. 2026).*
+
+- **How to read this chart:** The X-axis shows the percentage-point (`pp`) shift in total source lines from 2025 to 2026; the Y-axis lists the top gainers and decliners. Bars extending right of `0` grew their share of the corpus, while bars extending left shrank.
+
+**Interpretation:**
+`HTML` (+6.26 pp) and `Rust` (+5.56 pp) gained the most share of total source lines, while `C` (-6.28 pp), `C++` (-2.81 pp), and `Java` (-2.06 pp) contracted. For engineering teams, new code growth is concentrating in web frontends (`TypeScript` +1.34 pp alongside `HTML`) and memory-safe systems (`Rust`), while legacy C/C++/Java codebases are growing more slowly.
+
+| Language | 2025 Share | 2026 Share | Share Shift |
+| :--- | ---: | ---: | ---: |
+| `HTML` | 0.57% | 6.83% | +6.26 pp |
+| `Rust` | 14.54% | 20.1% | +5.56 pp |
+| `TypeScript` | 12.4% | 13.74% | +1.34 pp |
+| `C` | 19.53% | 13.25% | -6.28 pp |
+| `C++` | 11.18% | 8.37% | -2.81 pp |
+| `Java` | 8.26% | 6.2% | -2.06 pp |
+
+### 3.2 Top Packages and Fastest-Rising Dependencies
+![Grouped horizontal bar chart showing the top three declared packages per ecosystem across matched repositories in 2026](assets/images/reports/q42026/wrapped_packages.png)
+
+*Figure 2: Top three declared packages per ecosystem sorted by adoption in 2026.*
+
+- **How to read this chart:** Each panel groups one package ecosystem (`npm`, `pypi`, `cargo`, `go`). The Y-axis lists the top three declared packages, and the X-axis / bar labels show how many matched repositories declare each package in 2026.
+
+**Interpretation:**
+TypeScript tooling (`typescript` in 684 repos, `@types/node` in 568, `eslint` in 489) leads overall package adoption, and `npm` accounts for all five fastest-rising packages year-over-year—including `vite` (+165) and `vitest` (+158). Meanwhile, `serde` (427) and `pytest` (349) remain foundational defaults in Rust and Python.
+
+| Ecosystem | Package | Repos (2026) |
+| :--- | :--- | ---: |
+| `cargo` | `serde` | 427 |
+| `cargo` | `serde_json` | 404 |
+| `cargo` | `tokio` | 301 |
+| `go` | `github.com/stretchr/testify` | 269 |
+| `go` | `golang.org/x/net` | 230 |
+| `go` | `golang.org/x/sys` | 225 |
+| `npm` | `typescript` | 684 |
+| `npm` | `@types/node` | 568 |
+| `npm` | `eslint` | 489 |
+| `pypi` | `pytest` | 349 |
+| `pypi` | `requests` | 264 |
+| `pypi` | `numpy` | 253 |
+
+Table 3 lists the fastest-rising dependencies between 2025 and 2026.
+
+| Ecosystem | Package | 2025 Repos | 2026 Repos | Delta |
+| :--- | :--- | ---: | ---: | ---: |
+| `npm` | `typescript` | 480 | 684 | +204 |
+| `npm` | `@types/node` | 380 | 568 | +188 |
+| `npm` | `vite` | 257 | 422 | +165 |
+| `npm` | `vitest` | 167 | 325 | +158 |
+| `npm` | `@types/react` | 273 | 411 | +138 |
+
+Rising manifest counts show which libraries gained adoption across active repositories over the past twelve months.
+
+### 3.3 Automated Bot Commit Share
+Across the matched 12-month windows, average monthly bot commit share increased from 5.53% in 2025 to 6.12% in 2026 {% sidenote "bot-detection" %}Bot commits are identified from commit author names and emails matching `[bot]`, `dependabot`, or `renovate`. Note: this measures traditional dependency and CI automation bots, **not** code authored by AI coding agents (covered separately in Section 3.7).{% endsidenote %}.
+
+![Monthly line chart comparing automated dependency and CI bot commit share from 2025 (5.53% avg) to 2026 (6.12% avg)](assets/images/reports/q42026/wrapped_bot_ratio.png)
+
+*Figure 3: Monthly share of commits authored by automated dependency and CI bots (2025 vs. 2026).*
+
+- **How to read this chart:** The X-axis runs month-by-month from `Dec` to `Nov`, and the Y-axis shows the percentage of all commits authored by automated bots. Comparing the 2025 and 2026 lines highlights seasonal spikes and year-over-year automation growth.
+
+**Interpretation:**
+Automated dependency and CI bot commits rose from 5.53% in 2025 to 6.12% in 2026, peaking at roughly 7.5% in July 2026 before tapering to 4.8% in November. Bot-driven maintenance is now a steady ~6% baseline of open-source commit traffic, separate from human+AI coding workflows.
+
+### 3.4 Twelve-Month Code Retention by Codebase Size
+![Slopegraph comparing 12-month source code retention between 2025 and 2026 across Small, Medium, Large, and Monorepo codebase tiers](assets/images/reports/q42026/wrapped_retention_by_size.png)
+
+*Figure 4: Twelve-month source code retention (%) across Small, Medium, Large, and Monorepo tiers.*
+
+- **How to read this chart:** The X-axis compares 2025 against 2026, and the Y-axis shows the percentage of pre-window source lines still untouched 12 months later. Each slope connects one codebase size tier (`Small` through `Monorepo`).
+
+**Interpretation:**
+Twelve-month source retention fell across every size tier in 2026, led by a sharp drop in `Monorepo (>1M)` repositories from 91.7% in 2025 to 52.5% in 2026, while `Large (100k-1M)` repos held the highest retention at 77.6%. Large codebases are no longer immune to rapid annual rewrites.
+
+| Size Tier | 2025 Retention | 2026 Retention |
+| :--- | ---: | ---: |
+| Small (<10k lines) | 69.8% | 66.7% |
+| Medium (10k-100k) | 81.7% | 69.4% |
+| Large (100k-1M) | 84.3% | 77.6% |
+| Monorepo (>1M) | 91.7% | 52.5% |
+
+### 3.5 Ecosystem Tooling Migrations and Dependency Footprint
+![Eight-panel small-multiples line chart tracking Python tooling migrations across formatting, package management, type checking, web frameworks, ASGI servers, validation, HTTP clients, and DataFrames](assets/images/reports/q42026/wrapped_migrations_python.png)
+
+*Figure 5: Python ecosystem tooling migrations (2010–2026), showing declared manifest dependencies.*
+
+- **How to read this chart:** Each panel pairs Python incumbents (slate grey) against challengers (red/blue). Note that `poetry`, `pipenv`, and `uv` counts reflect packages explicitly declared in dependency lists rather than `[tool.*]` metadata.
+
+**Interpretation:**
+Rust-backed and async-first tooling is sweeping Python: `ruff` (210 repos) crossed both `black` (77) and `flake8` (38), `fastapi` (126) and `uvicorn` (126) overtook `flask` (56), `django` (21), and `gunicorn` (22), and `pydantic` (181) dominates `marshmallow` (7). In type checking and HTTP, `mypy` (144) still leads `pyright` (34) and `basedpyright` (7), `requests` (265) leads `httpx` (146), and `pandas` (132) leads `polars` (16), while `uv` (14) already leads `poetry` (6) and `pipenv` (2) among declared dependencies.
+
+![Eight-panel small-multiples line chart tracking JavaScript and TypeScript tooling migrations across bundlers, unit testing, E2E testing, linting, validation, dates, state management, and ORMs](assets/images/reports/q42026/wrapped_migrations_js.png)
+
+*Figure 6: JavaScript and TypeScript ecosystem tooling migrations (2010–2026).*
+
+- **How to read this chart:** Each panel compares npm incumbents (slate grey) against modern challengers (red/blue) across snapshot years.
+
+**Interpretation:**
+Fast-feedback challengers have flipped most JavaScript/TypeScript categories: `vite` (425) and `esbuild` (208) surpassed `webpack` (128), `vitest` (327) overtook `jest` (130), `playwright` (181) overtook `cypress` (29), `zod` (229) and `valibot` (25) eclipsed `yup` (16), `date-fns` (113) and `dayjs` (104) eclipsed `moment` (45), `zustand` (107) overtook `redux` (25), and `drizzle` (34) crossed `prisma` (26) and `typeorm` (7). Only `eslint` (490) and `prettier` (407) still hold a wide lead over `@biomejs/biome` (79).
+
+![Six-panel small-multiples line chart tracking Rust Cargo tooling migrations across logging, error handling, CLI parsing, web frameworks, async runtimes, and HTTP clients](assets/images/reports/q42026/wrapped_migrations_rust.png)
+
+*Figure 7: Rust ecosystem tooling migrations (2010–2026).*
+
+- **How to read this chart:** Each panel compares Rust crate incumbents (slate grey) against modern challengers (red/blue) by declared `Cargo.toml` count.
+
+**Interpretation:**
+Modern Rust crates have largely consolidated their categories: `tracing` (221) has caught up to `log` (222), `anyhow` (268) and `thiserror` (268) replaced `failure` (4), `clap` (302) replaced `structopt` (5), `axum` (112) leads `actix-web` (13), `tokio` (305) dominates `async-std` (12), and `reqwest` (202) leads `hyper` (89).
+
+![Four-panel small-multiples line chart tracking Go module migrations across web routers, logging, ORM/database, and UUID libraries](assets/images/reports/q42026/wrapped_migrations_go.png)
+
+*Figure 8: Go ecosystem tooling migrations (2010–2026).*
+
+- **How to read this chart:** Each panel compares Go module incumbents (slate grey) against challengers (red/blue) by declared `go.mod` count.
+
+**Interpretation:**
+In Go, `gin` (69) has crossed `gorilla/mux` (54) with `chi/v5` (33) climbing steadily, `gorm.io/gorm` (55) and `sqlx` (15) replaced the legacy `jinzhu/gorm` (5) path, and `google/uuid` (214) replaced `satori/uuid` (3). In logging, `logrus` (79) still holds a narrow lead, though `zap` (62) and `zerolog` (41) combined now exceed it.
+
+![Multi-year line chart showing median and mean unique direct packages declared per repository by snapshot year](assets/images/reports/q42026/wrapped_dependency_bloat.png)
+
+*Figure 9: Median and mean unique declared packages per repository by snapshot year.*
+
+- **How to read this chart:** The X-axis tracks snapshot years and the Y-axis tracks unique direct packages per repository. Comparing the median line against the mean line shows whether dependency growth is broad across all projects or driven by a heavy tail of dependency-dense repos.
+
+**Interpretation:**
+Median direct dependencies per repository climbed steadily from 3.0 in 2010 to 58.0 in 2026, while the mean reached 98.8. Because the mean sits 40.8 packages above the median, dependency bloat is both a broad ecosystem trend and heavily skewed by large JavaScript/TypeScript projects.
+
+### 3.6 Confirmatory Hypotheses: Questions & Answers (H1-H6)
+To separate real engineering patterns from random noise, we tested six common questions about codebase longevity. Each question below gives a plain **Yes** or **No** answer based on whether the data cleared our statistical threshold after correcting for testing six hypotheses at once ($p_{\text{adj}} < 0.05$). **Yes (Supported)** means the pattern is unlikely to be a fluke; **No (Null Retained)** means the data did not show enough evidence to rule out random chance. Full null/alternative hypotheses and test statistics are in the sidenotes.
+
+#### H1. Does AI-era code (2023-2026) turn over faster than pre-LLM code (2019-2022)?
+Yes, the 12,072 vs. 15,551 cohort comparison shows a real difference (effect -0.068, adjusted p < 0.0001) that is unlikely to be random chance.
+
+- **Check details:** Supported {% sidenote "h1-method" %}Result: Supported. Null hypothesis ($H_0$): Matched 12m source survival does not differ between 2019-2022 and 2023-2026 cohorts. Alternative hypothesis ($H_1$): A statistically significant difference exists. Method: Mann-Whitney U at matched cohort age $t = 12$ months (n = 12072 vs. 15551), Cliff's delta = -0.0683, Holm-Bonferroni adjusted $p_{\text{adj}} < 0.0001$.{% endsidenote %}
+
+#### H2. Do test suites and CI configs outlast application source code?
+Yes, the 1,496 vs. 1,496 cohort comparison shows a real difference (effect +0.076, adjusted p = 0.0364) that is unlikely to be random chance.
+
+- **Check details:** Supported {% sidenote "h2-method" %}Result: Supported. Null hypothesis ($H_0$): Within repositories, test/config_ci 12m survival equals source 12m survival. Alternative hypothesis ($H_1$): A statistically significant difference exists. Method: Wilcoxon signed-rank at matched cohort age $t = 12$ months (n = 1496 vs. 1496), Rank-biserial r = +0.0758, Holm-Bonferroni adjusted $p_{\text{adj}} = 0.0364$; median delta = +0.0000 (Wilcoxon tests signed rank sums of non-zero pairs, so a directional shift can be statistically significant even when tied zeros leave the median delta at 0.0000).{% endsidenote %}
+
+#### H3. Do repositories with larger contributor teams churn code faster?
+Yes, the 1,503 vs. 1,503 cohort comparison shows a real difference (effect -0.118, adjusted p < 0.0001) that is unlikely to be random chance.
+
+- **Check details:** Supported {% sidenote "h3-method" %}Result: Supported. Null hypothesis ($H_0$): Spearman rho = 0 between median monthly authors and 12m source survival. Alternative hypothesis ($H_1$): A statistically significant difference exists. Method: Spearman rho at matched cohort age $t = 12$ months (n = 1503 vs. 1503), Spearman rho = -0.1180, Holm-Bonferroni adjusted $p_{\text{adj}} < 0.0001$.{% endsidenote %}
+
+#### H4. Does code in large codebases (>=100k lines) survive longer than in small repos (<10k)?
+No, across 1,136 vs. 59 samples (effect +0.021, adjusted p = 0.7840), we didn't find strong enough proof to rule out random chance.
+
+- **Check details:** Null Retained {% sidenote "h4-method" %}Result: Null Retained. Null hypothesis ($H_0$): 12m source survival does not differ between Small (<10k) and Large/Monorepo (>=100k) repos. Alternative hypothesis ($H_1$): A statistically significant difference exists. Method: Mann-Whitney U at matched cohort age $t = 12$ months (n = 1136 vs. 59), Cliff's delta = +0.0211, Holm-Bonferroni adjusted $p_{\text{adj}} = 0.7840$.{% endsidenote %}
+
+#### H5. Do statically typed languages outlast dynamically typed languages?
+Yes, the 13,125 vs. 14,035 cohort comparison shows a real difference (effect +0.018, adjusted p < 0.0001) that is unlikely to be random chance.
+
+- **Check details:** Supported {% sidenote "h5-method" %}Result: Supported. Null hypothesis ($H_0$): 12m source survival is identical for statically typed and dynamically typed cohorts. Alternative hypothesis ($H_1$): A statistically significant difference exists. Method: Mann-Whitney U at matched cohort age $t = 12$ months (n = 13125 vs. 14035), Cliff's delta = +0.0181, Holm-Bonferroni adjusted $p_{\text{adj}} < 0.0001$.{% endsidenote %}
+
+#### H6. Does higher automated bot commit share correlate with lower source survival?
+No, across 1,503 vs. 1,503 samples (effect -0.056, adjusted p = 0.0602), we didn't find strong enough proof to rule out random chance.
+
+- **Check details:** Null Retained {% sidenote "h6-method" %}Result: Null Retained. Null hypothesis ($H_0$): Spearman rho = 0 between repo bot commit share and 12m source survival. Alternative hypothesis ($H_1$): A statistically significant difference exists. Method: Spearman rho at matched cohort age $t = 12$ months (n = 1503 vs. 1503), Spearman rho = -0.0559, Holm-Bonferroni adjusted $p_{\text{adj}} = 0.0602$.{% endsidenote %}
+
+![Horizontal diverging bar chart summarizing signed effect sizes and statistical support for hypotheses H1 through H6 at 12-month cohort age](assets/images/reports/q42026/wrapped_hypotheses_summary.png)
+
+*Figure 10: Standardized effect sizes and verdicts for H1-H6 at matched 12-month cohort age.*
+
+- **How to read this chart:** Each row is one hypothesis tagged with its bounded `[-1, +1]` effect-size metric (`[δ]`, `[r]`, `[ρ]`). Bars left of `0.00` indicate lower survival / faster churn; bars right of `0.00` indicate higher survival / longer-lived code. Blue bars are statistically supported ($p_{\text{adj}} < 0.05$); grey bars are not proven beyond chance.
+
+**Interpretation:**
+Four of the six hypotheses are supported: AI-era code turns over faster than pre-LLM code (`H1`), test/CI files outlast application source code (`H2`), larger contributor teams churn code faster (`H3`), and statically typed languages outlast dynamically typed ones (`H5`). Codebase size alone (`H4`) and automated bot share (`H6`) did not show statistically proven effects on 12-month survival.
+
+### 3.7 AI-Attributed Commit Telemetry & Workflow Shifts
+Using zero-blame commit-header telemetry (`ai_commits.parquet`), Figures 11 through 15 break down how AI-attributed commits grew, which agent families appear in public Git trailers, how commit hygiene shifts across Zero-AI, Low-AI, and High-AI repo-months, and which language ecosystems absorbed the most AI-written commits in 2026.
+
+![Monthly line chart showing share of commits with AI co-author trailers versus autonomous AI bot authors](assets/images/reports/q42026/wrapped_ai_adoption_surge.png)
+
+*Figure 11: Monthly share of commits with AI co-author trailers versus autonomous AI bot authors.*
+
+- **How to read this chart:** The X-axis tracks months chronologically, and the Y-axis shows the percentage of commits carrying AI co-author trailers or autonomous AI-agent author metadata.
+
+**Interpretation:**
+Observable AI-attributed commits climbed from near-zero in early 2025 to a 16.8% peak in October 2026 (ending at 14.0% AI co-authored + 0.6% autonomous AI bots in November 2026). Human+AI co-authoring dominates over fully autonomous bot accounts, showing that developers overwhelmingly keep a human in the loop when committing.
+
+![Horizontal bar chart showing observable share of AI coding agents across commit authors and trailers](assets/images/reports/q42026/wrapped_ai_agents_share.png)
+
+*Figure 12: Distribution of observable AI coding agents across commit authors and trailers.*
+
+- **How to read this chart:** The Y-axis lists observable AI agent families, and the X-axis / bar labels show their share of all AI-attributed commits.
+
+**Interpretation:**
+Claude accounts for 85.5% (255,603 commits) of all observable AI-attributed commits, followed by Copilot (5.4%) and Cursor (4.2%). Because silent IDE autocomplete leaves no Git trailer, this reflects agents that explicitly sign commits rather than total market share across all editors.
+
+![Multi-panel bar chart comparing commit burstiness, conventional commits, weekend commits, and revert rates across Zero-AI, Low-AI, and High-AI tiers](assets/images/reports/q42026/wrapped_ai_hygiene_comparison.png)
+
+*Figure 13: Burstiness, conventional commits, weekend commits, and explicit reverts by AI tier.*
+
+- **How to read this chart:** Each panel compares Zero-AI, Low-AI, and High-AI repo-months across four workflow metrics (X-axis = AI tier, Y-axis = metric rate/score).
+
+**Interpretation:**
+High-AI repo-months (>=10% AI commits) show nearly double the `<5m` burst commit rate (32.2% vs. 17.5%) and double the conventional commit rate (50.2% vs. 26.1%) of Zero-AI months, while explicit revert rates stay flat at 0.2%–0.3%. AI-heavy workflows land faster, more structured commits without triggering a spike in rollbacks.
+
+![Dumbbell chart comparing AI-attributed commit share in Pre-2018 versus 2023-2026 repositories across programming languages](assets/images/reports/q42026/wrapped_ai_by_language_era.png)
+
+*Figure 14: AI-attributed commit share in Pre-2018 versus 2023-2026 repositories by language.*
+
+- **How to read this chart:** The Y-axis lists programming languages and the X-axis compares AI-attributed commit share (%) between mature Pre-2018 repos and newer 2023-2026 repos.
+
+**Interpretation:**
+Across every language group, 2023–2026 repositories adopt AI coding workflows far faster than Pre-2018 repositories—led by Python (11.7% vs. 2.9%), Rust (10.9% vs. 6.0%), and TypeScript/JS (10.8% vs. 4.2%). Greenfield codebases face far less legacy inertia when adopting agentic tooling.
+
+![Horizontal bar chart ranking programming languages by total AI-attributed commits and ecosystem share in 2026](assets/images/reports/q42026/wrapped_ai_by_language_year.png)
+
+*Figure 15: Total AI-attributed commits and share by language ecosystem in 2026 (Dec-Nov).*
+
+- **How to read this chart:** The Y-axis ranks languages by AI-attributed commits in 2026, while the X-axis and labels show commit counts and ecosystem share.
+
+**Interpretation:**
+Rust led all ecosystems in total observable AI-written commits in 2026 with 86,584 commits (13.2% of Rust commits), ahead of Go (48,816; 10.8%) and TypeScript/JS (47,307; 12.0%). Combined with `H5` showing higher survival for statically typed code, strict compilers appear well-suited to catching AI-generated mistakes before merge.
+
+## 4. Discussion and Threats to Validity
+Both comparison windows end in November to avoid partial December data, so late-December release bursts roll over to the next annual edition. Dependency counts are read from explicit manifest files (`pyproject.toml`, `requirements*.txt`, `package.json`, `Cargo.toml`, `go.mod`) and exclude transitive lockfile trees. Finally, automated commits authored under ordinary human service accounts are not matched by the bot-identifier heuristics, and AI-commit telemetry only captures commits with explicit public AI trailers or agent author metadata.
+
+## 5. Conclusion and Open Data
+Across **1547 matched repositories**, this 2026 Wrapped report captures how open-source engineering shifted between 2025 and 2026—from language share and package adoption to bot automation (5.53% → 6.12%), size-tier code retention, and AI-attributed commit workflows.
+
+**Author Takeaways:**
+Taken together, the 2026 Wrapped data points to three practical shifts for engineering teams:
+
+1. **Expect faster code turnover, especially in new and large repos:** 2023–2026 AI-era cohorts turn over faster than pre-LLM code (`H1`), larger teams churn faster (`H3`), and 12-month retention dropped across every size tier in 2026 (including `Monorepo` retention falling from 91.7% to 52.5%). Investing in durable test suites and CI configs pays off because those layers outlast application code (`H2`).
+2. **Typed ecosystems and fast-feedback tooling win across every stack:** Static typing continues to outlast dynamic typing (`H5`), `Rust` and `TypeScript` gained share while `Rust` led all ecosystems in AI-written commits (13.2%), and challengers like `ruff`, `uv`, `fastapi`, `vite`, `vitest`, `playwright`, `zod`, `drizzle`, `axum`, `tracing`, and `gin` displaced slower or older incumbents across Python, JS/TS, Rust, and Go.
+3. **AI-assisted commits are mainstream, structured, and human-supervised:** Observable AI commits peaked at 16.8% in October 2026—overwhelmingly human+AI co-authored rather than autonomous bots—with double the conventional-commit discipline and no rise in revert rates (0.2%–0.3%). Meanwhile, direct dependency footprints continue to climb (median 58.0 packages), making dependency hygiene an ongoing priority for 2027.
+
+> Explore the 2026 dataset on [Zenodo](https://doi.org/10.5281/zenodo.25393776), inspect the methodology on [GitHub](https://github.com/Asifdotexe/theseus-dockyard), or follow next year's index at [sayyedasif.com](https://sayyedasif.com).
+
+### 5.1 Open Data & Methodology
+All underlying Parquet tables, schema documentation, and methodology notes are publicly archived so readers can inspect the data and run their own independent analyses:
+- **Zenodo Archive:** [https://doi.org/10.5281/zenodo.25393776](https://doi.org/10.5281/zenodo.25393776)
+- **Hugging Face Warehouse:** [AsifSayyed/theseus-warehouse](https://huggingface.co/datasets/AsifSayyed/theseus-warehouse)
+- **Methodology & Pipeline Docs:** [`Asifdotexe/theseus-dockyard`](https://github.com/Asifdotexe/theseus-dockyard)
+
+## References
+[1] A. Sayyed, "The Theseus Index Dataset (v2026.Q4)," Zenodo, 2026. Available at: https://doi.org/10.5281/zenodo.25393776.

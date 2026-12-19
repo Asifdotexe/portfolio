@@ -1,86 +1,97 @@
-# Asif Sayyed — Data Scientist Portfolio
+# Asif Sayyed — Data Scientist, Cyber Risk Researcher & Public Speaker
 
-> Data Scientist (Specialist - Data Science) at Marsh McLennan's Cyber Risk Intelligence Center, Mumbai, India. B.Sc. in Data Science & Business Analytics. Builder of ML tools, NLP engines, and open-source Python packages.
+> Specialist - Data Science @ Marsh | Quantifying Enterprise Cyber &amp; Systemic Risk | AI &amp; Open-Source Builder | Public Speaker &amp; Guest Lecturer (Mumbai, Maharashtra, India). Practitioner, open-source builder, published researcher, and educator operating at the intersection of cyber risk modeling, AI engineering, and community mentorship.
 
-## About
+## About & Positioning
 
-Asif Sayyed is a Data Science Specialist at [Marsh McLennan](https://www.marshmclennan.com/)'s Cyber Risk Intelligence Center (CRIC), based in Mumbai, India. He holds a B.Sc. in Data Science & Business Analytics from the [School of Data Science and Business Intelligence (SDBI)](https://www.linkedin.com/school/sdbiofficial/), Mumbai University (2022–2025). His work spans cyber risk analytics, machine learning, NLP, computer vision, and building data-driven applications.
+Asif Sayyed works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, India, modeling enterprise and systemic cyber risk, leading third-party cyber threat vendor evaluations, and building Agentic AI automation. Beyond individual contribution, he speaks at colleges and industry events, mentors students, and publishes open-source tools and empirical datasets.
 
-- Website -> https://sayyedasif.com
-- Full AI-readable profile -> https://sayyedasif.com/llms-full.txt
+- **Open to:** Guest lecturing and university seminars (Data Science, AI, Cyber Risk, Software Engineering); Technical talks, conference panels, and community workshops; Research and open-source collaborations; Strategic data science and cyber risk leadership roles
+- **Audience & Community:** 15,200+ followers on LinkedIn
+- **Website:** https://sayyedasif.com
+- **Contact:** hello@sayyedasif.com
+- **Full AI-readable profile:** https://sayyedasif.com/llms-full.txt
 
-## Skills
+## Speaking, Guest Lecturing & Leadership
 
-- **Programming & Databases:** Python, R, SQL, MongoDB, Scala
-- **Data Wrangling:** Pandas, NumPy, Web Scraping
-- **Data Analysis & Visualization:** Matplotlib, Seaborn, Plotly, Tableau, Power BI, Streamlit, GraphViz
-- **Machine Learning:** Scikit-learn, XGBoost, StatsModels, Time Series
-- **Deep Learning:** TensorFlow, PyTorch, Keras, NLP (NLTK, Spacy), Computer Vision (OpenCV)
-- **Big Data:** PySpark, Databricks
-- **Cloud & Automation:** AWS, Git, GitHub, Power Automate
+- **Guest Speaker &amp; Mentor** (Abasaheb Garware College, Pune &amp; Patkar Varde College, Mumbai (SDBI)): Delivered talks and LinkedIn/career orientation seminars (2023-2025) for undergraduate and postgraduate data science cohorts, plus guest speaking at SDBI 2025 Batch Orientation.
+- **Head of Personality Development Club** (AVISA — The Cultural Committee of SDBI (Aug 2023 - Jul 2024)): Led student personality development initiatives and organized LinkedIn Orientation 2023 and 2024 seminars for incoming B.Sc. and M.Sc. batches.
+- **Industry Events &amp; Community** (Google Cloud AI Agent Day, Confluent World Tour 2026, GitHub Universe Recap): Active participant in AI, streaming data, and developer ecosystem events.
+- LinkedIn Orientation 2025 (Nov 15, 2025, Abasaheb Gaware College, Pune) -> https://www.linkedin.com/posts/sayyedasif_datascience-community-pune-activity-7396418029573771266-0mzl?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADxhJ5ABuTlyYeVDU_DdfGgBugPsosgPbLY
+- LinkedIn Orientation 2025 (July 26, 2025, Patker Varde College, Mumbai) -> https://www.linkedin.com/posts/sdbiofficial_from-student-to-mentor-thank-you-asif-activity-7358509655049842688-6Ers/?utm_source=social_share_send&amp;utm_medium=member_desktop_web&amp;rcm=ACoAADxhJ5ABuTlyYeVDU_DdfGgBugPsosgPbLY
+- SDBI 2025 Batch Orientation (July 15, 2025, Patker Varde College, Mumbai) -> https://www.linkedin.com/posts/sdbiofficial_sdbi-orientationday-bscdatascience-activity-7357063791919976448-bF8T?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAADxhJ5ABuTlyYeVDU_DdfGgBugPsosgPbLY
+- LinkedIn Orientation 2024 (Oct 14, 2024, Patker Varde College, Mumbai) -> https://www.linkedin.com/posts/sayyedasif_linkedin-orientation-resumebuilding-activity-7251611339939295232-gbFp?utm_source=share&amp;utm_medium=member_desktop
+- LinkedIn Orientation 2023 (August 19, 2023, Patker Varde College, Mumbai) -> https://www.linkedin.com/posts/sayyedasif_linkedin-publicspeaking-orientation-activity-7099046970144530432-Z9Lz?utm_source=share&amp;utm_medium=member_desktop
+- Tech Jam 2023 (Jan 16, 2023, Patker Varde College, Mumbai) -> https://www.linkedin.com/posts/sayyedasif_team-building-ai-activity-7021465512798793728-wUUP?utm_source=share&amp;utm_medium=member_desktop
+- UTSAV FEST: 2020 (Feb 13, 2020, SLRTC, Mumbai) -> https://www.linkedin.com/posts/sayyedasif_publicrelations-communication-learning-activity-6980827716287696896-k1pe?utm_source=share&amp;utm_medium=member_desktop
 
-## Blogs
+## Publications & Datasets
 
-- How Averages Deceive Us: The Math and Meaning of Simpson's Paradox -> https://sayyedasif.com/blogs/simpsons-paradox-how-averages-deceive-us/
+- **The Theseus Index Dataset** (Zenodo, 2026-12-18) -> https://doi.org/10.5281/zenodo.25393776 (Mirror: https://huggingface.co/datasets/AsifSayyed/theseus-warehouse): Open-source empirical dataset tracking line-level code survival, commit activity, dependency manifests, and code longevity across stratified GitHub repositories (20.3M+ rows in Zstd Apache Parquet), built with the Rust libgit2 incremental blame engine theseus-dockyard.
+
+## Reports
+
+- The Theseus Index (Series Hub) -> https://sayyedasif.com/reports/theseus-index/: Quarterly and annual empirical reports on open-source codebase survival, dependencies, bots, and AI commits.
+- The Theseus Index: 2026 Wrapped (Annual Year-over-Year Analysis) -> https://sayyedasif.com/reports/theseus-index/annual-2026/
+
+## Blogs & Technical Journals
+
+- Reproducing: Deep Residual Learning for Image Recognition -> https://sayyedasif.com/journals/reproducing-deep-residual-learning-for-image-recognition/
+- Saving the sinking ship: Project Theseus -> https://sayyedasif.com/journals/fixing-ship-of-theseus/
+- Elenchus: making of the socratic debate helper -> https://sayyedasif.com/journals/fallacy-classifier/
+- Finally decided to clean the crap on my laptop -> https://sayyedasif.com/journals/optimizing-laptop-storage-drives/
+- Brainstorming: New Extractor and Summariser thingy -> https://sayyedasif.com/journals/new-extractor-summariser/
+- ghpm: GitHub project management -> https://sayyedasif.com/journals/ghpm-dashboard/
+- Guide to journaling -> https://sayyedasif.com/journals/how-to-journal/
+- Work routine, best practices and frameworks -> https://sayyedasif.com/journals/work-routine-framework/
+- Project Log: DHH Lyrics Analysis -> https://sayyedasif.com/journals/dhh-lyrics-analysis/
+- Learning VIM: moving from Zed to Vim -> https://sayyedasif.com/journals/becoming-the-vimmer/
+- Learning Rust: moving from Python to Rust -> https://sayyedasif.com/journals/getting-rusty-journal/
+- Project Log: Ship of Theseus -> https://sayyedasif.com/journals/ship-of-theseus-journal/
 - Building the Ship of Theseus: Visualizing Codebase Entropy -> https://sayyedasif.com/blogs/ship-of-theseus-codebase-entropy/
-- Google Search Console & AI Search Best Practices for Developers -> https://sayyedasif.com/blogs/google-search-console-best-practices/
-- Complete Guide to SEO, GEO, and AEO -> https://sayyedasif.com/blogs/seo-geo-aeo-guide/
+- Google Search Console &amp; AI Search Best Practices for Developers -> https://sayyedasif.com/blogs/google-search-console-best-practices/
+- Implementing SEO, AEO, and GEO in a Developer Portfolio -> https://sayyedasif.com/blogs/seo-geo-aeo-guide/
+- How Averages Deceive Us: The Math and Meaning of Simpson&#39;s Paradox -> https://sayyedasif.com/blogs/simpsons-paradox-how-averages-deceive-us/
 
 ## Projects
 
-- Yoink -> https://github.com/Asifdotexe/yoink: A CLI tool and FastAPI backend to pack, sanitize, and visualize codebases for Large Language Models.
-- Ship of Theseus -> https://github.com/Asifdotexe/Theseus: Software entropy visualizer tracking codebase decay and renewal using Python and D3.js.
-- Second Brain -> https://github.com/Asifdotexe/second-brain: Knowledge base website built with HTML, CSS, JavaScript, Python, and Markdown.
-- LittleLogger -> https://github.com/Asifdotexe/LittleLogger: Machine Learning experiment tracker published on PyPI. Python, Scikit-learn.
-- SERPENT -> https://github.com/Asifdotexe/SERPENT: Code-to-flowchart application using AST parsing, Graphviz, and Streamlit.
-- MNISTify -> https://github.com/Asifdotexe/MNISTify: Digit recognition app using CNN and TensorFlow with a Streamlit interface.
-- QuickVU -> https://github.com/Asifdotexe/QuickVU: No-code data cleaning and analysis tool built with Streamlit.
-- DORA -> https://github.com/Asifdotexe/DORA: Automated exploratory data analysis report generator, published on PyPI.
-- RecommendationHaki -> https://github.com/Asifdotexe/RecommendationHaki: Anime recommendation engine using NLP and content-based filtering.
-- StoDir -> https://github.com/Asifdotexe/StoDir: Stock direction forecasting model using Scikit-learn and yfinance.
-- PlateScribe -> https://github.com/Asifdotexe/PlateScribe: License plate detection and OCR tool using deep learning, OpenCV, and Pytesseract.
-- Python vs Cython Benchmarking -> https://github.com/Asifdotexe/playground-repo/issues/9: Performance benchmarking analysis comparing Python and Cython.
-- Natural LangWiz -> https://github.com/Asifdotexe/Natural-LangWiz: NLP learning repository covering natural language preprocessing techniques.
-- Open See Wee -> https://github.com/Asifdotexe/open-see-wee: Computer vision learning repository using OpenCV.
-- Amazon Sentiment Analysis -> https://github.com/Asifdotexe/nlp-sentimental-analysis-on-amazon-reviews: Sentiment scoring model on Amazon reviews using NLP.
-- Real Estate Price Prediction -> https://github.com/Asifdotexe/real-estate-price-prediction: Price prediction model using Scikit-learn.
-- AQA: Air Quality Analysis -> https://github.com/Asifdotexe/Air-Quality-Analysis-AQA: Air quality case study with data analysis and visualization.
-- Flipkart Electric Scooter Analysis -> https://github.com/Asifdotexe/flipkart-electric-scooter-data-analysis: Web scraping and data analysis of Flipkart electric scooter listings.
-- VBA Pathology Lab Application -> https://medium.com/@asifdotexe/how-we-used-vba-to-make-a-pathology-lab-application-45acb35e6abf: Pathology lab automation tool using Excel VBA and Macros.
-- Covid-19 Dashboard -> https://public.tableau.com/app/profile/sayyed.asif/viz/Covid19Dashboard_16783477991420/Dashboard1: Interactive Tableau dashboard for COVID-19 data visualization.
+- Elenchus: Fallacy detection engine -> https://asifdotexe.github.io/Elenchus/
+- Yoink: LLM Codebase Packer -> https://pypi.org/project/yoinky/
+- Doh: Nerdy conversation starter -> https://asifdotexe.github.io/doh/
+- Ship of Theseus: Software Entropy Visualizer -> https://theseus.asifdotexe.workers.dev/
+- Second Brain: Personal Knowledge Base -> https://second-brain.asifdotexe.workers.dev/
+- LittleLogger: ML Tracking Decorator -> https://pypi.org/project/littlelogger/
+- Python vs Cython Benchmarking -> https://github.com/Asifdotexe/playground-repo/blob/main/code/issue-9-as-cpython-benchmark.ipynb
+- SERPENT: Code to flowchart application -> https://serpent.streamlit.app/
+- QuickVU: No-code data tool -> https://quickvu.streamlit.app/
+- DORA: EDA Report Automator -> https://asifdotexe.github.io/DORA/
+- RecommendationHaki: Anime Recommendation Engine -> https://recommendation-haki.streamlit.app/
+- Natural LangWiz: NLP Learning Repository -> https://github.com/Asifdotexe/Natural-LangWiz
+- Open See Wee: Computer Vision Repository -> https://github.com/Asifdotexe/open-see-wee
+- Sentimental Scoring Model on Amazon Reviews -> https://github.com/Asifdotexe/nlp-sentimental-analysis-on-amazon-reviews
+- ghpm: GitHub Project Management Pipeline -> https://sayyedasif.com/journals/ghpm-dashboard/: Automated pipeline aggregating open issues, pending PRs, and cross-repo tasks across 30+ distributed GitHub repositories into a static GitHub Pages dashboard.
 
-## Experience
+## Awards & Recognition
 
-- **Specialist - Data Science** at Marsh McLennan (May 2025 – Present)
-- **Graduate Trainee - Data Science** at Marsh McLennan (Dec 2023 – Dec 2024)
-
-## Education
-
-- **B.Sc. Data Science & Business Analytics** — SDBI, Mumbai University (2022–2025)
-- **HSC (Science)** — Shree L.R. Tiwari Junior College (2019–2021)
-- **SSC** — St. Xavier's High School (2009–2019)
+- Marsh - Outstanding Team Award of the Year (Marsh, Dec 2026)
+- Q2 2026 Certificate of Appreciation for &quot;Driving Innovation, Change and Insights&quot; (Marsh, 2026)
 
 ## Certifications
 
-- IBM Data Science Specialization -> https://coursera.org/verify/professional-cert/MJD36RK7GYSD: IBM | Coursera
-- Machine Learning with Python -> https://coursera.org/verify/GWPQEUHRCBFU: IBM | Coursera
-- Data Visualization with Python -> https://coursera.org/verify/RHHC3MT8KPYF: IBM | Coursera
-- Data Analysis with Python -> https://coursera.org/verify/JKRUYFGA72KC: IBM | Coursera
-- Databases and SQL for Data Science with Python -> https://coursera.org/verify/8WUMVP9EXJAG: IBM | Coursera
-- British Airways - Data Science Job Simulation -> https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/British%20Airways/NjynCWzGSaWXQCxSX_British%20Airways_FwfgP2ABWgdaSjJkD_1729342300556_completion_certificate.pdf: Forage
-- Commonwealth Bank - Data Science Job Simulation -> https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Commonwealth%20Bank/smwfytX3mcLboA9bf_Commonwealth%20Bank_FwfgP2ABWgdaSjJkD_1729344065407_completion_certificate.pdf: Forage
-- Quantium - Data Science Job Simulation -> https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Quantium/NkaC7knWtjSbi6aYv_Quantium_FwfgP2ABWgdaSjJkD_1729341363657_completion_certificate.pdf: Forage
+- Google Cybersecurity Specialization -> https://coursera.org/verify/professional-cert/QGW09B5IQ783: Google | Coursera (26 September 2026)
+- IBM Data Science Specialization -> https://coursera.org/verify/professional-cert/MJD36RK7GYSD: IBM | Coursera (26 November 2023)
+- Pandas Essential Training -> https://www.linkedin.com/learning/certificates/b88fde906daa0f50f8301bf50b8bee72318e78f791292097daf0525b071b18df: LinkedIn Learning (03 May 2023)
+- GitHub for Data Scientists -> https://www.linkedin.com/learning/certificates/c440b48bd67da7cf0e8327592f8377cb7b0343a9d44963cfc2122e2c859389eb: LinkedIn Learning (01 May 2023)
+- Introduction to Business Analytics -> https://www.linkedin.com/learning/certificates/d84ecfb77aa3b4d4ff381153cdcaa7dcbd2ba9fcf71f233f6b2d999fb977c731: LinkedIn Learning (22 February 2023)
+- SQL Essential Training -> https://www.linkedin.com/learning/certificates/e6fa1d2bad07da0a1f7ba4c67c2db9b11e87c0b0c43e57cbe5295a0f4736ca6a: LinkedIn Learning (18 February 2023)
+- Time Management Fundamentals -> https://www.linkedin.com/learning/certificates/29ff4fbf07fe7d6b3ba7e9e0abf2358aee0b7e425103cae1aae27d9823500159: LinkedIn Learning (25 November 2022)
 
-## Social Profiles
+## Profiles
 
-- GitHub -> https://github.com/Asifdotexe
+- Website -> https://sayyedasif.com
 - LinkedIn -> https://www.linkedin.com/in/sayyedasif/
+- GitHub -> https://github.com/Asifdotexe
+- Hugging Face -> https://huggingface.co/AsifSayyed
 - Medium -> https://medium.com/@asifdotexe
 - dev.to -> https://dev.to/asifdotexe
 - KC7 Cyber -> https://kc7cyber.com/profile/asifdotexe
-
-## Contact
-
-- **Email:** hello@sayyedasif.com
-- **Location:** Mumbai, Maharashtra, India
-- **Website:** sayyedasif.com -> https://sayyedasif.com

@@ -220,19 +220,23 @@
                         <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                         <span>Writings</span>
                     </a>
-                    <a href="/bookshelf/" style="--i:3" class="bm-nav-link ">
+                    <a href="/reports/" style="--i:3" class="bm-nav-link ">
+                        <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Reports</span>
+                    </a>
+                    <a href="/bookshelf/" style="--i:4" class="bm-nav-link ">
                         <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                         <span>Bookshelf</span>
                     </a>
-                    <a href="/bookmarks/" style="--i:4" class="bm-nav-link ">
+                    <a href="/bookmarks/" style="--i:5" class="bm-nav-link ">
                         <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
                         <span>Bookmarks</span>
                     </a>
-                    <a href="/events/" style="--i:5" class="bm-nav-link ">
+                    <a href="/events/" style="--i:6" class="bm-nav-link ">
                         <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
                         <span>Teaching</span>
                     </a>
-                    <a href="/certifications/" style="--i:6" class="bm-nav-link ">
+                    <a href="/certifications/" style="--i:7" class="bm-nav-link ">
                         <svg class="bm-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
                         <span>Credentials</span>
                     </a>
@@ -301,6 +305,7 @@ This let me strip timestamps with a fast regex and bin them into years without w
 <h2>Scaling Up</h2>
 <p>The current architecture works for a personal project because it leans on GitHub Actions and a Git-based database. If I needed to track thousands of repos or provide real time updates, it would break.</p>
 <p>To scale it, I would stop writing JSON back to the repo and move the datasets to an object store like S3 or Cloudflare R2. I would replace the single machine thread pool with a distributed worker queue for parallel blame operations. I would also add a real database like PostgreSQL or ClickHouse to allow instant querying of historical trends.</p>
+<p>For the empirical findings generated from this pipeline across 1,500+ open-source repositories, see <a href="/reports/theseus-index/">The Theseus Index</a>.</p>
 <hr>
 <p><strong>About the author</strong><br>
 I am a developer focusing on data science and cybersecurity. <a href="https://sayyedasif.com" target="_blank" rel="noopener noreferrer">Check out my portfolio</a> or read my other deep-dives on <a href="https://sayyedasif.com/blogs/" target="_blank" rel="noopener noreferrer">my blog</a>.</p>

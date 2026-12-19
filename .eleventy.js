@@ -11,8 +11,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy("robots.txt");
-  eleventyConfig.addPassthroughCopy("llms.txt");
-  eleventyConfig.addPassthroughCopy("llms-full.txt");
 
   // Resolve relative/notes_assets image paths in migrated journals and blogs
   function resolveAssetSrc(rawSrc, fileSlug) {
@@ -159,6 +157,33 @@ module.exports = function(eleventyConfig) {
     });
   });
 
+  // Self-published Reports collection sorted newest-first
+  eleventyConfig.addCollection("reports", function(collectionApi) {
+    return collectionApi.getFilteredByGlob(["reports/*.md", "reports/**/*.md"]).sort(function(a, b) {
+      const da = a.data?.date ? new Date(a.data.date) : a.date;
+      const db = b.data?.date ? new Date(b.data.date) : b.date;
+      return db - da;
+    });
+  });
+
+  // Standalone Reports (excluding series nested under subdirectories like theseus-index/)
+  eleventyConfig.addCollection("standaloneReports", function(collectionApi) {
+    return collectionApi.getFilteredByGlob("reports/*.md").sort(function(a, b) {
+      const da = a.data?.date ? new Date(a.data.date) : a.date;
+      const db = b.data?.date ? new Date(b.data.date) : b.date;
+      return db - da;
+    });
+  });
+
+  // The Theseus Index editions sorted newest-first
+  eleventyConfig.addCollection("theseusIndex", function(collectionApi) {
+    return collectionApi.getFilteredByGlob("reports/theseus-index/*.md").sort(function(a, b) {
+      const da = a.data?.date ? new Date(a.data.date) : a.date;
+      const db = b.data?.date ? new Date(b.data.date) : b.date;
+      return db - da;
+    });
+  });
+
   // Unified Writings collection (blogs + journals) sorted newest-first
   eleventyConfig.addCollection("writings", function(collectionApi) {
     return collectionApi.getFilteredByGlob(["blogs/*.md", "journals/*.md"]).sort(function(a, b) {
@@ -174,6 +199,19 @@ module.exports = function(eleventyConfig) {
     for (const item of collectionApi.getFilteredByGlob(["blogs/*.md", "journals/*.md"])) {
       for (const tag of item.data?.tags || []) {
         if (tag !== "blogs" && tag !== "journals") {
+          tagSet.add(tag);
+        }
+      }
+    }
+    return [...tagSet].sort((a, b) => a.localeCompare(b));
+  });
+
+  // Unique sorted list of topic tags across reports
+  eleventyConfig.addCollection("reportTagList", function(collectionApi) {
+    const tagSet = new Set();
+    for (const item of collectionApi.getFilteredByGlob(["reports/*.md", "reports/**/*.md"])) {
+      for (const tag of item.data?.tags || []) {
+        if (tag !== "reports" && tag !== "theseus-index") {
           tagSet.add(tag);
         }
       }

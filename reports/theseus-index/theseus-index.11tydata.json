@@ -1,0 +1,8 @@
+{
+  "layout": "journal.njk",
+  "permalink": "/reports/theseus-index/{{ page.fileSlug }}/",
+  "tags": ["reports"],
+  "backLabel": "The Theseus Index",
+  "backUrl": "/reports/theseus-index/",
+  "schemaType": "Report"
+}

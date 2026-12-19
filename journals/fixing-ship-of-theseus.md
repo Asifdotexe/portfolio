@@ -260,3 +260,7 @@ Even if you understood nothing from this blog, at least takeaway these four syst
 - **Read the foundational literature:** Spending two hours reading *Pro Git* saved tens of hours of wasteful CPU cycles. Understand your tools at the data structure level.
 
 That's all from me, the ship was saved (Checkout [version 2.0.0](https://github.com/Asifdotexe/Theseus/releases/tag/v2.0.0)), Peace out!
+
+---
+
+*Related: Explore the empirical reports produced by this pipeline in [The Theseus Index](/reports/theseus-index/).*
