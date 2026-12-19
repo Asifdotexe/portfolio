@@ -1,0 +1,129 @@
+---
+layout: base.njk
+title: The Theseus Index
+description: "Quarterly and annual reports on how open-source codebases change over time: code survival, dependencies, bots, and AI commits."
+permalink: /reports/theseus-index/
+---
+
+<section class="bm-hero">
+    <div style="margin-bottom: 2rem;">
+        <a href="/reports/" class="bm-back-btn">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.8,7.4H4.6L7.9,4c0.2-0.2,0.2-0.5,0-0.7s-0.5-0.2-0.7,0L3,7.5c0,0-0.1,0.1-0.1,0.2 c-0.1,0.1-0.1,0.3,0,0.4C2.9,8.1,3,8.2,3,8.2l4.2,4.2c0.1,0.1,0.2,0.1,0.4,0.1s0.3,0,0.4-0.1c0.2-0.2,0.2-0.5,0-0.7L4.6,8.4h7.3 c0.3,0,0.5-0.2,0.5-0.5S12.1,7.4,11.8,7.4z"/></svg>
+            <span>All reports</span>
+        </a>
+    </div>
+    <h1 class="bm-hero-h1">
+        The <span class="bm-serif-i bm-blue">Theseus</span> Index
+    </h1>
+    <div class="bm-prose-stack">
+        <p>I publish quarterly and annual reports here on how open-source repositories change over time. Each edition tracks 12-month code survival, language shifts, dependency growth, bot commits, and AI-assisted changes.</p>
+        <p>
+            The data comes from <a href="https://github.com/Asifdotexe/Theseus" target="_blank" rel="noopener noreferrer">Project Theseus</a>,
+            <a href="https://github.com/Asifdotexe/theseus-dockyard" target="_blank" rel="noopener noreferrer">theseus-dockyard</a>, and the public
+            <a href="https://huggingface.co/datasets/AsifSayyed/theseus-warehouse" target="_blank" rel="noopener noreferrer">theseus-warehouse</a> dataset.
+        </p>
+    </div>
+</section>
+
+<section class="bm-section bm-section--compact" data-reveal>
+    <div class="bm-section-head">
+        <h2 class="bm-section-title">Published editions</h2>
+    </div>
+    {% if collections.theseusIndex.length > 0 %}
+    <div class="bm-archive">
+        {% set currentYear = "" %}
+        {% for report in collections.theseusIndex %}
+            {% set reportDate = report.data.date if report.data.date else report.date %}
+            {% set reportYear = reportDate | yearOf %}
+            {% if reportYear != currentYear %}
+                {% if currentYear != "" %}
+                    </div>
+                </div>
+                {% endif %}
+                {% set currentYear = reportYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <div class="bm-entry-row">
+                            <a href="{{ report.data.pdf_url if report.data.external_only and report.data.pdf_url else report.url }}" {% if report.data.external_only and report.data.pdf_url %}target="_blank" rel="noopener noreferrer"{% endif %} class="bm-entry-title">{{ report.data.title }}</a>
+                            <div class="bm-entry-meta">
+                                {% if report.data.pdf_url %}
+                                <a href="{{ report.data.pdf_url }}" target="_blank" rel="noopener noreferrer" class="bm-tag-pill bm-tag-pill--gray">PDF &nearr;</a>
+                                {% endif %}
+                                <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
+                                {%- set shownReportTag = false %}
+                                {%- for tag in report.data.tags %}
+                                {%- if tag != "reports" and tag != "theseus-index" and not shownReportTag %}
+                                {%- set shownReportTag = true %}
+                                <a href="/reports/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
+                                {%- endif %}
+                                {%- endfor %}
+                            </div>
+                        </div>
+        {% endfor %}
+        {% if currentYear != "" %}
+                    </div>
+                </div>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="bm-prose-stack">
+        <p>No editions are published here yet.</p>
+    </div>
+    {% endif %}
+</section>
+
+<section class="bm-section bm-section--compact" data-reveal>
+    <div class="bm-section-head">
+        <h2 class="bm-section-title">Engineering &amp; build notes</h2>
+    </div>
+    <div class="bm-archive">
+        <div class="bm-year-block">
+            <div class="bm-year-col">2026</div>
+            <div class="bm-entries-col">
+                <div class="bm-entry-row">
+                    <a href="/blogs/ship-of-theseus-codebase-entropy/" class="bm-entry-title">Building the Ship of Theseus: Visualizing Codebase Entropy</a>
+                    <div class="bm-entry-meta">
+                        <span class="bm-entry-date">25/06</span>
+                        <a href="/blogs/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
+                    </div>
+                </div>
+                <div class="bm-entry-row">
+                    <a href="/journals/fixing-ship-of-theseus/" class="bm-entry-title">Saving the sinking ship: Project Theseus</a>
+                    <div class="bm-entry-meta">
+                        <span class="bm-entry-date">26/10</span>
+                        <a href="/blogs/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
+                    </div>
+                </div>
+                <div class="bm-entry-row">
+                    <a href="/journals/ship-of-theseus-journal/" class="bm-entry-title">Project Log: Ship of Theseus</a>
+                    <div class="bm-entry-meta">
+                        <span class="bm-entry-date">26/07</span>
+                        <a href="/blogs/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "The Theseus Index",
+    "description": {{ description | dump | safe }},
+    "url": "{{ site.url }}/reports/theseus-index/",
+    "author": {
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "{{ site.author }}"
+    },
+    "isPartOf": {
+        "@type": "WebSite",
+        "name": "{{ site.name }}",
+        "url": "{{ site.url }}/"
+    }
+}
+</script>

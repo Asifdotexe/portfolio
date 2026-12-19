@@ -75,6 +75,8 @@ The current architecture works for a personal project because it leans on GitHub
 
 To scale it, I would stop writing JSON back to the repo and move the datasets to an object store like S3 or Cloudflare R2. I would replace the single machine thread pool with a distributed worker queue for parallel blame operations. I would also add a real database like PostgreSQL or ClickHouse to allow instant querying of historical trends.
 
+For the empirical findings generated from this pipeline across 1,500+ open-source repositories, see [The Theseus Index](/reports/theseus-index/).
+
 ---
 
 **About the author**  

@@ -5,8 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         {% set pageTitle = title ~ " | " ~ site.name if (title and title != "Home") else site.title %}
-        {% set pageDescription = description or subtitle or site.description %}
-        {% set ogSubtitle = description or subtitle or "" %}
+        {% set pageDescription = description or excerpt or subtitle or site.description %}
+        {% set ogSubtitle = description or excerpt or subtitle or "" %}
         {% set pageImage = image or (page.url | ogImage(title, ogSubtitle, tags, layout)) %}
         {% if pageImage and not (pageImage.startsWith('http://') or pageImage.startsWith('https://')) %}
             {% set pageImageUrl = site.url ~ pageImage %}

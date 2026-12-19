@@ -15,10 +15,27 @@ permalink: /reports/
 </section>
 
 <section class="bm-section bm-section--compact" data-reveal>
-    {% if collections.reports.length > 0 %}
+    {% if collections.theseusIndex.length > 0 or collections.standaloneReports.length > 0 %}
     <div class="bm-archive">
+        {% if collections.theseusIndex.length > 0 %}
+            {% set latestTheseus = collections.theseusIndex[0] %}
+            {% set latestDate = latestTheseus.data.date if latestTheseus.data.date else latestTheseus.date %}
+            <div class="bm-year-block">
+                <div class="bm-year-col">Series</div>
+                <div class="bm-entries-col">
+                    <div class="bm-entry-row">
+                        <a href="/reports/theseus-index/" class="bm-entry-title">The Theseus Index: Longitudinal Codebase Survival &amp; Entropy Reports</a>
+                        <div class="bm-entry-meta">
+                            <span class="bm-entry-date">{{ collections.theseusIndex.length }} {% if collections.theseusIndex.length == 1 %}edition{% else %}editions{% endif %}</span>
+                            <a href="/reports/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
         {% set currentYear = "" %}
-        {% for report in collections.reports %}
+        {% for report in collections.standaloneReports %}
             {% set reportDate = report.data.date if report.data.date else report.date %}
             {% set reportYear = reportDate | yearOf %}
             {% if reportYear != currentYear %}
@@ -40,7 +57,7 @@ permalink: /reports/
                                 <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
                                 {%- set shownReportTag = false %}
                                 {%- for tag in report.data.tags %}
-                                {%- if tag != "reports" and not shownReportTag %}
+                                {%- if tag != "reports" and tag != "theseus-index" and not shownReportTag %}
                                 {%- set shownReportTag = true %}
                                 <a href="/reports/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
                                 {%- endif %}

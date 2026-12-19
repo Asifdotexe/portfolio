@@ -249,3 +249,7 @@ I identified thread-safety constraints with `libgit2` (specifically, sharing a `
 
 **Why did I choose to do that:**
 The user correctly identified the need for a "Resume Run" mode in case of failure or monthly increments. Rather than duplicating pipelines, I migrated the old dataset structures to match the new architecture. This allows the Rust engine's incremental saving (`_state.json`) to act as a resume system. Fixing Pylint reduces noise in the CI checks, and the docstring updates document the behavior that was already implemented in the pipeline.
+
+---
+
+*Related: See the longitudinal findings from this system in [The Theseus Index](/reports/theseus-index/).*

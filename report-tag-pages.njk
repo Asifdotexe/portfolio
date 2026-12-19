@@ -57,7 +57,7 @@ eleventyComputed:
                                 <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
                                 {%- set shownReportTag = false %}
                                 {%- for t in report.data.tags %}
-                                {%- if t != "reports" and not shownReportTag %}
+                                {%- if t != "reports" and t != "theseus-index" and not shownReportTag %}
                                 {%- set shownReportTag = true %}
                                 <a href="/reports/tags/{{ t | slugify }}/" class="bm-tag-pill" style="{{ t | tagStyle }}">{{ t }}</a>
                                 {%- endif %}

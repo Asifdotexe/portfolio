@@ -305,6 +305,7 @@ This let me strip timestamps with a fast regex and bin them into years without w
 <h2>Scaling Up</h2>
 <p>The current architecture works for a personal project because it leans on GitHub Actions and a Git-based database. If I needed to track thousands of repos or provide real time updates, it would break.</p>
 <p>To scale it, I would stop writing JSON back to the repo and move the datasets to an object store like S3 or Cloudflare R2. I would replace the single machine thread pool with a distributed worker queue for parallel blame operations. I would also add a real database like PostgreSQL or ClickHouse to allow instant querying of historical trends.</p>
+<p>For the empirical findings generated from this pipeline across 1,500+ open-source repositories, see <a href="/reports/theseus-index/">The Theseus Index</a>.</p>
 <hr>
 <p><strong>About the author</strong><br>
 I am a developer focusing on data science and cybersecurity. <a href="https://sayyedasif.com" target="_blank" rel="noopener noreferrer">Check out my portfolio</a> or read my other deep-dives on <a href="https://sayyedasif.com/blogs/" target="_blank" rel="noopener noreferrer">my blog</a>.</p>

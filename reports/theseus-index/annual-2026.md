@@ -3,7 +3,9 @@ layout: post
 title: "The Theseus Index: 2026 Wrapped (Annual Year-over-Year Analysis)"
 author: Asif Sayyed
 date: 2026-12-19
+description: "Year-end comparative survival, dependency, and automation analysis across 1547 matched open-source repositories over equal 12-month windows (2025 vs. 2026)."
 excerpt: "Year-end comparative survival, dependency, and automation analysis across 1547 matched open-source repositories over equal 12-month windows (2025 vs. 2026)."
+image: /assets/images/reports/report-annual.webp
 tags:
   - yearly
   - theseus

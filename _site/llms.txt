@@ -19,6 +19,11 @@ Asif Sayyed is a Data Science Specialist at [Marsh McLennan](https://www.marshmc
 - **Big Data:** PySpark, Databricks
 - **Cloud & Automation:** AWS, Git, GitHub, Power Automate
 
+## Reports
+
+- The Theseus Index -> https://sayyedasif.com/reports/theseus-index/: Longitudinal empirical reports tracking open-source codebase survival, dependency bloat, bot maintenance, and AI-attributed commit telemetry.
+- The Theseus Index: 2026 Wrapped (Annual Year-over-Year Analysis) -> https://sayyedasif.com/reports/theseus-index/annual-2026/
+
 ## Blogs
 
 - How Averages Deceive Us: The Math and Meaning of Simpson's Paradox -> https://sayyedasif.com/blogs/simpsons-paradox-how-averages-deceive-us/
