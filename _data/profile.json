@@ -1,0 +1,108 @@
+{
+  "name": "Asif Sayyed",
+  "pronouns": "He/Him",
+  "headline": "Specialist - Data Science @ Marsh | Quantifying Enterprise Cyber & Systemic Risk | AI & Open-Source Builder | Public Speaker & Guest Lecturer",
+  "location": "Mumbai, Maharashtra, India",
+  "audience": "15,200+ followers on LinkedIn",
+  "philosophy": "Sun Tzu wrote, \"In the midst of chaos, there is also opportunity.\" Data is that chaos. My work is to find the opportunity and show others how I did it.",
+  "positioning": "Practitioner, open-source builder, published researcher, and educator operating at the intersection of cyber risk modeling, AI engineering, and community mentorship.",
+  "openTo": [
+    "Guest lecturing and university seminars (Data Science, AI, Cyber Risk, Software Engineering)",
+    "Technical talks, conference panels, and community workshops",
+    "Research and open-source collaborations",
+    "Strategic data science and cyber risk leadership roles"
+  ],
+  "marshImpact": {
+    "specialist": [
+      "Spearheaded 10+ technical evaluations of third-party cyber threat intelligence vendors, establishing empirical benchmarks that informed enterprise licensing and modeling decisions.",
+      "Presented empirical benchmark findings and vulnerability gaps directly to external vendor leadership and cross-functional stakeholders, defending analytical methodologies and aligning product roadmaps.",
+      "Engineered scalable models to quantify enterprise cyber and systemic risk exposure across complex portfolios to support underwriting and brokerage placement decisions.",
+      "Deployed Agentic AI Q&A systems and orchestrated Python, Power Automate, and MS Planner workflows to remove operational bottlenecks."
+    ],
+    "trainee": [
+      "Analyzed threat intelligence from 5+ third-party cyber vendors and authored stakeholder reports supporting enterprise vendor licensing decisions.",
+      "Developed foundational code for a systemic risk modeling initiative quantifying cascading cyber risk across interconnected client portfolios.",
+      "Identified and modeled cyber single-points-of-failure across client portfolios for underwriting insights.",
+      "Established structured GitHub version control and PR workflows for the team."
+    ]
+  },
+  "leadershipAndSpeaking": [
+    {
+      "role": "Guest Speaker & Mentor",
+      "venue": "Abasaheb Garware College, Pune & Patkar Varde College, Mumbai (SDBI)",
+      "summary": "Delivered talks and LinkedIn/career orientation seminars (2023-2025) for undergraduate and postgraduate data science cohorts, plus guest speaking at SDBI 2025 Batch Orientation."
+    },
+    {
+      "role": "Head of Personality Development Club",
+      "venue": "AVISA — The Cultural Committee of SDBI (Aug 2023 - Jul 2024)",
+      "summary": "Led student personality development initiatives and organized LinkedIn Orientation 2023 and 2024 seminars for incoming B.Sc. and M.Sc. batches."
+    },
+    {
+      "role": "Industry Events & Community",
+      "venue": "Google Cloud AI Agent Day, Confluent World Tour 2026, GitHub Universe Recap",
+      "summary": "Active participant in AI, streaming data, and developer ecosystem events."
+    }
+  ],
+  "publications": [
+    {
+      "title": "The Theseus Index Dataset",
+      "publisher": "Zenodo",
+      "date": "2026-12-18",
+      "url": "https://doi.org/10.5281/zenodo.25393776",
+      "mirror": "https://huggingface.co/datasets/AsifSayyed/theseus-warehouse",
+      "description": "Open-source empirical dataset tracking line-level code survival, commit activity, dependency manifests, and code longevity across stratified GitHub repositories (20.3M+ rows in Zstd Apache Parquet), built with the Rust libgit2 incremental blame engine theseus-dockyard."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Marsh - Outstanding Team Award of the Year",
+      "issuer": "Marsh",
+      "date": "Dec 2026"
+    },
+    {
+      "title": "Q2 2026 Certificate of Appreciation for \"Driving Innovation, Change and Insights\"",
+      "issuer": "Marsh",
+      "date": "2026"
+    }
+  ],
+  "extraProjects": [
+    {
+      "title": "ghpm: GitHub Project Management Pipeline",
+      "url": "https://sayyedasif.com/journals/ghpm-dashboard/",
+      "description": "Automated pipeline aggregating open issues, pending PRs, and cross-repo tasks across 30+ distributed GitHub repositories into a static GitHub Pages dashboard."
+    }
+  ],
+  "skills": {
+    "Cyber Risk & Leadership": [
+      "Cyber Risk Modeling",
+      "Cyber Threat Intelligence (CTI)",
+      "Vendor Evaluation & Benchmarking",
+      "Stakeholder Management & Executive Presentations",
+      "Insurance & Systemic Risk Exposure",
+      "Product Management"
+    ],
+    "AI, ML & Data Science": [
+      "Agentic AI Development",
+      "Large Language Models (LLMs)",
+      "Machine Learning (Scikit-learn, XGBoost, PyTorch, TensorFlow)",
+      "Natural Language Processing (NLP)",
+      "Time Series Analysis & Statistics",
+      "Pandas, NumPy, SQL, PySpark, Databricks"
+    ],
+    "Engineering & Automation": [
+      "Python, R, Scala, Rust (libgit2)",
+      "FastAPI, Streamlit, D3.js, Eleventy",
+      "CI/CD (GitHub Actions), Cloudflare Workers, Linux",
+      "Workflow Automation (Power Automate, MS Planner)"
+    ]
+  },
+  "profiles": [
+    { "name": "Website", "url": "https://sayyedasif.com" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/sayyedasif/" },
+    { "name": "GitHub", "url": "https://github.com/Asifdotexe" },
+    { "name": "Hugging Face", "url": "https://huggingface.co/AsifSayyed" },
+    { "name": "Medium", "url": "https://medium.com/@asifdotexe" },
+    { "name": "dev.to", "url": "https://dev.to/asifdotexe" },
+    { "name": "KC7 Cyber", "url": "https://kc7cyber.com/profile/asifdotexe" }
+  ]
+}

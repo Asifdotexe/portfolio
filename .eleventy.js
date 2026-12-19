@@ -11,8 +11,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy("robots.txt");
-  eleventyConfig.addPassthroughCopy("llms.txt");
-  eleventyConfig.addPassthroughCopy("llms-full.txt");
 
   // Resolve relative/notes_assets image paths in migrated journals and blogs
   function resolveAssetSrc(rawSrc, fileSlug) {

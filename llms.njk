@@ -1,0 +1,69 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }} — Data Scientist, Cyber Risk Researcher & Public Speaker
+
+> {{ profile.headline }} ({{ profile.location }}). {{ profile.positioning }}
+
+## About & Positioning
+
+{{ site.name }} works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, India, modeling enterprise and systemic cyber risk, leading third-party cyber threat vendor evaluations, and building Agentic AI automation. Beyond individual contribution, he speaks at colleges and industry events, mentors students, and publishes open-source tools and empirical datasets.
+
+- **Open to:** {{ profile.openTo | join("; ") }}
+- **Audience & Community:** {{ profile.audience }}
+- **Website:** {{ site.url }}
+- **Contact:** {{ site.email }}
+- **Full AI-readable profile:** {{ site.url }}/llms-full.txt
+
+## Speaking, Guest Lecturing & Leadership
+{% for item in profile.leadershipAndSpeaking %}
+- **{{ item.role }}** ({{ item.venue }}): {{ item.summary }}
+{%- endfor %}
+{%- for ev in events %}
+- {{ ev.title }} ({{ ev.formattedDate }}, {{ ev.category }}) -> {{ ev.url }}
+{%- endfor %}
+
+## Publications & Datasets
+{% for pub in profile.publications %}
+- **{{ pub.title }}** ({{ pub.publisher }}, {{ pub.date }}) -> {{ pub.url }} (Mirror: {{ pub.mirror }}): {{ pub.description }}
+{%- endfor %}
+
+## Reports
+
+- The Theseus Index (Series Hub) -> {{ site.url }}/reports/theseus-index/: Quarterly and annual empirical reports on open-source codebase survival, dependencies, bots, and AI commits.
+{%- for report in collections.reports %}
+- {{ report.data.title }} -> {{ site.url }}{{ report.url }}
+{%- endfor %}
+
+## Blogs & Technical Journals
+{% for post in collections.writings %}
+- {{ post.data.title }} -> {{ site.url }}{{ post.url }}
+{%- endfor %}
+
+## Projects
+{% for projectItem in collections.projects | reverse %}
+{%- set p = projectItem.data %}
+{%- set pUrl = p.deployment_url if p.deployment_url else (('https://github.com/' + p.github) if (p.github and not p.is_private) else (site.url + '/projects/')) %}
+- {{ p.title }} -> {{ pUrl }}{% if p.description %}: {{ p.description }}{% endif %}
+{%- endfor %}
+{%- for ep in profile.extraProjects %}
+- {{ ep.title }} -> {{ ep.url }}: {{ ep.description }}
+{%- endfor %}
+
+## Awards & Recognition
+{% for award in profile.awards %}
+- {{ award.title }} ({{ award.issuer }}, {{ award.date }})
+{%- endfor %}
+
+## Certifications
+{% for cert in certifications %}
+{%- if cert.display %}
+- {{ cert.title }} -> {{ cert.url }}: {{ cert.issuer }} ({{ cert.date }})
+{%- endif %}
+{%- endfor %}
+
+## Profiles
+{% for prof in profile.profiles %}
+- {{ prof.name }} -> {{ prof.url }}
+{%- endfor %}

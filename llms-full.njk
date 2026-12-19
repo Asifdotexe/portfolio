@@ -1,0 +1,157 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }} — Complete Profile (AI Source of Truth)
+
+> {{ profile.headline }}. {{ profile.positioning }}
+
+- **Location:** {{ profile.location }}
+- **Pronouns:** {{ profile.pronouns }}
+- **Website:** {{ site.url }}
+- **Email:** {{ site.email }}
+- **Community Reach:** {{ profile.audience }}
+- **Summary file:** {{ site.url }}/llms.txt
+
+---
+
+## 1. Professional Positioning & Availability
+
+{{ site.name }} operates at the intersection of practitioner, open-source builder, published researcher, and educator. By day, he models enterprise cyber and systemic risk at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai. Outside work, he builds open-source developer and data tools (Theseus, Elenchus, Yoink, SERPENT, DORA, LittleLogger) and speaks to university and developer audiences.
+
+Philosophy: {{ profile.philosophy }}
+
+**Open to:**
+{% for item in profile.openTo -%}
+- {{ item }}
+{% endfor %}
+
+---
+
+## 2. Speaking, Guest Lecturing & Leadership
+
+{% for item in profile.leadershipAndSpeaking -%}
+### {{ item.role }} — {{ item.venue }}
+{{ item.summary }}
+
+{% endfor -%}
+
+### Recorded Events & Seminars
+{% for ev in events -%}
+- **{{ ev.title }}** ({{ ev.type }}, {{ ev.formattedDate }} — {{ ev.category }}): {{ ev.description }} ([Post]({{ ev.url }}))
+{% endfor %}
+
+---
+
+## 3. Work Experience & Business Impact
+
+{% for exp in experience -%}
+### {{ exp.role }} | {{ exp.company }} ({{ exp.date }})
+{{ exp.description }}
+{% if "Specialist" in exp.role %}
+{% for bullet in profile.marshImpact.specialist -%}
+- {{ bullet }}
+{% endfor %}
+{% elif "Trainee" in exp.role %}
+{% for bullet in profile.marshImpact.trainee -%}
+- {{ bullet }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+---
+
+## 4. Publications & Open Datasets
+
+{% for pub in profile.publications -%}
+### {{ pub.title }}
+- **Publisher:** {{ pub.publisher }} ({{ pub.date }})
+- **DOI:** {{ pub.url }}
+- **Mirror:** {{ pub.mirror }}
+- **Summary:** {{ pub.description }}
+{% endfor %}
+
+---
+
+## 5. Self-Published Reports
+
+- **The Theseus Index (Series Hub):** {{ site.url }}/reports/theseus-index/
+{% for report in collections.reports -%}
+- **{{ report.data.title }}** ({{ report.data.date | isoDate }}): {{ site.url }}{{ report.url }}{% if report.data.description %} — {{ report.data.description }}{% endif %}
+{% endfor %}
+
+---
+
+## 6. Honours & Awards
+
+{% for award in profile.awards -%}
+- **{{ award.title }}** — {{ award.issuer }} ({{ award.date }})
+{% endfor %}
+
+---
+
+## 7. Skills Inventory
+
+{% for category, items in profile.skills -%}
+### {{ category }}
+{% for skill in items -%}
+- {{ skill }}
+{% endfor %}
+{% endfor %}
+
+---
+
+## 8. Education
+
+{% for edu in education -%}
+### {{ edu.institution }} ({{ edu.duration }})
+{{ edu.description }}
+{% endfor %}
+
+---
+
+## 9. Projects
+
+{% for projectItem in collections.projects | reverse -%}
+{%- set p = projectItem.data -%}
+{%- set pUrl = p.deployment_url if p.deployment_url else (('https://github.com/' + p.github) if (p.github and not p.is_private) else (site.url + '/projects/')) %}
+### {{ p.title }}
+- **URL:** {{ pUrl }}
+{%- if p.github and not p.is_private %}
+- **GitHub:** https://github.com/{{ p.github }}
+{%- endif %}
+{%- if p.description %}
+- **Description:** {{ p.description }}
+{%- endif %}
+
+{% endfor -%}
+{% for ep in profile.extraProjects -%}
+### {{ ep.title }}
+- **URL:** {{ ep.url }}
+- **Description:** {{ ep.description }}
+
+{% endfor %}
+
+---
+
+## 10. Blogs & Technical Journals
+
+{% for post in collections.writings -%}
+- **{{ post.data.title }}** ({{ (post.data.date if post.data.date else post.date) | isoDate }}): {{ site.url }}{{ post.url }}{% if post.data.description %} — {{ post.data.description }}{% elif post.data.excerpt %} — {{ post.data.excerpt }}{% endif %}
+{% endfor %}
+
+---
+
+## 11. Certifications
+
+{% for cert in certifications -%}
+- **{{ cert.title }}** — {{ cert.issuer }} ({{ cert.date }}): {{ cert.url }}
+{% endfor %}
+
+---
+
+## 12. Online Profiles
+
+{% for prof in profile.profiles -%}
+- **{{ prof.name }}:** {{ prof.url }}
+{% endfor %}

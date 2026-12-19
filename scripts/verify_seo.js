@@ -110,8 +110,49 @@ for (const url of ["/reports/theseus-index/", "/reports/theseus-index/annual-202
 }
 
 const llms = fs.readFileSync(path.join(SITE_DIR, "llms.txt"), "utf8");
+const llmsFull = fs.readFileSync(path.join(SITE_DIR, "llms-full.txt"), "utf8");
+
 for (const url of ["/reports/theseus-index/", "/reports/theseus-index/annual-2026/"]) {
   if (!llms.includes(url)) errors.push(`llms.txt missing ${url}`);
+  if (!llmsFull.includes(url)) errors.push(`llms-full.txt missing ${url}`);
+}
+
+// Verify every published blog, journal, and report URL is indexed in both llms.txt and llms-full.txt
+for (const file of htmlFiles) {
+  const relPath = "/" + path.relative(SITE_DIR, file).replace(/\\/g, "/");
+  if (!relPath.endsWith("/index.html")) continue;
+  const pageUrl = relPath.slice(0, -"index.html".length);
+  if (
+    (pageUrl.startsWith("/blogs/") || pageUrl.startsWith("/journals/") || pageUrl.startsWith("/reports/")) &&
+    !pageUrl.includes("/tags/") &&
+    pageUrl !== "/blogs/" &&
+    pageUrl !== "/journals/" &&
+    pageUrl !== "/reports/"
+  ) {
+    if (!llms.includes(pageUrl)) errors.push(`llms.txt missing content URL ${pageUrl}`);
+    if (!llmsFull.includes(pageUrl)) errors.push(`llms-full.txt missing content URL ${pageUrl}`);
+  }
+}
+
+// Verify speaker/leadership positioning, publications, and NDA safety in llms*.txt
+const requiredEntities = [
+  "Guest lecturing",
+  "Abasaheb Garware College",
+  "Patkar Varde College",
+  "AVISA",
+  "10.5281/zenodo.25393776",
+  "Elenchus",
+  "Yoink",
+  "Outstanding Team Award"
+];
+for (const entity of requiredEntities) {
+  if (!llms.includes(entity)) errors.push(`llms.txt missing positioning entity: ${entity}`);
+  if (!llmsFull.includes(entity)) errors.push(`llms-full.txt missing positioning entity: ${entity}`);
+}
+for (const [label, text] of [["llms.txt", llms], ["llms-full.txt", llmsFull]]) {
+  if (/6-figure|six-figure/i.test(text)) {
+    errors.push(`${label} contains NDA-restricted licensing figure`);
+  }
 }
 
 console.log(`Checked ${checkedPages} pages, ${validJsonLdCount} JSON-LD blocks, ${brokenLinks} broken internal links.`);
