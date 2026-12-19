@@ -78,34 +78,37 @@ permalink: /reports/theseus-index/
     <div class="bm-section-head">
         <h2 class="bm-section-title">Engineering &amp; build notes</h2>
     </div>
+    {% set theseusNotes = collections.writings | filterByTag('theseus') %}
+    {% if theseusNotes.length > 0 %}
     <div class="bm-archive">
-        <div class="bm-year-block">
-            <div class="bm-year-col">2026</div>
-            <div class="bm-entries-col">
-                <div class="bm-entry-row">
-                    <a href="/blogs/ship-of-theseus-codebase-entropy/" class="bm-entry-title">Building the Ship of Theseus: Visualizing Codebase Entropy</a>
-                    <div class="bm-entry-meta">
-                        <span class="bm-entry-date">25/06</span>
-                        <a href="/blogs/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
+        {% set currentNoteYear = "" %}
+        {% for post in theseusNotes %}
+            {% set postDate = post.data.date if post.data.date else post.date %}
+            {% set postYear = postDate | yearOf %}
+            {% if postYear != currentNoteYear %}
+                {% if currentNoteYear != "" %}
                     </div>
                 </div>
-                <div class="bm-entry-row">
-                    <a href="/journals/fixing-ship-of-theseus/" class="bm-entry-title">Saving the sinking ship: Project Theseus</a>
-                    <div class="bm-entry-meta">
-                        <span class="bm-entry-date">26/10</span>
-                        <a href="/blogs/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
+                {% endif %}
+                {% set currentNoteYear = postYear %}
+                <div class="bm-year-block">
+                    <div class="bm-year-col">{{ currentNoteYear }}</div>
+                    <div class="bm-entries-col">
+            {% endif %}
+                        <div class="bm-entry-row">
+                            <a href="{{ post.url }}" class="bm-entry-title">{{ post.data.title }}</a>
+                            <div class="bm-entry-meta">
+                                <span class="bm-entry-date">{{ postDate | shortDate }}</span>
+                                <a href="/blogs/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
+                            </div>
+                        </div>
+        {% endfor %}
+        {% if currentNoteYear != "" %}
                     </div>
                 </div>
-                <div class="bm-entry-row">
-                    <a href="/journals/ship-of-theseus-journal/" class="bm-entry-title">Project Log: Ship of Theseus</a>
-                    <div class="bm-entry-meta">
-                        <span class="bm-entry-date">26/07</span>
-                        <a href="/blogs/tags/theseus/" class="bm-tag-pill" style="{{ 'theseus' | tagStyle }}">theseus</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        {% endif %}
     </div>
+    {% endif %}
 </section>
 
 <script type="application/ld+json">

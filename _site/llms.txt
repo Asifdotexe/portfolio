@@ -36,6 +36,7 @@ Asif Sayyed works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, In
 
 ## Blogs & Technical Journals
 
+- Project Theseus: Setting the ship sail -> https://sayyedasif.com/journals/setting-the-ship-sail/
 - Reproducing: Deep Residual Learning for Image Recognition -> https://sayyedasif.com/journals/reproducing-deep-residual-learning-for-image-recognition/
 - Saving the sinking ship: Project Theseus -> https://sayyedasif.com/journals/fixing-ship-of-theseus/
 - Elenchus: making of the socratic debate helper -> https://sayyedasif.com/journals/fallacy-classifier/

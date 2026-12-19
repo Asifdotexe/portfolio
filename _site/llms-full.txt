@@ -226,6 +226,7 @@ Completed my Bachelor&#39;s in Data Science and Business Analytics from SDBI, Mu
 
 ## 10. Blogs & Technical Journals
 
+- **Project Theseus: Setting the ship sail** (2026-12-19): https://sayyedasif.com/journals/setting-the-ship-sail/ — How a 6-repo prototype bloated Git by 58 MB and turned into a Rust + DuckDB + GitHub Actions observatory tracking code half-life across 1,858 repos.
 - **Reproducing: Deep Residual Learning for Image Recognition** (2026-12-12): https://sayyedasif.com/journals/reproducing-deep-residual-learning-for-image-recognition/ — This blog is just documenting my understanding of the paper and just verbatim things I do while reproducing it.
 - **Saving the sinking ship: Project Theseus** (2026-10-26): https://sayyedasif.com/journals/fixing-ship-of-theseus/ — Journalling the mistakes made during the v1.0.0 of Theseus and how we fixed them in v2.0.0
 - **Elenchus: making of the socratic debate helper** (2026-10-17): https://sayyedasif.com/journals/fallacy-classifier/ — This journal all the decisions I made and why I made them while developing towards updating / refactoring the Elenchus project
