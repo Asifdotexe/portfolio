@@ -431,74 +431,66 @@ const paintBadgeFront = (canvas, image) => {
   const w = canvas.width;
   const h = canvas.height;
 
-  // Clean editorial off-white card surface
+  // Clean minimal off-white card surface
   ctx.fillStyle = '#fafafa';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle top metadata bar below the lanyard slot hole
+  // Subtle brand mark below the lanyard slot hole
   ctx.fillStyle = '#0e63ff';
-  ctx.font = '700 32px "General Sans", system-ui, sans-serif';
-  ctx.fillText('A.', 84, 212);
+  ctx.font = '700 34px "General Sans", system-ui, sans-serif';
+  ctx.fillText('A.', 84, 204);
 
-  ctx.fillStyle = '#6b7280';
-  ctx.font = '500 22px "Roboto Mono", monospace';
-  ctx.textAlign = 'right';
-  ctx.fillText('PORTFOLIO // 2026', w - 84, 210);
-  ctx.textAlign = 'left';
-
-  // Photo frame (cropped slightly at bottom to remove corner watermark)
+  // Centered portrait frame (no decorative border)
   const padX = 84;
-  const photoY = 252;
+  const photoY = 236;
   const photoW = w - padX * 2;
-  const photoH = 850;
+  const photoH = 780;
 
   ctx.save();
-  drawRoundedBox(ctx, padX, photoY, photoW, photoH, 36);
+  drawRoundedBox(ctx, padX, photoY, photoW, photoH, 28);
   ctx.clip();
   ctx.fillStyle = '#132440';
   ctx.fillRect(padX, photoY, photoW, photoH);
 
   if (image) {
-    // Trim bottom 10% and right 4% of source image to exclude corner watermark
-    const sx = 0;
+    // Symmetric horizontal trim + bottom 10% trim to center face and exclude corner watermark
+    const sx = image.width * 0.04;
     const sy = 0;
-    const sw = image.width * 0.96;
+    const sw = image.width * 0.92;
     const sh = image.height * 0.90;
     const scale = Math.max(photoW / sw, photoH / sh);
     const dw = sw * scale;
     const dh = sh * scale;
     const dx = padX + (photoW - dw) / 2;
-    const dy = photoY + (photoH - dh) * 0.25;
+    const dy = photoY + (photoH - dh) * 0.35;
     ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh);
   }
   ctx.restore();
 
-  // Subtle border around photo
-  ctx.strokeStyle = 'rgba(24, 24, 27, 0.08)';
-  ctx.lineWidth = 3;
-  drawRoundedBox(ctx, padX, photoY, photoW, photoH, 36);
-  ctx.stroke();
-
-  // Identity block
+  // Identity & role
   ctx.fillStyle = '#18181b';
   ctx.font = '600 54px "General Sans", system-ui, sans-serif';
-  ctx.fillText('Asif Sayyed', padX, 1192);
+  ctx.fillText('Asif Sayyed', padX, 1094);
 
   ctx.fillStyle = '#0e63ff';
-  ctx.font = 'italic 500 38px "Gambetta", Georgia, serif';
-  ctx.fillText('Data Scientist · Cyber Risk ML', padX, 1252);
+  ctx.font = 'italic 500 33px "Gambetta", Georgia, serif';
+  ctx.fillText('Senior Specialist - Data Science · Marsh', padX, 1148);
 
-  // Divider & footer handle
+  // Actionable availability line
+  ctx.fillStyle = '#3f3f46';
+  ctx.font = '400 25px "General Sans", system-ui, sans-serif';
+  ctx.fillText('Open to: Talks · Guest Lectures · Research', padX, 1204);
+
+  // Divider & footer metadata
   ctx.fillStyle = '#e5e7eb';
-  ctx.fillRect(padX, 1298, photoW, 2);
+  ctx.fillRect(padX, 1268, photoW, 2);
 
   ctx.fillStyle = '#6b7280';
-  ctx.font = '400 24px "Roboto Mono", monospace';
-  ctx.fillText('sayyedasif.com', padX, 1352);
+  ctx.font = '400 23px "Roboto Mono", monospace';
+  ctx.fillText('sayyedasif.com', padX, 1326);
 
   ctx.textAlign = 'right';
-  ctx.fillStyle = '#0e63ff';
-  ctx.fillText('MUMBAI, IN', w - padX, 1352);
+  ctx.fillText('Mumbai, India', w - padX, 1326);
   ctx.textAlign = 'left';
 };
 
@@ -507,54 +499,64 @@ const paintBadgeBack = canvas => {
   if (!ctx) return;
   const w = canvas.width;
   const h = canvas.height;
+  const padX = 84;
 
-  // Deep slate-navy back
+  // Clean dark slate back
   ctx.fillStyle = '#141821';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle architectural grid lines
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-  ctx.lineWidth = 2;
-  for (let x = 128; x < w; x += 128) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
-  }
-  for (let y = 128; y < h; y += 128) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
-
-  // Cobalt accent strip
-  ctx.fillStyle = '#0e63ff';
-  ctx.fillRect(84, 210, 96, 8);
-
-  // Centerpiece monogram
+  // Header
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 180px "General Sans", system-ui, sans-serif';
-  ctx.fillText('A', 84, 620);
-  ctx.fillStyle = '#0e63ff';
-  ctx.fillText('.', 212, 620);
-
+  ctx.font = '600 40px "General Sans", system-ui, sans-serif';
+  ctx.fillText('Asif Sayyed', padX, 232);
   ctx.fillStyle = '#9ca3af';
-  ctx.font = 'italic 400 42px "Gambetta", Georgia, serif';
-  ctx.fillText('Production ML &', 84, 710);
-  ctx.fillText('Open-Source Tools', 84, 768);
+  ctx.font = '400 24px "Roboto Mono", monospace';
+  ctx.fillText('Senior Specialist - Data Science · Marsh', padX, 274);
 
-  // Bottom colophon
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-  ctx.fillRect(84, 1210, w - 168, 2);
+  // Focus
+  ctx.fillStyle = '#6fa1ff';
+  ctx.font = '500 21px "Roboto Mono", monospace';
+  ctx.fillText('FOCUS', padX, 372);
+
+  ctx.fillStyle = '#f3f4f6';
+  ctx.font = '400 29px "General Sans", system-ui, sans-serif';
+  ctx.fillText('Enterprise Cyber & Systemic Risk ML', padX, 422);
+  ctx.fillText('Agentic AI & Open-Source (Python · Rust)', padX, 466);
+
+  // Open To
+  ctx.fillStyle = '#6fa1ff';
+  ctx.font = '500 21px "Roboto Mono", monospace';
+  ctx.fillText('OPEN TO', padX, 564);
 
   ctx.fillStyle = '#e5e7eb';
-  ctx.font = '500 28px "Roboto Mono", monospace';
-  ctx.fillText('github.com/Asifdotexe', 84, 1278);
+  ctx.font = '400 28px "General Sans", system-ui, sans-serif';
+  ctx.fillText('· Guest lecturing & university seminars', padX, 614);
+  ctx.fillText('· Technical talks, panels & workshops', padX, 658);
+  ctx.fillText('· Research & open-source collaborations', padX, 702);
+
+  // Notable
+  ctx.fillStyle = '#6fa1ff';
+  ctx.font = '500 21px "Roboto Mono", monospace';
+  ctx.fillText('HIGHLIGHTS', padX, 800);
+
+  ctx.fillStyle = '#e5e7eb';
+  ctx.font = '400 28px "General Sans", system-ui, sans-serif';
+  ctx.fillText('Theseus Index · 20.3M+ rows (Zenodo / HF)', padX, 850);
+  ctx.fillText('Marsh Outstanding Team Award (2026)', padX, 894);
+
+  // Direct Contact
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+  ctx.fillRect(padX, 1080, w - padX * 2, 2);
 
   ctx.fillStyle = '#6fa1ff';
-  ctx.font = '400 24px "Roboto Mono", monospace';
-  ctx.fillText('hello@sayyedasif.com', 84, 1332);
+  ctx.font = '500 21px "Roboto Mono", monospace';
+  ctx.fillText('CONNECT', padX, 1140);
+
+  ctx.fillStyle = '#f9fafb';
+  ctx.font = '400 26px "Roboto Mono", monospace';
+  ctx.fillText('hello@sayyedasif.com', padX, 1196);
+  ctx.fillText('github.com/Asifdotexe', padX, 1244);
+  ctx.fillText('linkedin.com/in/sayyedasif', padX, 1292);
 };
 
 const paintStrap = (canvas, image, color) => {
