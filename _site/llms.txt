@@ -32,7 +32,7 @@ Asif Sayyed works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, In
 ## Reports
 
 - The Theseus Index (Series Hub) -> https://sayyedasif.com/reports/theseus-index/: Quarterly and annual empirical reports on open-source codebase survival, dependencies, bots, and AI commits.
-- The Theseus Index: 2026 Wrapped (Annual Year-over-Year Analysis) -> https://sayyedasif.com/reports/theseus-index/annual-2026/
+- The Theseus Index: 2026 Wrapped (Annual Y-o-Y Analysis) -> https://sayyedasif.com/reports/theseus-index/annual-2026/
 
 ## Blogs & Technical Journals
 

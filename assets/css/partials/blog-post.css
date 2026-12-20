@@ -148,11 +148,23 @@
   font-size: inherit;
 }
 
+.ed-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5em 0;
+}
+
 .ed-prose table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5em 0;
   font-size: 0.875rem;
+}
+
+.ed-table-wrap table {
+  margin: 0;
 }
 
 .ed-prose th,
@@ -165,6 +177,23 @@
 .ed-prose th {
   background: var(--gray-50);
   font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .ed-prose {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ed-prose table {
+    font-size: 0.8125rem;
+  }
+
+  .ed-prose th,
+  .ed-prose td {
+    padding: 0.45rem 0.6rem;
+    white-space: nowrap;
+  }
 }
 
 /* Tufte-Style Sidenotes (migrated from Asifdotexe/journals) */

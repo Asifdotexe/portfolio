@@ -285,7 +285,7 @@
 <li><code>x1_bar</code>, <code>x2_bar</code> = average for each group</li>
 </ul>
 <p>The larger the group, the more it drags the overall mean toward itself. Here is a small example:</p>
-<table>
+<div class="ed-table-wrap"><table>
 <thead>
 <tr>
 <th>Group</th>
@@ -315,14 +315,14 @@
 </tr>
 </tbody>
 </table>
-<p>How can this happen? There are now far more new users, who start with lower scores. The increase in their numbers drags down the overall average, even though both groups individually improved. That imbalance of group sizes and base rates is what creates Simpson's Paradox.</p>
+</div><p>How can this happen? There are now far more new users, who start with lower scores. The increase in their numbers drags down the overall average, even though both groups individually improved. That imbalance of group sizes and base rates is what creates Simpson's Paradox.</p>
 <h2>Demonstration</h2>
 <p>Here is Simpson's Paradox in a simple simulated experiment:</p>
 <p>Two treatments (A and B) are tested on two groups (Young and Old). Within each group, Treatment A performs better than B. But we assign A mostly to older patients, who naturally have lower success rates. That imbalance flips the overall result when we aggregate the data.</p>
 <h3>Exhibits A: Success rate by group</h3>
 <p><img src="/assets/images/blogs/simpsons-paradox-exhibit-a.webp" alt="Success Rate by Group"></p>
 <p>Barplot for success rate by treatment and age group. A outperforms B in both groups individually.</p>
-<table>
+<div class="ed-table-wrap"><table>
 <thead>
 <tr>
 <th>AgeGroup</th>
@@ -343,11 +343,11 @@
 </tr>
 </tbody>
 </table>
-<p>Within each age group, A has a higher success rate.</p>
+</div><p>Within each age group, A has a higher success rate.</p>
 <h3>Exhibits B: Overall success rate (aggregated)</h3>
 <p><img src="/assets/images/blogs/simpsons-paradox-exhibit-b.webp" alt="Overall Success Rate"></p>
 <p>When you ignore age, the aggregate data makes B look better.</p>
-<table>
+<div class="ed-table-wrap"><table>
 <thead>
 <tr>
 <th>Treatment</th>
@@ -365,7 +365,7 @@
 </tr>
 </tbody>
 </table>
-<p>Combine all patients, and B appears better overall even though A won both subgroups.</p>
+</div><p>Combine all patients, and B appears better overall even though A won both subgroups.</p>
 <h2>The math behind the illusion</h2>
 <p>When we aggregate, we are effectively doing a weighted average. The key term is <code>P(Group i | Treatment)</code>, the mix of groups under each treatment.</p>
 <p><img src="/assets/images/blogs/simpsons-paradox-conditional-probability.webp" alt="Conditional Probability"></p>
