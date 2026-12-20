@@ -1391,7 +1391,7 @@ const initHeroLanyard = () => {
   const container = document.getElementById('hero-lanyard');
   if (!container) return;
 
-  const mq = window.matchMedia('(min-width: 768px)');
+  const mq = window.matchMedia('(min-width: 1024px)');
   let dispose = null;
 
   const sync = () => {
