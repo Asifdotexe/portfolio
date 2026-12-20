@@ -60,6 +60,10 @@
 }
 
 @media (max-width: 767px) {
+  .bm-hero-lanyard {
+    display: none !important;
+  }
+
   .bm-folder-peek {
     display: none !important;
   }

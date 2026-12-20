@@ -540,7 +540,52 @@ ul, ol {
 
 /* Hero Section (pt-48 = 12rem) */
 .bm-hero {
+  position: relative;
   padding-top: 12rem;
+}
+
+.bm-hero-copy {
+  position: relative;
+  z-index: 10;
+}
+
+.bm-hero-lanyard {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .bm-hero {
+    max-width: none;
+  }
+
+  .bm-hero-copy {
+    max-width: 46rem;
+  }
+
+  .bm-hero-lanyard {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(680px, 95vh, 920px);
+    z-index: 20;
+    pointer-events: none;
+  }
+}
+
+.lanyard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lanyard-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .bm-hero-h1 {
@@ -2118,6 +2163,10 @@ label.margin-toggle:not(.sidenote-number) {
 }
 
 @media (max-width: 767px) {
+  .bm-hero-lanyard {
+    display: none !important;
+  }
+
   .bm-folder-peek {
     display: none !important;
   }
