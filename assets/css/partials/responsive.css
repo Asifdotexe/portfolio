@@ -59,11 +59,13 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .bm-hero-lanyard {
     display: none !important;
   }
+}
 
+@media (max-width: 767px) {
   .bm-folder-peek {
     display: none !important;
   }

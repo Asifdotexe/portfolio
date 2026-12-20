@@ -284,7 +284,7 @@ permalink: /
                 <span class="bm-book-author">{{ book.author }}</span>
             </div>
             {% if book.cover %}
-            <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover" loading="lazy" />
+            <img src="{{ book.cover }}" alt="{{ book.title }}" class="bm-book-cover" loading="lazy" decoding="async" />
             {% endif %}
         </a>
         {% endif %}

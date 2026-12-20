@@ -64,32 +64,33 @@
             href="https://sayyedasif.com/feed.xml"
         />
 
-        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono -->
+        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono (non-blocking) -->
         <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
         <link
             href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=general-sans@400,500,600,700&display=swap"
             rel="stylesheet"
+            media="print"
+            onload="this.media='all'"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap"
             rel="stylesheet"
+            media="print"
+            onload="this.media='all'"
         />
+        <noscript>
+            <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+            <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        </noscript>
 
-        <!-- KaTeX & Syntax Highlighting for Journals -->
-        <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
-            crossorigin="anonymous"
-        />
-        <link
-            rel="stylesheet"
-            href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css"
-            crossorigin="anonymous"
-        />
+        
+
+        
 
         <!-- Custom CSS -->
+        <link rel="preload" href="/assets/css/style.min.css" as="style" />
         <link rel="stylesheet" href="/assets/css/style.min.css" />
         <script src="/assets/js/script.min.js" defer></script>
 
@@ -175,11 +176,7 @@
 
         
 
-        <!-- Google Analytics (GA4) -->
-        <script
-            async
-            src="https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG"
-        ></script>
+        <!-- Google Analytics (GA4 — deferred after load/idle) -->
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag() {
@@ -187,6 +184,19 @@
             }
             gtag("js", new Date());
             gtag("config", "G-52KQ8L4SQG");
+            window.addEventListener("load", function () {
+                var loadGtag = function () {
+                    var s = document.createElement("script");
+                    s.async = true;
+                    s.src = "https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG";
+                    document.head.appendChild(s);
+                };
+                if ("requestIdleCallback" in window) {
+                    requestIdleCallback(loadGtag, { timeout: 2500 });
+                } else {
+                    setTimeout(loadGtag, 300);
+                }
+            }, { once: true });
         </script>
         <meta name="view-transition" content="same-origin" />
     </head>
