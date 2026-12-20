@@ -831,7 +831,7 @@ const stepSimulation = (sim, dt, physics, time) => {
 
 function mountLanyard(container, options = {}) {
   const settings = {
-    frontImage: '/assets/images/pfp.png',
+    frontImage: '/assets/images/pfp.webp',
     cardColor: '#fafafa',
     orientation: 'portrait',
     finish: 'glossy',
@@ -1403,10 +1403,18 @@ const initHeroLanyard = () => {
     }
   };
 
+  const scheduleMount = () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(sync, { timeout: 800 });
+    } else {
+      setTimeout(sync, 50);
+    }
+  };
+
   if (document.fonts?.ready) {
-    document.fonts.ready.then(sync);
+    document.fonts.ready.then(scheduleMount);
   } else {
-    sync();
+    scheduleMount();
   }
 
   mq.addEventListener('change', sync);

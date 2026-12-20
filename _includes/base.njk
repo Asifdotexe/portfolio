@@ -79,19 +79,34 @@
             rel="stylesheet"
         />
 
-        <!-- KaTeX & Syntax Highlighting for Journals -->
+        {% if page.url == '/' %}
+        <link rel="preconnect" href="https://esm.sh" crossorigin />
+        {% endif %}
+
+        {% if layout == 'blog.njk' or layout == 'journal.njk' or (tags and ('blogs' in tags or 'journals' in tags or 'reports' in tags)) %}
+        <!-- KaTeX & Syntax Highlighting for Articles & Journals (non-blocking) -->
         <link
             rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
+            media="print"
+            onload="this.media='all'"
             crossorigin="anonymous"
         />
         <link
             rel="stylesheet"
             href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css"
+            media="print"
+            onload="this.media='all'"
             crossorigin="anonymous"
         />
+        <noscript>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous" />
+            <link rel="stylesheet" href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css" crossorigin="anonymous" />
+        </noscript>
+        {% endif %}
 
         <!-- Custom CSS -->
+        <link rel="preload" href="/assets/css/style.min.css" as="style" />
         <link rel="stylesheet" href="/assets/css/style.min.css" />
         <script src="/assets/js/script.min.js" defer></script>
 
@@ -192,11 +207,7 @@
         </script>
         {% endif %}
 
-        <!-- Google Analytics (GA4) -->
-        <script
-            async
-            src="https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG"
-        ></script>
+        <!-- Google Analytics (GA4 — deferred after load/idle) -->
         <script>
             window.dataLayer = window.dataLayer || [];
             function gtag() {
@@ -204,6 +215,19 @@
             }
             gtag("js", new Date());
             gtag("config", "G-52KQ8L4SQG");
+            window.addEventListener("load", function () {
+                var loadGtag = function () {
+                    var s = document.createElement("script");
+                    s.async = true;
+                    s.src = "https://www.googletagmanager.com/gtag/js?id=G-52KQ8L4SQG";
+                    document.head.appendChild(s);
+                };
+                if ("requestIdleCallback" in window) {
+                    requestIdleCallback(loadGtag, { timeout: 2500 });
+                } else {
+                    setTimeout(loadGtag, 300);
+                }
+            }, { once: true });
         </script>
         <meta name="view-transition" content="same-origin" />
     </head>
