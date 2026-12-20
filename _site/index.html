@@ -64,18 +64,26 @@
             href="https://sayyedasif.com/feed.xml"
         />
 
-        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono -->
+        <!-- balajmarius.com Typography: Gambetta (Serif) + General Sans + Roboto Mono (non-blocking) -->
         <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
         <link
             href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=general-sans@400,500,600,700&display=swap"
             rel="stylesheet"
+            media="print"
+            onload="this.media='all'"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap"
             rel="stylesheet"
+            media="print"
+            onload="this.media='all'"
         />
+        <noscript>
+            <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,600,700,400i,500i,600i,700i&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+            <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+        </noscript>
 
         
         <link rel="preconnect" href="https://esm.sh" crossorigin />
@@ -803,7 +811,7 @@
                 <span class="bm-book-author">Andy Greenberg</span>
             </div>
             
-            <img src="/assets/images/bookshelf/sandworm.jpg" alt="Sandworm" class="bm-book-cover" loading="lazy" />
+            <img src="/assets/images/bookshelf/sandworm.jpg" alt="Sandworm" class="bm-book-cover" loading="lazy" decoding="async" />
             
         </a>
         
@@ -815,7 +823,7 @@
                 <span class="bm-book-author">Morgan Housel</span>
             </div>
             
-            <img src="/assets/images/bookshelf/the-psychology-of-money.jpg" alt="The Psychology of Money" class="bm-book-cover" loading="lazy" />
+            <img src="/assets/images/bookshelf/the-psychology-of-money.jpg" alt="The Psychology of Money" class="bm-book-cover" loading="lazy" decoding="async" />
             
         </a>
         
@@ -827,7 +835,7 @@
                 <span class="bm-book-author">Morgan Housel</span>
             </div>
             
-            <img src="/assets/images/bookshelf/same-as-ever.jpg" alt="Same as Ever" class="bm-book-cover" loading="lazy" />
+            <img src="/assets/images/bookshelf/same-as-ever.jpg" alt="Same as Ever" class="bm-book-cover" loading="lazy" decoding="async" />
             
         </a>
         
