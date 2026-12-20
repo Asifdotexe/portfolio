@@ -96,7 +96,7 @@ Worked as a Graduate Trainee Data Scientist at the Cyber Risk Intelligence Cente
 ## 5. Self-Published Reports
 
 - **The Theseus Index (Series Hub):** https://sayyedasif.com/reports/theseus-index/
-- **The Theseus Index: 2026 Wrapped (Annual Year-over-Year Analysis)** (2026-12-19): https://sayyedasif.com/reports/theseus-index/annual-2026/ — Year-end comparative survival, dependency, and automation analysis across 1547 matched open-source repositories over equal 12-month windows (2025 vs. 2026).
+- **The Theseus Index: 2026 Wrapped (Annual Y-o-Y Analysis)** (2026-12-19): https://sayyedasif.com/reports/theseus-index/annual-2026/ — Year-end comparative survival, dependency, and automation analysis across 1547 matched open-source repositories over equal 12-month windows (2025 vs. 2026).
 
 
 ---

@@ -108,6 +108,26 @@ module.exports = function(eleventyConfig) {
     return defaultLinkRender(tokens, idx, options, env, self);
   };
 
+  const defaultTableOpen =
+    markdownLib.renderer.rules.table_open ||
+    function(tokens, idx, options, env, self) {
+      return self.renderToken(tokens, idx, options);
+    };
+
+  markdownLib.renderer.rules.table_open = function(tokens, idx, options, env, self) {
+    return '<div class="ed-table-wrap">' + defaultTableOpen(tokens, idx, options, env, self);
+  };
+
+  const defaultTableClose =
+    markdownLib.renderer.rules.table_close ||
+    function(tokens, idx, options, env, self) {
+      return self.renderToken(tokens, idx, options);
+    };
+
+  markdownLib.renderer.rules.table_close = function(tokens, idx, options, env, self) {
+    return defaultTableClose(tokens, idx, options, env, self) + '</div>';
+  };
+
   eleventyConfig.setLibrary("md", markdownLib);
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.addLayoutAlias("post", "journal.njk");

@@ -58,7 +58,12 @@ Early on, I tried `--filter=blob:none` to save disk and clone time. Terrible ide
 
 Switching to full `--bare --single-branch` clones (still ~40% smaller than a checked-out working tree), running `theseus-engine` in-process, and immediately deleting the clone kept peak disk bounded without the network penalty.
 
+![Two ways of going about the data collection](assets/notes_assets/setting-the-ship-sail/git-scrape-paths.webp)
+
 ### 2. The timeout & concurrency escalation (`900s` -> `2400s` -> `3600s`)
+
+![timeout-and-cpu-tuning](assets/notes_assets/setting-the-ship-sail/timeout-and-cpu-tuning.webp)
+
 Every time I scaled the corpus, huge multi-decade repos exposed a new bottleneck:
 
 1. At `900s` (15 min) with `workers=4, threads_per_worker=2`, small repos flew, but 4 worker processes fighting over 2 vCPUs caused heavy repos to time out before finishing.
@@ -71,6 +76,9 @@ Later on, I realized `snapshot_activity.parquet` only flagged traditional bots (
 So I added `--commit-telemetry-only` in `engine/src/telemetry.rs` using pure `revwalk()` over commit headers: 0 trees, 0 blobs, and 0 `git blame` {% sidenote "treeless-irony" %}Remember how `--filter=blob:none` was awful for `git blame`? For commit-header telemetry it's a superpower, like reading a book's table of contents without downloading a single page.{% endsidenote %}. That single pass scanned 10,704,188 commits across 1,855 repos and pulled 299,135 AI-attributed commits into `warehouse/ai_commits.parquet`.
 
 ### 4. Panel drift, Zenodo `429`s, and invisible chart bars
+
+![release-pipeline](assets/notes_assets/setting-the-ship-sail/release-pipeline.webp)
+
 Adding new repos to the warehouse also changes the mix between editions, making it look like code churn changed when really the sample changed. Freezing `samples/base_sample.json` (1,858 repos) locks the longitudinal panel unless you explicitly pass `--base-sample none` {% sidenote "base-sample-drift" %}Comparing Q1 to Q4 on different repo lists is like weighing two different classrooms and claiming everyone lost weight.{% endsidenote %}.
 
 Uploading the 26 MB `snapshots.parquet` to Zenodo from my Windows laptop was another headache: local uploads hit `429`s and `Errno 10053` connection aborts, leaving duplicate unsubmitted drafts on Zenodo {% sidenote "zenodo-429" %}Never fun cleaning up half-baked DOI drafts by hand. Moving Zenodo (`--zenodo-only`) and Hugging Face (`--hf-only`) into chained GitHub Actions workflows running on Ubuntu datacenter bandwidth fixed it completely.{% endsidenote %}.
