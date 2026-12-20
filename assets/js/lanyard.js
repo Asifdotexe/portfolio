@@ -1,4 +1,5 @@
 import * as THREE from 'https://esm.sh/three@0.170.0';
+import QRCode from 'https://esm.sh/qrcode@1.5.4';
 
 const CARD_SIZES = {
   portrait: [1.6, 2.25],
@@ -440,7 +441,7 @@ const paintBadgeFront = (canvas, image) => {
   ctx.font = '700 34px "General Sans", system-ui, sans-serif';
   ctx.fillText('A.', 84, 204);
 
-  // Centered portrait frame (no decorative border)
+  // Full-size centered portrait frame (no decorative border)
   const padX = 84;
   const photoY = 236;
   const photoW = w - padX * 2;
@@ -467,30 +468,25 @@ const paintBadgeFront = (canvas, image) => {
   }
   ctx.restore();
 
-  // Identity & role
+  // Clean identity & role
   ctx.fillStyle = '#18181b';
-  ctx.font = '600 54px "General Sans", system-ui, sans-serif';
-  ctx.fillText('Asif Sayyed', padX, 1094);
+  ctx.font = '700 62px "General Sans", system-ui, sans-serif';
+  ctx.fillText('Asif Sayyed', padX, 1112);
 
   ctx.fillStyle = '#0e63ff';
-  ctx.font = 'italic 500 33px "Gambetta", Georgia, serif';
-  ctx.fillText('Senior Specialist - Data Science · Marsh', padX, 1148);
-
-  // Actionable availability line
-  ctx.fillStyle = '#3f3f46';
-  ctx.font = '400 25px "General Sans", system-ui, sans-serif';
-  ctx.fillText('Open to: Talks · Guest Lectures · Research', padX, 1204);
+  ctx.font = 'italic 500 36px "Gambetta", Georgia, serif';
+  ctx.fillText('Senior Specialist · Marsh', padX, 1172);
 
   // Divider & footer metadata
   ctx.fillStyle = '#e5e7eb';
-  ctx.fillRect(padX, 1268, photoW, 2);
+  ctx.fillRect(padX, 1244, photoW, 2);
 
-  ctx.fillStyle = '#6b7280';
-  ctx.font = '400 23px "Roboto Mono", monospace';
-  ctx.fillText('sayyedasif.com', padX, 1326);
+  ctx.fillStyle = '#52525b';
+  ctx.font = '500 28px "Roboto Mono", monospace';
+  ctx.fillText('sayyedasif.com', padX, 1316);
 
   ctx.textAlign = 'right';
-  ctx.fillText('Mumbai, India', w - padX, 1326);
+  ctx.fillText('Mumbai, IN', w - padX, 1316);
   ctx.textAlign = 'left';
 };
 
@@ -505,58 +501,62 @@ const paintBadgeBack = canvas => {
   ctx.fillStyle = '#141821';
   ctx.fillRect(0, 0, w, h);
 
-  // Header
+  // Scannable QR code for scheduling a meet
+  const qrBoxSize = 400;
+  const qrBoxX = (w - qrBoxSize) / 2;
+  const qrBoxY = 236;
+
   ctx.fillStyle = '#ffffff';
-  ctx.font = '600 40px "General Sans", system-ui, sans-serif';
-  ctx.fillText('Asif Sayyed', padX, 232);
-  ctx.fillStyle = '#9ca3af';
-  ctx.font = '400 24px "Roboto Mono", monospace';
-  ctx.fillText('Senior Specialist - Data Science · Marsh', padX, 274);
+  drawRoundedBox(ctx, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, 28);
+  ctx.fill();
 
-  // Focus
-  ctx.fillStyle = '#6fa1ff';
-  ctx.font = '500 21px "Roboto Mono", monospace';
-  ctx.fillText('FOCUS', padX, 372);
+  try {
+    const qr = QRCode.create('https://asif.linklee.in/meet', { errorCorrectionLevel: 'M' });
+    const count = qr.modules.size;
+    const quietZone = 32;
+    const cellSize = (qrBoxSize - quietZone * 2) / count;
+    ctx.fillStyle = '#141821';
+    for (let r = 0; r < count; r++) {
+      for (let c = 0; c < count; c++) {
+        if (qr.modules.get(r, c)) {
+          ctx.fillRect(
+            qrBoxX + quietZone + c * cellSize,
+            qrBoxY + quietZone + r * cellSize,
+            Math.ceil(cellSize),
+            Math.ceil(cellSize)
+          );
+        }
+      }
+    }
+  } catch {
+    // Fallback if QR module fails to load
+  }
 
-  ctx.fillStyle = '#f3f4f6';
-  ctx.font = '400 29px "General Sans", system-ui, sans-serif';
-  ctx.fillText('Enterprise Cyber & Systemic Risk ML', padX, 422);
-  ctx.fillText('Agentic AI & Open-Source (Python · Rust)', padX, 466);
-
-  // Open To
-  ctx.fillStyle = '#6fa1ff';
-  ctx.font = '500 21px "Roboto Mono", monospace';
-  ctx.fillText('OPEN TO', padX, 564);
-
-  ctx.fillStyle = '#e5e7eb';
-  ctx.font = '400 28px "General Sans", system-ui, sans-serif';
-  ctx.fillText('· Guest lecturing & university seminars', padX, 614);
-  ctx.fillText('· Technical talks, panels & workshops', padX, 658);
-  ctx.fillText('· Research & open-source collaborations', padX, 702);
-
-  // Notable
-  ctx.fillStyle = '#6fa1ff';
-  ctx.font = '500 21px "Roboto Mono", monospace';
-  ctx.fillText('HIGHLIGHTS', padX, 800);
-
-  ctx.fillStyle = '#e5e7eb';
-  ctx.font = '400 28px "General Sans", system-ui, sans-serif';
-  ctx.fillText('Theseus Index · 20.3M+ rows (Zenodo / HF)', padX, 850);
-  ctx.fillText('Marsh Outstanding Team Award (2026)', padX, 894);
-
-  // Direct Contact
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-  ctx.fillRect(padX, 1080, w - padX * 2, 2);
-
-  ctx.fillStyle = '#6fa1ff';
-  ctx.font = '500 21px "Roboto Mono", monospace';
-  ctx.fillText('CONNECT', padX, 1140);
-
+  // One-liner below QR
+  ctx.textAlign = 'center';
   ctx.fillStyle = '#f9fafb';
-  ctx.font = '400 26px "Roboto Mono", monospace';
-  ctx.fillText('hello@sayyedasif.com', padX, 1196);
-  ctx.fillText('github.com/Asifdotexe', padX, 1244);
-  ctx.fillText('linkedin.com/in/sayyedasif', padX, 1292);
+  ctx.font = '500 38px "General Sans", system-ui, sans-serif';
+  ctx.fillText('Scan to schedule a meet', w / 2, 706);
+
+  ctx.fillStyle = '#93c5fd';
+  ctx.font = '500 28px "Roboto Mono", monospace';
+  ctx.fillText('asif.linklee.in/meet', w / 2, 756);
+  ctx.textAlign = 'left';
+
+  // Direct Contact (bottom half preserved)
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+  ctx.fillRect(padX, 850, w - padX * 2, 3);
+
+  ctx.fillStyle = '#6fa1ff';
+  ctx.font = '600 30px "Roboto Mono", monospace';
+  ctx.fillText('CONNECT', padX, 932);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '500 38px "Roboto Mono", monospace';
+  ctx.fillText('hello@sayyedasif.com', padX, 1014);
+  ctx.fillStyle = '#e5e7eb';
+  ctx.fillText('github.com/Asifdotexe', padX, 1086);
+  ctx.fillText('linkedin.com/in/sayyedasif', padX, 1158);
 };
 
 const paintStrap = (canvas, image, color) => {
