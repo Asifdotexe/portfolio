@@ -46,7 +46,7 @@ Table 0 defines every term, size tier, and telemetry metric used in this report:
 | 12-Month Retention (%) | Pre-window lines still untouched 12 months later | Higher percentages mean slower annual rewrite/churn rates. |
 | Manifest Dependencies | Direct packages listed in ecosystem manifest files | Measures direct library footprint (excludes lockfile trees). |
 | Bot Commits | Commits authored by `[bot]`, `dependabot`, or `renovate` | Tracks automated dependency/CI maintenance (distinct from AI coding agents). |
-| AI-Attributed Commits | Commits with AI co-author trailers or AI-agent authors | Tracks observable LLM-assisted and agentic coding activity. |
+| AI-Attributed Commits | Commits with AI co-author trailers or AI-agent authors | Tracks observable LLM-assisted and agentic coding activity. (lower bounds misses unsigned IDE autocomplete/edits) |
 | Burstiness / Conventional / Reverts | Monthly commit variance, `feat:`/`fix:` share, and revert share | Measures workflow discipline and rollback rate across AI adoption tiers. |
 
 ## 2. Methodology: Fair Year-over-Year Comparison
@@ -234,6 +234,8 @@ Four of the six hypotheses clear the $p_{\text{adj}} < 0.05$ threshold, but only
 ### 3.7 AI-Attributed Commit Telemetry & Workflow Shifts
 Using zero-blame commit-header telemetry (`ai_commits.parquet`), Figures 11 through 15 break down how AI-attributed commits grew, which agent families appear in public Git trailers, how commit hygiene shifts across Zero-AI, Low-AI, and High-AI repo-months, and which language ecosystems absorbed the most AI-written commits in 2026.
 
+Because this telemetry relies strictly on explicit public Git trailers (`Co-Authored-By`) and agent author metadata, every AI share figure below is a lower bound: unsigned AI-assisted edits, silent IDE autocomplete (e.g., Copilot/Cursor), and repositories that strip AI trailers are not counted.
+
 ![Monthly line chart showing share of commits with AI co-author trailers versus autonomous AI bot authors](assets/images/reports/q42026/wrapped_ai_adoption_surge.png)
 
 *Figure 11: Monthly share of commits with AI co-author trailers versus autonomous AI bot authors.*
@@ -246,6 +248,8 @@ Observable AI-attributed commits climbed from near-zero in early 2025 to a 16.8%
 ![Horizontal bar chart showing observable share of AI coding agents across commit authors and trailers](assets/images/reports/q42026/wrapped_ai_agents_share.png)
 
 *Figure 12: Distribution of observable AI coding agents across commit authors and trailers.*
+
+Claude's high share largely reflects default commit-trailer attribution rather than overall developer adoption.
 
 - **How to read this chart:** The Y-axis lists observable AI agent families, and the X-axis / bar labels show their share of all AI-attributed commits.
 
@@ -268,7 +272,7 @@ High-AI repo-months (>=10% AI commits) show nearly double the `<5m` burst commit
 - **How to read this chart:** The Y-axis lists programming languages and the X-axis compares AI-attributed commit share (%) between mature Pre-2018 repos and newer 2023-2026 repos.
 
 **Interpretation:**
-Across every language group, 2023-2026 repositories adopt AI coding workflows faster than Pre-2018 repositories, led by Python (11.7% vs. 2.9%), Rust (10.9% vs. 6.0%), and TypeScript/JS (10.8% vs. 4.2%). Newer codebases have less legacy code in the way, making it easier to bring in AI tools.
+Across every language group, 2023-2026 repositories show higher signed AI-commit rates than Pre-2018 repositories, led by Python (11.7% vs. 2.9%), Rust (10.9% vs. 6.0%), and TypeScript/JS (10.8% vs. 4.2%). Newer codebases have less legacy code in the way, making it easier to bring in AI tools.
 
 ![Horizontal bar chart ranking programming languages by total AI-attributed commits and ecosystem share in 2026](assets/images/reports/q42026/wrapped_ai_by_language_year.png)
 
@@ -288,7 +292,7 @@ Across 1,547 matched repositories, this 2026 Wrapped report tracks how open-sour
 **Author Takeaways:**
 1. **Mid-to-large active repos and bigger teams churn faster:** Team size (`H3`, $\rho = -0.118$) is the clearest survival driver among our six hypotheses, and 12-month retention fell in `Medium` (84.2% to 79.7%) and `Large` (87.3% to 82.3%) repos while `Small` (86.8%) and `Monorepo` (92.9%) held steady.
 2. **Fast-feedback tooling displaced incumbents across every stack:** Challengers like `ruff`, `fastapi`, `uvicorn`, `pydantic`, `vite`, `vitest`, `playwright`, `zod`, `drizzle`, `axum`, `tracing`, and `gin` gained ground across Python, JS/TS, Rust, and Go, while median direct dependencies climbed to 60.5 packages per repo (mean 100.5).
-3. **AI-assisted commits are common, human-supervised, and have no large standalone survival penalty:** Observable AI commits peaked at 16.8% in October 2026 (mostly human+AI co-authored), with double the conventional-commit share and flat explicit `git revert` rates (0.2%-0.3%). Meanwhile, `H1` ($\delta = -0.068$) and `H5` ($\delta = +0.018$) show that era and typing differences alone have negligible practical effect on 12-month survival.
+3. **AI-assisted commits are common, human-supervised, and have no large standalone survival penalty:** Observable AI commits peaked at 16.8% in October 2026 (mostly human+AI co-authored, signed trailers only; actual AI usage including unsigned IDE edits is higher), with double the conventional-commit share and flat explicit `git revert` rates (0.2%-0.3%). Meanwhile, `H1` ($\delta = -0.068$) and `H5` ($\delta = +0.018$) show that era and typing differences alone have negligible practical effect on 12-month survival.
 
 > Explore the 2026 dataset on [Zenodo](https://doi.org/10.5281/zenodo.25393776), inspect the methodology on [GitHub](https://github.com/Asifdotexe/theseus-dockyard), or follow next year's index at [sayyedasif.com](https://sayyedasif.com).
 
