@@ -141,6 +141,9 @@ Twelve-month source retention split by codebase size in 2026: `Medium (10k-100k)
 | Monorepo (>1M) | 17 | 91.7% | 19 | 92.9% |
 
 ### 3.5 Ecosystem Tooling Migrations and Dependency Footprint
+
+Across Figures 5-8, the Y-axis shows the number of matched repositories declaring each package in their manifests, and the X-axis tracks the snapshot year (2010–2026).
+
 ![Seven-panel small-multiples line chart tracking Python tooling migrations across formatting, type checking, web frameworks, ASGI servers, validation, HTTP clients, and DataFrames](assets/images/reports/q42026/wrapped_migrations_python.png)
 
 *Figure 5: Python ecosystem tooling migrations (2010-2026), showing declared manifest dependencies.*
