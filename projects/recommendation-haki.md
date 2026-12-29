@@ -2,6 +2,7 @@
 title: "RecommendationHaki: Anime Recommendation Engine"
 image: "/assets/images/projects/recommendation-haki.webp"
 alt: "RecommendationHaki"
+description: "Python-based anime recommendation engine powered by NLP."
 category: "models"
 category_desc: "Models"
 github: "Asifdotexe/RecommendationHaki"

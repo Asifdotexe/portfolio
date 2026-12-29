@@ -151,70 +151,84 @@ Completed my Bachelor&#39;s in Data Science and Business Analytics from SDBI, Mu
 ### Elenchus: Fallacy detection engine
 - **URL:** https://asifdotexe.github.io/Elenchus/
 - **GitHub:** https://github.com/Asifdotexe/Elenchus
+- **Description:** Offline debate analysis and fallacy detection engine for live and recorded speech.
 
 
 ### Yoink: LLM Codebase Packer
 - **URL:** https://pypi.org/project/yoinky/
 - **GitHub:** https://github.com/Asifdotexe/yoink
+- **Description:** CLI tool that packs a codebase into Markdown for LLM context with secret masking and dependency graphs.
 
 
 ### Doh: Nerdy conversation starter
 - **URL:** https://asifdotexe.github.io/doh/
 - **GitHub:** https://github.com/Asifdotexe/doh
+- **Description:** Spark an argument. Realize you&#39;re wrong. Say the word.
 
 
 ### Ship of Theseus: Software Entropy Visualizer
 - **URL:** https://theseus.asifdotexe.workers.dev/
 - **GitHub:** https://github.com/Asifdotexe/Theseus
+- **Description:** Monthly pulse on software entropy — does a codebase remain the same if every line is replaced?
 
 
 ### Second Brain: Personal Knowledge Base
 - **URL:** https://second-brain.asifdotexe.workers.dev/
+- **Description:** Personal knowledge base and second brain.
 
 
 ### LittleLogger: ML Tracking Decorator
 - **URL:** https://pypi.org/project/littlelogger/
 - **GitHub:** https://github.com/Asifdotexe/LittleLogger
+- **Description:** Zero-setup decorator for logging ML experiments to JSONL in notebooks.
 
 
 ### Python vs Cython Benchmarking
 - **URL:** https://github.com/Asifdotexe/playground-repo/blob/main/code/issue-9-as-cpython-benchmark.ipynb
 - **GitHub:** https://github.com/Asifdotexe/playground-repo
+- **Description:** Performance benchmarks comparing pure Python and compiled Cython execution.
 
 
 ### SERPENT: Code to flowchart application
 - **URL:** https://serpent.streamlit.app/
 - **GitHub:** https://github.com/Asifdotexe/SERPENT
+- **Description:** Syntactic extraction and rendering of Python&#39;s end-to-end node trees.
 
 
 ### QuickVU: No-code data tool
 - **URL:** https://quickvu.streamlit.app/
 - **GitHub:** https://github.com/Asifdotexe/QuickVU
+- **Description:** No-code Streamlit toolkit for quick data cleaning, analysis, and visualization.
 
 
 ### DORA: EDA Report Automator
 - **URL:** https://asifdotexe.github.io/DORA/
 - **GitHub:** https://github.com/Asifdotexe/DORA
+- **Description:** Automates exploratory data analysis with one-click statistics, visualizations, and reports.
 
 
 ### RecommendationHaki: Anime Recommendation Engine
 - **URL:** https://recommendation-haki.streamlit.app/
 - **GitHub:** https://github.com/Asifdotexe/RecommendationHaki
+- **Description:** Python-based anime recommendation engine powered by NLP.
 
 
 ### Natural LangWiz: NLP Learning Repository
 - **URL:** https://github.com/Asifdotexe/Natural-LangWiz
 - **GitHub:** https://github.com/Asifdotexe/Natural-LangWiz
+- **Description:** Jupyter notebooks exploring NLP from text preprocessing and sentiment analysis to transformers.
 
 
 ### Open See Wee: Computer Vision Repository
 - **URL:** https://github.com/Asifdotexe/open-see-wee
 - **GitHub:** https://github.com/Asifdotexe/open-see-wee
+- **Description:** Experiments and learning notes for computer vision with OpenCV.
 
 
 ### Sentimental Scoring Model on Amazon Reviews
 - **URL:** https://github.com/Asifdotexe/nlp-sentimental-analysis-on-amazon-reviews
 - **GitHub:** https://github.com/Asifdotexe/nlp-sentimental-analysis-on-amazon-reviews
+- **Description:** Sentiment scoring and NLP analysis pipeline for Amazon product reviews.
 
 ### ghpm: GitHub Project Management Pipeline
 - **URL:** https://sayyedasif.com/journals/ghpm-dashboard/

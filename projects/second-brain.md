@@ -2,6 +2,7 @@
 title: "Second Brain: Personal Knowledge Base"
 image: "/assets/images/projects/second-brain.webp"
 alt: "Second Brain"
+description: "Personal knowledge base and second brain."
 category: "knowledge"
 category_desc: "Knowledge"
 github: "Asifdotexe/second-brain"

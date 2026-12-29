@@ -2,6 +2,7 @@
 title: "QuickVU: No-code data tool"
 image: "/assets/images/projects/quickvu.webp"
 alt: "QuickVU"
+description: "No-code Streamlit toolkit for quick data cleaning, analysis, and visualization."
 category: "tools"
 category_desc: "Tools"
 github: "Asifdotexe/QuickVU"

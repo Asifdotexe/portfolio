@@ -2,6 +2,7 @@
 title: "Natural LangWiz: NLP Learning Repository"
 image: "/assets/images/projects/natural-langwiz.webp"
 alt: "Natural LangWiz"
+description: "Jupyter notebooks exploring NLP from text preprocessing and sentiment analysis to transformers."
 category: "knowledge"
 category_desc: "Knowledge"
 github: "Asifdotexe/Natural-LangWiz"

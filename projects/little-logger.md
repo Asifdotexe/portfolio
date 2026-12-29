@@ -2,6 +2,7 @@
 title: "LittleLogger: ML Tracking Decorator"
 image: "/assets/images/projects/little-logger.webp"
 alt: "LittleLogger"
+description: "Zero-setup decorator for logging ML experiments to JSONL in notebooks."
 category: "tools"
 category_desc: "Tools"
 github: "Asifdotexe/LittleLogger"

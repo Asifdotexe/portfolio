@@ -2,6 +2,7 @@
 title: "Ship of Theseus: Software Entropy Visualizer"
 image: "/assets/images/projects/theseus.webp"
 alt: "Ship of Theseus"
+description: "Monthly pulse on software entropy — does a codebase remain the same if every line is replaced?"
 category: "analytics"
 category_desc: "Analytics"
 github: "Asifdotexe/Theseus"

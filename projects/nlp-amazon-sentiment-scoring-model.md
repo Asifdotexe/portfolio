@@ -2,6 +2,7 @@
 title: "Sentimental Scoring Model on Amazon Reviews"
 image: "/assets/images/projects/nlp-amazon-sentiment-scoring-model.webp"
 alt: "Amazon Sentiment Analysis"
+description: "Sentiment scoring and NLP analysis pipeline for Amazon product reviews."
 category: "models"
 category_desc: "Models"
 github: "Asifdotexe/nlp-sentimental-analysis-on-amazon-reviews"
