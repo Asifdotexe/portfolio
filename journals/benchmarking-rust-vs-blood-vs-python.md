@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Bleeding on an 8 GB Laptop: Benchmarking Blood vs. Rust and Python"
+title: "Bleeding on an 8 GB laptop: benchmarking Blood vs. Rust and Python"
 author: Asif Sayyed
 date: 2026-12-30
 excerpt: "An honest benchmark and agentic friction log comparing pre-alpha Blood 0.0.26 against Rust and Python across three CLI workloads and an edit-check-test loop."
