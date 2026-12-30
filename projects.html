@@ -23,11 +23,18 @@ permalink: /projects/
         <button type="button" class="bm-filter-btn" data-filter-btn data-filter="knowledge">Knowledge</button>
     </div>
 
-    <div class="bm-work-list" id="project-list">
+    <div class="bm-work-list" id="project-list" data-work-list>
+        <div class="bm-work-items">
         {% for projectItem in collections.projects | reverse %}
         {% set project = projectItem.data %}
         {% set primaryUrl = project.deployment_url if project.deployment_url else (('https://github.com/' + project.github) if not project.is_private else null) %}
-        <div class="bm-work-item" data-filter-item data-category="{{ project.category | default('tools') | lower }}">
+        <div class="bm-work-item"
+             data-filter-item
+             data-category="{{ project.category | default('tools') | lower }}"
+             data-work-index="{{ loop.index0 }}"
+             data-work-image="{{ project.image }}"
+             data-work-title="{{ project.title }}"
+             data-work-desc="{{ project.description or project.alt }}">
             <div class="bm-work-head">
                 <p class="bm-exp-company">
                     {% if primaryUrl %}
@@ -37,29 +44,54 @@ permalink: /projects/
                     {% endif %}
                 </p>
                 {% if project.github and project_versions[project.github] %}
-                <span class="bm-version-pill">{{ project_versions[project.github] }}</span>
+                <span class="bm-version-pill">
+                    <svg class="bm-version-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    <span>{{ project_versions[project.github] }}</span>
+                </span>
+                {% endif %}
+                {% if project.is_private %}
+                <span class="bm-version-pill bm-version-pill--private">
+                    <svg class="bm-version-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Private</span>
+                </span>
                 {% endif %}
             </div>
             <div class="bm-work-links">
                 {% if project.deployment_url %}
-                <a href="{{ project.deployment_url }}" target="_blank" rel="noopener noreferrer">Live</a>
+                <a href="{{ project.deployment_url }}" target="_blank" rel="noopener noreferrer" aria-label="Live" data-tooltip="Live">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </a>
                 {% else %}
-                <span class="bm-work-btn is-disabled" aria-disabled="true">Live</span>
+                <span class="bm-work-btn is-disabled" aria-disabled="true" aria-label="Live" data-tooltip="Live">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
                 {% endif %}
                 {% if project.github and not project.is_private %}
-                <a href="https://github.com/{{ project.github }}" target="_blank" rel="noopener noreferrer">Code</a>
+                <a href="https://github.com/{{ project.github }}" target="_blank" rel="noopener noreferrer" aria-label="Code" data-tooltip="Code">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </a>
                 {% else %}
-                <span class="bm-work-btn is-disabled" aria-disabled="true">Code</span>
+                <span class="bm-work-btn is-disabled" aria-disabled="true" aria-label="Code" data-tooltip="Code">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
                 {% endif %}
                 {% if project.doc_link %}
-                <a href="{{ project.doc_link }}" target="_blank" rel="noopener noreferrer">Docs</a>
+                <a href="{{ project.doc_link }}" target="_blank" rel="noopener noreferrer" aria-label="Docs" data-tooltip="Docs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </a>
                 {% else %}
-                <span class="bm-work-btn is-disabled" aria-disabled="true">Docs</span>
+                <span class="bm-work-btn is-disabled" aria-disabled="true" aria-label="Docs" data-tooltip="Docs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </span>
                 {% endif %}
                 {% if project.journal_link %}
-                <a href="{{ project.journal_link }}" {% if not project.journal_link.startsWith('/') %}target="_blank" rel="noopener noreferrer"{% endif %}>Journal</a>
+                <a href="{{ project.journal_link }}" {% if not project.journal_link.startsWith('/') %}target="_blank" rel="noopener noreferrer"{% endif %} aria-label="Journal" data-tooltip="Journal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </a>
                 {% else %}
-                <span class="bm-work-btn is-disabled" aria-disabled="true">Journal</span>
+                <span class="bm-work-btn is-disabled" aria-disabled="true" aria-label="Journal" data-tooltip="Journal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </span>
                 {% endif %}
             </div>
             {% if project.description %}
@@ -67,5 +99,14 @@ permalink: /projects/
             {% endif %}
         </div>
         {% endfor %}
+        </div>
+        <div class="bm-work-rail" data-work-rail aria-hidden="true">
+            <div class="bm-work-preview" data-work-preview>
+                <div class="bm-work-preview-frame">
+                    <img src="" alt="" data-work-preview-img />
+                </div>
+                <p class="bm-work-preview-desc" data-work-preview-desc></p>
+            </div>
+        </div>
     </div>
 </section>

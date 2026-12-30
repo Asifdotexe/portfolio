@@ -2,6 +2,7 @@
 title: "Elenchus: Fallacy detection engine"
 image: "/assets/images/projects/elenchus.webp"
 alt: "Elenchus: Real-time Socratic debate analysis and fallacy detection engine."
+description: "Offline debate analysis and fallacy detection engine for live and recorded speech."
 category: "models" # tools | models | analytics | knowledge
 category_desc: "Tools"
 github: "Asifdotexe/Elenchus"

@@ -1029,6 +1029,13 @@ ul, ol {
   gap: 1.5rem;
 }
 
+.bm-work-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
 .bm-work-item {
   display: flex;
   flex-direction: column;
@@ -1037,9 +1044,10 @@ ul, ol {
 
 .bm-work-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
 }
 
 .bm-work-desc {
@@ -1057,13 +1065,21 @@ ul, ol {
 
 .bm-work-links a,
 .bm-work-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 9999px;
-  padding: 0.125rem 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  padding: 0.35rem 0.65rem;
   color: var(--gray-600);
   border: 1px solid var(--gray-200);
   transition: border-color var(--transition), color var(--transition);
+}
+
+.bm-work-links svg {
+  width: 15px;
+  height: 15px;
+  display: block;
 }
 
 .bm-work-links a:hover {
@@ -1077,19 +1093,143 @@ ul, ol {
   background-color: var(--gray-50);
   opacity: 0.7;
   cursor: default;
-  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bm-work-links [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(2px);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background-color: var(--gray-900);
+    color: var(--bg-white);
+    font-size: 0.75rem;
+    line-height: 1.1;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition), transform var(--transition);
+    z-index: 20;
+  }
+
+  .bm-work-links [data-tooltip]:hover::after,
+  .bm-work-links [data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 .bm-version-pill {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
   flex-shrink: 0;
   border-radius: 9999px;
-  padding: 0.05rem 0.55rem;
+  padding: 0.08rem 0.55rem;
   font-size: 0.75rem;
   line-height: 1.25rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--blue-500);
-  background-color: var(--blue-100);
+  background-color: var(--pill-blue);
+}
+
+.bm-version-pill--private {
+  color: var(--gray-600);
+  background-color: var(--gray-100);
+}
+
+.bm-work-version-icon,
+.bm-version-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.bm-work-rail,
+.bm-work-preview {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1180px) {
+  .bm-work-desc {
+    display: none;
+  }
+
+  .bm-work-items {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .bm-work-head {
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    padding: 0.25rem 0.6rem;
+    margin: -0.25rem -0.6rem;
+    border-radius: 9999px;
+    transition: background-color var(--transition), box-shadow var(--transition);
+  }
+
+  .bm-work-item.is-active .bm-work-head {
+    background-color: var(--gray-50);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 0 0 1px var(--gray-200);
+  }
+
+  [data-work-list] {
+    position: relative;
+  }
+
+  .bm-work-rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: clamp(18rem, 26vw, 25rem);
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .bm-work-preview {
+    display: block;
+    position: sticky;
+    top: max(5.5rem, calc(50vh - 9rem));
+    transform: translateY(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bm-work-preview.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bm-work-preview-frame {
+    border-radius: 0.85rem;
+    overflow: hidden;
+    background-color: var(--gray-100);
+    border: 1px solid var(--gray-200);
+    box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.14);
+    aspect-ratio: 16 / 10;
+  }
+
+  .bm-work-preview-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bm-work-preview-desc {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--gray-500);
+  }
 }
 
 /* Filter Bar */

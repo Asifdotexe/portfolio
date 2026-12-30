@@ -501,10 +501,84 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const initWorkPreview = () => {
+    const workList = document.querySelector('[data-work-list]');
+    const rail = document.querySelector('[data-work-rail]');
+    const preview = document.querySelector('[data-work-preview]');
+    if (!workList || !rail || !preview) return;
+
+    const imgEl = preview.querySelector('[data-work-preview-img]');
+    const descEl = preview.querySelector('[data-work-preview-desc]');
+    const items = Array.from(workList.querySelectorAll('[data-work-index]'));
+    const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1180px)');
+    let preloaded = false;
+
+    const preloadImages = () => {
+      if (preloaded) return;
+      preloaded = true;
+      items.forEach((item) => {
+        if (item.dataset.workImage) {
+          const img = new Image();
+          img.src = item.dataset.workImage;
+        }
+      });
+    };
+
+    const getPreviewLeft = () => {
+      const listRect = workList.getBoundingClientRect();
+      let maxRight = 0;
+      items.forEach((item) => {
+        const head = item.querySelector('.bm-work-head');
+        if (!head) return;
+        Array.from(head.children).forEach((child) => {
+          const r = child.getBoundingClientRect().right - listRect.left;
+          if (r > maxRight) maxRight = r;
+        });
+      });
+      return Math.ceil(maxRight + 48);
+    };
+
+    const showPreview = (item) => {
+      if (!pointerQuery.matches) return;
+      preloadImages();
+      items.forEach((el) => el.classList.toggle('is-active', el === item));
+      rail.style.left = `${getPreviewLeft()}px`;
+      if (imgEl && item.dataset.workImage) {
+        if (imgEl.getAttribute('src') !== item.dataset.workImage) {
+          imgEl.src = item.dataset.workImage;
+        }
+        imgEl.alt = item.dataset.workTitle || '';
+      }
+      if (descEl) {
+        descEl.textContent = item.dataset.workDesc || '';
+      }
+      preview.classList.add('is-visible');
+    };
+
+    const hidePreview = () => {
+      items.forEach((el) => el.classList.remove('is-active'));
+      preview.classList.remove('is-visible');
+    };
+
+    items.forEach((item) => {
+      const trigger = item.querySelector('.bm-exp-company');
+      if (!trigger) return;
+      trigger.addEventListener('mouseenter', () => showPreview(item));
+      trigger.addEventListener('mouseleave', hidePreview);
+      trigger.addEventListener('focusin', () => showPreview(item));
+      trigger.addEventListener('focusout', hidePreview);
+    });
+
+    pointerQuery.addEventListener('change', (e) => {
+      if (!e.matches) hidePreview();
+    });
+  };
+
   initSplitHero();
   initTrueFocus();
   initBlurText();
   initScrollReveal();
   initCountUp();
   initClickSpark();
+  initWorkPreview();
 });

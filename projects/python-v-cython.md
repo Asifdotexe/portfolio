@@ -2,6 +2,7 @@
 title: "Python vs Cython Benchmarking"
 image: "/assets/images/projects/python-v-cython.webp"
 alt: "Python vs Cython Benchmarking"
+description: "Performance benchmarks comparing pure Python and compiled Cython execution."
 category: "knowledge"
 category_desc: "Knowledge"
 github: "Asifdotexe/playground-repo"

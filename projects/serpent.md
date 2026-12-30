@@ -2,6 +2,7 @@
 title: "SERPENT: Code to flowchart application"
 image: "/assets/images/projects/serpent.webp"
 alt: "SERPENT"
+description: "Syntactic extraction and rendering of Python's end-to-end node trees."
 category: "tools"
 category_desc: "Tools"
 github: "Asifdotexe/SERPENT"

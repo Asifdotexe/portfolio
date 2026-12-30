@@ -2,6 +2,7 @@
 title: "Yoink: LLM Codebase Packer"
 image: "/assets/images/projects/yoink.webp"
 alt: "Yoink"
+description: "CLI tool that packs a codebase into Markdown for LLM context with secret masking and dependency graphs."
 category: "tools"
 category_desc: "Tools"
 github: "Asifdotexe/yoink"

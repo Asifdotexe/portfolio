@@ -36,6 +36,7 @@ Asif Sayyed works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, In
 
 ## Blogs & Technical Journals
 
+- Bleeding on an 8 GB Laptop: Benchmarking Blood vs. Rust and Python -> https://sayyedasif.com/journals/bloodtest/
 - Project Theseus: Setting the ship sail -> https://sayyedasif.com/journals/setting-the-ship-sail/
 - Reproducing: Deep Residual Learning for Image Recognition -> https://sayyedasif.com/journals/reproducing-deep-residual-learning-for-image-recognition/
 - Saving the sinking ship: Project Theseus -> https://sayyedasif.com/journals/fixing-ship-of-theseus/
@@ -56,20 +57,20 @@ Asif Sayyed works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, In
 
 ## Projects
 
-- Elenchus: Fallacy detection engine -> https://asifdotexe.github.io/Elenchus/
-- Yoink: LLM Codebase Packer -> https://pypi.org/project/yoinky/
-- Doh: Nerdy conversation starter -> https://asifdotexe.github.io/doh/
-- Ship of Theseus: Software Entropy Visualizer -> https://theseus.asifdotexe.workers.dev/
-- Second Brain: Personal Knowledge Base -> https://second-brain.asifdotexe.workers.dev/
-- LittleLogger: ML Tracking Decorator -> https://pypi.org/project/littlelogger/
-- Python vs Cython Benchmarking -> https://github.com/Asifdotexe/playground-repo/blob/main/code/issue-9-as-cpython-benchmark.ipynb
-- SERPENT: Code to flowchart application -> https://serpent.streamlit.app/
-- QuickVU: No-code data tool -> https://quickvu.streamlit.app/
-- DORA: EDA Report Automator -> https://asifdotexe.github.io/DORA/
-- RecommendationHaki: Anime Recommendation Engine -> https://recommendation-haki.streamlit.app/
-- Natural LangWiz: NLP Learning Repository -> https://github.com/Asifdotexe/Natural-LangWiz
-- Open See Wee: Computer Vision Repository -> https://github.com/Asifdotexe/open-see-wee
-- Sentimental Scoring Model on Amazon Reviews -> https://github.com/Asifdotexe/nlp-sentimental-analysis-on-amazon-reviews
+- Elenchus: Fallacy detection engine -> https://asifdotexe.github.io/Elenchus/: Offline debate analysis and fallacy detection engine for live and recorded speech.
+- Yoink: LLM Codebase Packer -> https://pypi.org/project/yoinky/: CLI tool that packs a codebase into Markdown for LLM context with secret masking and dependency graphs.
+- Doh: Nerdy conversation starter -> https://asifdotexe.github.io/doh/: Spark an argument. Realize you&#39;re wrong. Say the word.
+- Ship of Theseus: Software Entropy Visualizer -> https://theseus.asifdotexe.workers.dev/: Monthly pulse on software entropy — does a codebase remain the same if every line is replaced?
+- Second Brain: Personal Knowledge Base -> https://second-brain.asifdotexe.workers.dev/: Personal knowledge base and second brain.
+- LittleLogger: ML Tracking Decorator -> https://pypi.org/project/littlelogger/: Zero-setup decorator for logging ML experiments to JSONL in notebooks.
+- Python vs Cython Benchmarking -> https://github.com/Asifdotexe/playground-repo/blob/main/code/issue-9-as-cpython-benchmark.ipynb: Performance benchmarks comparing pure Python and compiled Cython execution.
+- SERPENT: Code to flowchart application -> https://serpent.streamlit.app/: Syntactic extraction and rendering of Python&#39;s end-to-end node trees.
+- QuickVU: No-code data tool -> https://quickvu.streamlit.app/: No-code Streamlit toolkit for quick data cleaning, analysis, and visualization.
+- DORA: EDA Report Automator -> https://asifdotexe.github.io/DORA/: Automates exploratory data analysis with one-click statistics, visualizations, and reports.
+- RecommendationHaki: Anime Recommendation Engine -> https://recommendation-haki.streamlit.app/: Python-based anime recommendation engine powered by NLP.
+- Natural LangWiz: NLP Learning Repository -> https://github.com/Asifdotexe/Natural-LangWiz: Jupyter notebooks exploring NLP from text preprocessing and sentiment analysis to transformers.
+- Open See Wee: Computer Vision Repository -> https://github.com/Asifdotexe/open-see-wee: Experiments and learning notes for computer vision with OpenCV.
+- Sentimental Scoring Model on Amazon Reviews -> https://github.com/Asifdotexe/nlp-sentimental-analysis-on-amazon-reviews: Sentiment scoring and NLP analysis pipeline for Amazon product reviews.
 - ghpm: GitHub Project Management Pipeline -> https://sayyedasif.com/journals/ghpm-dashboard/: Automated pipeline aggregating open issues, pending PRs, and cross-repo tasks across 30+ distributed GitHub repositories into a static GitHub Pages dashboard.
 
 ## Awards & Recognition
