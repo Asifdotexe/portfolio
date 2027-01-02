@@ -36,6 +36,7 @@ Asif Sayyed works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, In
 
 ## Blogs & Technical Journals
 
+- DORA: When your EDA lies to linear regression -> https://sayyedasif.com/journals/dora-linear-regression-assumptions-python-numpy/
 - DORA: Picking the right target column without training a model -> https://sayyedasif.com/journals/dora-auto-detect-target-column-tabular-data/
 - DORA: Subtracting until it&#39;s fast -> https://sayyedasif.com/journals/dora-speeding-up-matplotlib-pandas-pipeline/
 - My 2.7 MB markdown second brain had a 123 MB git repo -> https://sayyedasif.com/journals/scaling-markdown-second-brain/

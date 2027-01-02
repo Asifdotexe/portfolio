@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Reports
-description: Self-published technical reports, whitepapers, and deep-dive research notes by Asif Sayyed.
+description: Long-form technical reports, benchmarks, and research notes published independently by Asif Sayyed.
 permalink: /reports/
 ---
 
@@ -10,7 +10,7 @@ permalink: /reports/
         Self-published <span class="bm-serif-i bm-blue">reports</span>
     </h1>
     <div class="bm-prose-stack">
-        <p>Long-form technical reports, empirical benchmarks, and deep-dive research notes I publish independently.</p>
+        <p>Long-form technical reports, benchmarks, and research notes I publish on my own.</p>
     </div>
 </section>
 
@@ -54,7 +54,7 @@ permalink: /reports/
                                 {% if report.data.pdf_url %}
                                 <a href="{{ report.data.pdf_url }}" target="_blank" rel="noopener noreferrer" class="bm-tag-pill bm-tag-pill--gray">PDF &nearr;</a>
                                 {% endif %}
-                                <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
+                                <time class="bm-entry-date" datetime="{{ reportDate | isoDate }}" title="{{ reportDate | isoDate }}">{{ reportDate | shortDate }}</time>
                                 {%- set shownReportTag = false %}
                                 {%- for tag in report.data.tags %}
                                 {%- if tag != "reports" and tag != "theseus-index" and not shownReportTag %}

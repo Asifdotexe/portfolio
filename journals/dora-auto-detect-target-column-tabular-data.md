@@ -35,6 +35,8 @@ All of that logic lives in `suggest_targets` inside [src/dora/target_suggester.p
 
 ## First principles: what makes a good target column?
 
+A good target column is non-trivial (not a unique ID, constant, or mostly empty) and is strongly explained by multiple other columns in the table.
+
 Imagine a table of house listings. Some columns are useless to predict:
 - **Row IDs** (`user_id`, `order_uuid`), because every row is unique. You cannot learn a pattern from a random serial number.
 - **Constants**, where every single row has the exact same value. There is nothing to predict.
@@ -46,9 +48,9 @@ If I know a house's square footage and neighborhood, my guess about its `price` 
 
 So the whole problem boils down to one question: **for any column Y, how much does knowing another column X shrink our guessing error about Y?**
 
-## One idea, three simple measurements
+## How do you score target columns without training a model?
 
-Because columns come in two flavors (continuous numbers like `charges`, and categories like `Survived` or `region`), we need three ways to measure "how much does X explain Y?" The neat part is that all three output a score on the exact same **0 to 1 scale**, where `0` means "useless" and `1` means "perfectly explains it."
+Measure how much each feature $X$ shrinks your guessing error about a candidate target $Y$ on a shared **0 to 1 scale** using three statistical scores: $R^2$ for number-vs-number, ANOVA $\eta^2$ for category-vs-number, and Cramér's $V^2$ for category-vs-category (`0` means useless, `1` means perfectly explains it).
 
 ![categorical-vs-numerical](assets/notes_assets/dora-412/categorical-vs-quantitative-data.png)
 
@@ -92,7 +94,9 @@ If 38% of all passengers survived overall, then under "no connection," roughly 3
 
 ![Side-by-side Titanic Pclass vs Survived table comparing expected coin-flip counts against actual counts](assets/notes_assets/dora-412/cramers_v2_titanic.png)
 
-## Combining the clues without getting tricked by one fluke
+## How do you rank target columns without getting tricked by duplicate features?
+
+Blend each candidate's single strongest predictor score with the average of its top 3 predictors, so a real target supported by multiple features beats a one-off twin column.
 
 If column $Y$ has a `0.95` link to one twin column (like `price_usd` and `price_eur`) and zero relationship to the other 20 columns, is it a great target? Probably not. A real target like `charges` or `Survived` usually has multiple features helping explain it.
 
@@ -102,7 +106,9 @@ $$\text{base\_score} = 0.4 \cdot s_{(1)} + 0.6 \cdot \frac{1}{k}\sum_{i=1}^{k} s
 
 To keep this fast on 100,000+ rows, DORA takes a **zero-copy strided slice** (`df.iloc[::stride].iloc[:2500]`) {% sidenote "strided-slice" %}Instead of calling `df.sample(2500)` which copies memory and allocates random indices, stepping through every Nth row with `::stride` touches at most 2,500 rows in place and finishes in under 50ms. Trade-off: if a table happens to be sorted in a repeating cycle matching `stride`, random sampling would be safer, though most real CSVs are not periodic.{% endsidenote %}.
 
-## The Titanic bug that taught me a lesson
+## Why pure correlation ranks price columns above binary targets (and how to fix it)
+
+Pure correlation often ranks continuous proxy columns like `Fare` above `{0, 1}` outcomes like `Survived`, so adding a small `+0.07` structural prior for clean binary columns fixes the tie-breaker without hardcoding column names.
 
 When I first ran this pure math ranking on `titantic.csv` {% sidenote "titanic-typo" %}Yes, the sample file in the repo is literally spelled `titantic.csv`. I kept the filename so existing tests would not break, and it haunts me every time I type it.{% endsidenote %}, I expected `Survived` to win easily.
 

@@ -25,7 +25,7 @@ permalink: /projects/
 
     <div class="bm-work-list" id="project-list" data-work-list>
         <div class="bm-work-items">
-        {% for projectItem in collections.projects | reverse %}
+        {% for projectItem in collections.projects | sortByLastUpdated(last_updated) %}
         {% set project = projectItem.data %}
         {% set primaryUrl = project.deployment_url if project.deployment_url else (('https://github.com/' + project.github) if not project.is_private else null) %}
         <div class="bm-work-item"

@@ -26,7 +26,9 @@ Before this cleanup, running DORA on a 100,000-row by 30-column dataset took 34.
 
 I intentionally stopped at 10.94 seconds instead of chasing a fake 10x, and most of that speedup came from measuring first and deleting things second.
 
-## Step 1: Stop guessing and measure with `cProfile`
+## How to find bottlenecks in a slow pandas and Matplotlib pipeline
+
+Profile the full run with Python's `cProfile` before rewriting code—on a 100k x 30 dataset, profiling immediately exposed two bottlenecks: rendering 30 tiny sparklines as Matplotlib PNGs and passing raw 100k-row Series into every chart.
 
 When something feels slow, my worst habit is guessing which function looks ugly and rewriting it. Usually I am wrong. So this time I ran Python's built-in profiler, `cProfile` {% sidenote "cprofile-def" %}In simpler terms, a profiler is a stopwatch attached to every function in your program. Instead of telling you the whole trip took 34 seconds, it tells you "you spent 14 seconds tying your shoes and 12 seconds waiting at one red light."{% endsidenote %}, on a 100,000-row by 30-column benchmark dataset.
 
@@ -65,7 +67,7 @@ Pre-aggregating histograms, value counts, and group statistics in NumPy/pandas b
 
 ![Before vs after stage timings on 100k x 30 dataset](assets/notes_assets/dora-412/before_vs_after_stages.png)
 
-## Why I stopped at 3.1x (the `libpng` ceiling)
+## Why Matplotlib hits a libpng ceiling around 140ms per chart
 
 Once the end-to-end time hit **10.94 seconds**, I profiled again to see if I could push it down to 2 seconds.
 
@@ -79,7 +81,7 @@ Knowing where the floor sits saved me from writing fragile multiprocessing hacks
 
 ![Speedup summary across DORA pipeline stages](assets/notes_assets/dora-412/speedup_summary.png)
 
-## Step 2: Subtracting 29 packages and ~150 lines of "helpful" wrappers
+## How to shrink Python CLI install size by removing wrapper dependencies
 
 Performance was only half the story. The repo also carried a lot of weight that had accumulated over time:
 
@@ -90,7 +92,7 @@ Performance was only half the story. The repo also carried a lot of weight that 
 
 Altogether, the lockfile went from **103 packages down to 74**. Anyone trying DORA in the terminal with `uvx --from dora-eda dora` no longer has to pull down Streamlit and its web stack just to inspect a CSV.
 
-## Step 3: Interface craft (and the bugs that humbled me)
+## How to prevent terminal overflow and async race conditions in a Textual TUI
 
 I also rebuilt the Streamlit web UI, the HTML report, the docs site, and the Textual TUI around one rule: remove clutter until every screen fits cleanly and tells you what to do next.
 

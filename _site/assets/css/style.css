@@ -2240,6 +2240,20 @@ label.margin-toggle:not(.sidenote-number) {
   }
 }
 
+.ed-related {
+  margin-top: 3.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--gray-100);
+}
+
+.ed-related-title {
+  font-family: var(--ff-serif);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--gray-900);
+  margin-bottom: 0.75rem;
+}
+
 /* === PARTIAL: responsive.css === */
 @media (max-width: 640px) {
   .bm-hero,

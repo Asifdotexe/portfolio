@@ -33,7 +33,7 @@ permalink: /blogs/
                         <div class="bm-entry-row">
                             <a href="{{ post.url }}" class="bm-entry-title">{{ post.data.title }}</a>
                             <div class="bm-entry-meta">
-                                <span class="bm-entry-date">{{ postDate | shortDate }}</span>
+                                <time class="bm-entry-date" datetime="{{ postDate | isoDate }}" title="{{ postDate | isoDate }}">{{ postDate | shortDate }}</time>
                                 {%- for tag in post.data.tags %}
                                 {%- if tag != "blogs" and tag != "journals" and loop.index0 == 1 %}
                                 <a href="/blogs/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>

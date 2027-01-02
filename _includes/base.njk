@@ -21,13 +21,21 @@
         <meta name="keywords" content="{{ site.keywords }}" />
         <meta name="author" content="{{ site.author }}" />
         <meta name="theme-color" content="#0e63ff" />
+        {% if page.url == '/404.html' %}
+        <meta name="robots" content="noindex, nofollow" />
+        {% elif robots %}
+        <meta name="robots" content="{{ robots }}" />
+        {% else %}
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large"
         />
+        {% endif %}
         <meta name="language" content="English" />
         <meta name="format-detection" content="telephone=no" />
+        {% if page.url != '/404.html' %}
         <link rel="canonical" href="{{ pageUrl }}" />
+        {% endif %}
 
         <!-- Google Search Console verification -->
         <meta
@@ -170,6 +178,8 @@
                 "sameAs": [
                     "https://github.com/Asifdotexe",
                     "https://www.linkedin.com/in/sayyedasif/",
+                    "https://pypi.org/user/asifsayyed/",
+                    "https://huggingface.co/AsifSayyed",
                     "https://medium.com/@asifdotexe",
                     "https://dev.to/asifdotexe",
                     "https://kc7cyber.com/profile/asifdotexe"
