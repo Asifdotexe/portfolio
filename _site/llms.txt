@@ -36,6 +36,8 @@ Asif Sayyed works at Marsh's Cyber Risk Intelligence Center (CRIC) in Mumbai, In
 
 ## Blogs & Technical Journals
 
+- DORA: Subtracting until it&#39;s fast -> https://sayyedasif.com/journals/dora-exploratory-tool-optimizations/
+- My 2.7 MB markdown second brain had a 123 MB git repo -> https://sayyedasif.com/journals/scaling-markdown-second-brain/
 - Bleeding on an 8 GB laptop: benchmarking Blood vs. Rust and Python -> https://sayyedasif.com/journals/benchmarking-rust-vs-blood-vs-python/
 - Project Theseus: Setting the ship sail -> https://sayyedasif.com/journals/setting-the-ship-sail/
 - Reproducing: Deep Residual Learning for Image Recognition -> https://sayyedasif.com/journals/reproducing-deep-residual-learning-for-image-recognition/
