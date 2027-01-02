@@ -30,8 +30,29 @@ layout: base.njk
     <div class="ed-prose">
         {{ content | safe }}
     </div>
+
+    {% if backUrl != '/reports/' and backUrl != '/reports/theseus-index/' %}
+    {% set related = collections.writings | relatedWritings(page.url, tags, 3) %}
+    {% if related.length %}
+    <nav class="ed-related" aria-label="Related writings">
+        <h2 class="ed-related-title">Related Writings</h2>
+        <ul class="bm-entry-list">
+            {% for rel in related %}
+            {% set relDate = rel.data.date if rel.data.date else rel.date %}
+            <li class="bm-entry-row">
+                <a href="{{ rel.url }}" class="bm-entry-link">
+                    <span class="bm-entry-title">{{ rel.data.title }}</span>
+                    <time class="bm-entry-date" datetime="{{ relDate | isoDate }}" title="{{ relDate | isoDate }}">{{ relDate | shortDate }}</time>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </nav>
+    {% endif %}
+    {% endif %}
 </article>
 
+{% if backUrl != '/reports/' and backUrl != '/reports/theseus-index/' %}
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -40,27 +61,15 @@ layout: base.njk
     "description": {{ (description or excerpt or summary or title or "") | dump | safe }},
     "image": "{% if image %}{{ site.url }}{{ image }}{% else %}{{ site.url }}{{ site.defaultImage }}{% endif %}",
     {% if date %}"datePublished": "{{ date | isoDate }}",{% endif %}
-    "author": {
-        "@type": "Person",
-        "name": "{{ site.author }}",
-        "url": "{{ site.url }}/"
-    },
-    "publisher": {
-        "@type": "Person",
-        "name": "{{ site.author }}",
-        "url": "{{ site.url }}/"
-    },{% if backUrl == '/reports/theseus-index/' %}
-    "isPartOf": {
-        "@type": "CollectionPage",
-        "name": "The Theseus Index",
-        "url": "{{ site.url }}/reports/theseus-index/"
-    },{% endif %}
+    "author": { "@id": "{{ site.url }}/#person" },
+    "publisher": { "@id": "{{ site.url }}/#person" },
     "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "{{ site.url }}{{ page.url }}"
     }
 }
 </script>
+{% endif %}
 {% if backUrl == '/reports/theseus-index/' %}
 <script type="application/ld+json">
 {
@@ -71,6 +80,18 @@ layout: base.njk
         { "@type": "ListItem", "position": 2, "name": "Reports", "item": "{{ site.url }}/reports/" },
         { "@type": "ListItem", "position": 3, "name": "The Theseus Index", "item": "{{ site.url }}/reports/theseus-index/" },
         { "@type": "ListItem", "position": 4, "name": {{ title | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
+    ]
+}
+</script>
+{% else %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": {{ (backLabel or 'Journals') | dump | safe }}, "item": "{{ site.url }}{{ backUrl or '/journals/' }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ title | dump | safe }}, "item": "{{ site.url }}{{ page.url }}" }
     ]
 }
 </script>

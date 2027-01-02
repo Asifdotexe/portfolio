@@ -23,7 +23,7 @@ I'm writing this journal after implementing a basic MVP {% sidenote "mvp" %} MVP
 
 Elenchus is a HUD {% sidenote "what-hub" %} [HUD = Heads up display](https://www.robertjamesbruce.com/lectures/cs330/cs330_lecture_week_7-heads-up_display_and_user_interface_design.pdf), is basically is a floating dialogue box on your screen that stays on top, this is prodominantly used in games {% endsidenote %} based tool that floats on your screen and you can record your statements, which will be processed and broken down into premise and conclusions
 
-Additional nicety is that it requires no token cost and runs locally in a very lightweight manner. {% sidenote "learn-rust-please" %} Please pray that I am able to pull through on my promise of [learning Rust](https://asifdotexe.github.io/journals/getting-rusty-journal/), as this would make the software even faster {% endsidenote %}
+Additional nicety is that it requires no token cost and runs locally in a very lightweight manner. {% sidenote "learn-rust-please" %} Please pray that I am able to pull through on my promise of [learning Rust](/journals/getting-rusty-journal/), as this would make the software even faster {% endsidenote %}
 
 ![Anatomy of a statement](../assets/notes_assets/fallacy-classifier/anatomy_of_statement.png)
 

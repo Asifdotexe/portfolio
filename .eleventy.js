@@ -11,6 +11,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy("robots.txt");
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/katex/dist/katex.min.css": "assets/vendor/katex/katex.min.css",
+    "node_modules/katex/dist/fonts": "assets/vendor/katex/fonts",
+  });
 
   // Resolve relative/notes_assets image paths in migrated journals and blogs
   function resolveAssetSrc(rawSrc, fileSlug) {
@@ -241,6 +245,34 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addFilter("filterByTag", function(items, targetTag) {
     return (items || []).filter((item) => (item.data?.tags || []).includes(targetTag));
+  });
+
+  // Sort projects by _data/last_updated.json timestamp descending, falling back to frontmatter date
+  eleventyConfig.addFilter("sortByLastUpdated", function(projects, lastUpdated) {
+    const map = lastUpdated || {};
+    const getTs = (item) => {
+      const gh = item.data?.github;
+      const raw = (gh && map[gh]) || item.data?.date || item.date;
+      const ts = raw ? new Date(raw).getTime() : 0;
+      return isNaN(ts) ? 0 : ts;
+    };
+    return [...(projects || [])].sort((a, b) => getTs(b) - getTs(a));
+  });
+
+  // Return up to `limit` related writings (ranked by shared topic tags, newest first)
+  eleventyConfig.addFilter("relatedWritings", function(writings, currentUrl, currentTags, limit = 3) {
+    const ignored = new Set(["blogs", "journals", "reports", "theseus-index"]);
+    const tagSet = new Set((currentTags || []).filter((t) => !ignored.has(t)));
+    return (writings || [])
+      .filter((item) => item.url && item.url !== currentUrl && !item.data?.draft)
+      .map((item) => {
+        const shared = (item.data?.tags || []).filter((t) => tagSet.has(t)).length;
+        const ts = (item.data?.date ? new Date(item.data.date) : item.date)?.getTime() || 0;
+        return { item, shared, ts };
+      })
+      .sort((a, b) => b.shared - a.shared || b.ts - a.ts)
+      .slice(0, limit)
+      .map((entry) => entry.item);
   });
 
   // Date filters for sitemap, RSS feed, and editorial DD/MM lists

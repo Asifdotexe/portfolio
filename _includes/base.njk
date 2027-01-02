@@ -21,13 +21,21 @@
         <meta name="keywords" content="{{ site.keywords }}" />
         <meta name="author" content="{{ site.author }}" />
         <meta name="theme-color" content="#0e63ff" />
+        {% if page.url == '/404.html' %}
+        <meta name="robots" content="noindex, nofollow" />
+        {% elif robots %}
+        <meta name="robots" content="{{ robots }}" />
+        {% else %}
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large"
         />
+        {% endif %}
         <meta name="language" content="English" />
         <meta name="format-detection" content="telephone=no" />
+        {% if page.url != '/404.html' %}
         <link rel="canonical" href="{{ pageUrl }}" />
+        {% endif %}
 
         <!-- Google Search Console verification -->
         <meta
@@ -92,14 +100,8 @@
         {% endif %}
 
         {% if layout == 'blog.njk' or layout == 'journal.njk' or (tags and ('blogs' in tags or 'journals' in tags or 'reports' in tags)) %}
-        <!-- KaTeX & Syntax Highlighting for Articles & Journals (non-blocking) -->
-        <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css"
-            media="print"
-            onload="this.media='all'"
-            crossorigin="anonymous"
-        />
+        <!-- KaTeX (local, matches installed katex version) & Syntax Highlighting -->
+        <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css" />
         <link
             rel="stylesheet"
             href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css"
@@ -108,7 +110,6 @@
             crossorigin="anonymous"
         />
         <noscript>
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous" />
             <link rel="stylesheet" href="https://unpkg.com/prismjs@1.29.0/themes/prism-tomorrow.min.css" crossorigin="anonymous" />
         </noscript>
         {% endif %}
@@ -177,6 +178,8 @@
                 "sameAs": [
                     "https://github.com/Asifdotexe",
                     "https://www.linkedin.com/in/sayyedasif/",
+                    "https://pypi.org/user/asifsayyed/",
+                    "https://huggingface.co/AsifSayyed",
                     "https://medium.com/@asifdotexe",
                     "https://dev.to/asifdotexe",
                     "https://kc7cyber.com/profile/asifdotexe"

@@ -117,7 +117,7 @@ permalink: /
         <div class="bm-col-body bm-work-list" data-work-list>
             <div class="bm-work-items">
             {% set shown = 0 %}
-            {% for projectItem in collections.projects | reverse %}
+            {% for projectItem in collections.projects | sortByLastUpdated(last_updated) %}
             {% set p = projectItem.data %}
             {% if shown < 5 %}
             <div class="bm-work-item"
@@ -234,7 +234,7 @@ permalink: /
                         <div class="bm-entry-row">
                             <a href="{{ post.url }}" class="bm-entry-title">{{ post.data.title }}</a>
                             <div class="bm-entry-meta">
-                                <span class="bm-entry-date">{{ postDate | shortDate }}</span>
+                                <time class="bm-entry-date" datetime="{{ postDate | isoDate }}" title="{{ postDate | isoDate }}">{{ postDate | shortDate }}</time>
                                 {%- for tag in post.data.tags %}
                                 {%- if tag != "blogs" and tag != "journals" and loop.index0 == 1 %}
                                 <a href="/blogs/tags/{{ tag | slugify }}/" class="bm-tag-pill" style="{{ tag | tagStyle }}">{{ tag }}</a>
@@ -280,7 +280,7 @@ permalink: /
                                 {% if report.data.pdf_url %}
                                 <a href="{{ report.data.pdf_url }}" target="_blank" rel="noopener noreferrer" class="bm-tag-pill bm-tag-pill--gray">PDF &nearr;</a>
                                 {% endif %}
-                                <span class="bm-entry-date">{{ reportDate | shortDate }}</span>
+                                <time class="bm-entry-date" datetime="{{ reportDate | isoDate }}" title="{{ reportDate | isoDate }}">{{ reportDate | shortDate }}</time>
                                 {%- set shownReportTag = false %}
                                 {%- for tag in report.data.tags %}
                                 {%- if tag != "reports" and not shownReportTag %}

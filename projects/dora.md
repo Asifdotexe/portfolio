@@ -8,6 +8,7 @@ category_desc: "Tools"
 github: "Asifdotexe/DORA"
 is_private: false
 deployment_url: "https://asifdotexe.github.io/DORA/"
+journal_link: "/blogs/tags/dora/"
 date: "2026-09-05"
 tags:
   - cli-tool

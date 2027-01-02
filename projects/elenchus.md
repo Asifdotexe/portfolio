@@ -9,6 +9,6 @@ github: "Asifdotexe/Elenchus"
 is_private: false
 deployment_url: "https://asifdotexe.github.io/Elenchus/"
 doc_link: "https://asifdotexe.github.io/Elenchus/docs/"
-journal_link: "https://asifdotexe.github.io/journals/fallacy-classifier/"
+journal_link: "/journals/fallacy-classifier/"
 date:
 ---

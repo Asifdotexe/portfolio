@@ -5,6 +5,7 @@ pagination:
   alias: tag
 permalink: /reports/tags/{{ tag | slugify }}/
 layout: base.njk
+robots: "noindex, follow"
 eleventyComputed:
   title: "Reports: {{ tag }}"
   description: "Self-published reports tagged with {{ tag }} by Asif Sayyed."
