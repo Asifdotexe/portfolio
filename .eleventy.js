@@ -11,6 +11,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy("robots.txt");
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/katex/dist/katex.min.css": "assets/vendor/katex/katex.min.css",
+    "node_modules/katex/dist/fonts": "assets/vendor/katex/fonts",
+  });
 
   // Resolve relative/notes_assets image paths in migrated journals and blogs
   function resolveAssetSrc(rawSrc, fileSlug) {

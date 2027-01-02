@@ -193,8 +193,14 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://sayyedasif.com/journals/dora-exploratory-tool-optimizations/</loc>
+    <loc>https://sayyedasif.com/journals/dora-speeding-up-matplotlib-pandas-pipeline/</loc>
     <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sayyedasif.com/journals/dora-auto-detect-target-column-tabular-data/</loc>
+    <lastmod>2027-01-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

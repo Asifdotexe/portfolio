@@ -240,7 +240,8 @@ Completed my Bachelor&#39;s in Data Science and Business Analytics from SDBI, Mu
 
 ## 10. Blogs & Technical Journals
 
-- **DORA: Subtracting until it&#39;s fast** (2027-01-02): https://sayyedasif.com/journals/dora-exploratory-tool-optimizations/ — How deleting 29 dependencies, 150 lines of wrapper code, and 60 PNG sparklines made DORA 3.1x faster, plus why I stopped at 10.9 seconds.
+- **DORA: Picking the right target column without training a model** (2027-01-05): https://sayyedasif.com/journals/dora-auto-detect-target-column-tabular-data/ — How DORA ranks candidate target columns in under 50ms using R squared, Eta squared, Cramer&#39;s V squared, and one embarrassing Titanic lesson.
+- **DORA: Subtracting until it&#39;s fast** (2027-01-02): https://sayyedasif.com/journals/dora-speeding-up-matplotlib-pandas-pipeline/ — How deleting 29 dependencies, 150 lines of wrapper code, and 60 PNG sparklines made DORA 3.1x faster, plus why I stopped at 10.9 seconds.
 - **My 2.7 MB markdown second brain had a 123 MB git repo** (2027-01-01): https://sayyedasif.com/journals/scaling-markdown-second-brain/ — How profiling a sluggish git push uncovered a 3.61 MB committed build bundle, 6,752 loose git objects, and what it took to redesign the site for 100,000 notes.
 - **Bleeding on an 8 GB laptop: benchmarking Blood vs. Rust and Python** (2026-12-30): https://sayyedasif.com/journals/benchmarking-rust-vs-blood-vs-python/ — An honest benchmark and agentic friction log comparing pre-alpha Blood 0.0.26 against Rust and Python across three CLI workloads and an edit-check-test loop.
 - **Project Theseus: Setting the ship sail** (2026-12-19): https://sayyedasif.com/journals/setting-the-ship-sail/ — How a 6-repo prototype bloated Git by 58 MB and turned into a Rust + DuckDB + GitHub Actions observatory tracking code half-life across 1,858 repos.
